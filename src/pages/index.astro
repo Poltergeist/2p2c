@@ -16,9 +16,12 @@ const foods = (await getCollection("foods"))
 const formulas: FormulaTable = Object.fromEntries(
   (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
 );
+const examples = (await getCollection("exampleMeals")).map(
+  (entry) => entry.data,
+);
 if (!formulas.cut?.lunch) throw new Error("Formula Cut × Lunch is missing");
 ---
 
 <Layout title="Builder">
-  <Builder client:load foods={foods} formulas={formulas} />
+  <Builder client:load foods={foods} formulas={formulas} examples={examples} />
 </Layout>
