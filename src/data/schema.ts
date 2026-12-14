@@ -25,10 +25,12 @@ export const countsSchema = z
     message: "counts needs at least one Block type",
   });
 
+const foodIdSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be English kebab-case");
+
 export const foodSchema = z.strictObject({
-  id: z
-    .string()
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be English kebab-case"),
+  id: foodIdSchema,
   name: z.string().min(1),
   /** Alternative names for search, e.g. "Pute". */
   aliases: z.array(z.string().min(1)).optional(),
@@ -41,6 +43,8 @@ export const foodSchema = z.strictObject({
   kind: compositeKindSchema.optional(),
   /** Only on S Foods (checked in the data-integrity suite). */
   sauceTier: sauceTierSchema.optional(),
+  /** Previous IDs of a renamed Food; old Meal URLs resolve to this Food. */
+  formerIds: z.array(foodIdSchema).optional(),
 });
 
 /** Exact number of Blocks or an inclusive [min, max] range. */

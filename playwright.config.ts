@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 4321;
+// PORT lets parallel worktrees run e2e side by side.
+const port = Number(process.env.PORT ?? 4321);
 const baseURL = `http://localhost:${port}/2p2c/`;
 
 /** Smoke tests against the production build served with the `/2p2c` base path. Run `pnpm build` first. */
