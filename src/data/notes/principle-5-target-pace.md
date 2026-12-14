@@ -1,5 +1,5 @@
 ---
-kind: rule
+kind: principle
 order: 5
 title: Zieltempo
 ---

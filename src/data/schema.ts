@@ -1,23 +1,19 @@
 import { z } from "astro/zod";
+import { COMPOSITE_KINDS, FLAVORS, SAUCE_TIERS, TAGS } from "../domain/catalog";
+import { BLOCK_TYPES } from "../domain/meal";
+import { MEALS, PHASES } from "../domain/url-state";
 
-export const blockTypeSchema = z.enum(["P", "C", "F", "V", "S"]);
+export const blockTypeSchema = z.enum(BLOCK_TYPES);
 
-export const tagSchema = z.enum([
-  "family",
-  "quick",
-  "meal-prep",
-  "sauce",
-  "high-fiber",
-  "salty",
-]);
+export const tagSchema = z.enum(TAGS);
 
-export const flavorSchema = z.enum(["sweet", "savory", "neutral"]);
+export const flavorSchema = z.enum(FLAVORS);
 
 /** How carefully a sauce must be measured: almost free, everyday (50–100 kcal), measure (100–250+ kcal). */
-export const sauceTierSchema = z.enum(["free", "everyday", "measure"]);
+export const sauceTierSchema = z.enum(SAUCE_TIERS);
 
 /** Marks a Food as a Composite: a ready-made product or a recipe. */
-export const compositeKindSchema = z.enum(["product", "recipe"]);
+export const compositeKindSchema = z.enum(COMPOSITE_KINDS);
 
 export const countsSchema = z
   .partialRecord(blockTypeSchema, z.number().positive())
@@ -68,9 +64,9 @@ export const formulaSchema = z.strictObject({
   S: flagSchema.optional(),
 });
 
-export const mealSchema = z.enum(["breakfast", "lunch", "dinner", "snack"]);
+export const mealSchema = z.enum(MEALS);
 
-export const phaseSchema = z.enum(["cut", "maintenance", "diet-break"]);
+export const phaseSchema = z.enum(PHASES);
 
 /**
  * One Phase: a Formula for every Meal, plus Flex and the day total as
@@ -104,12 +100,12 @@ export const exampleMealSchema = z.strictObject({
 });
 
 /**
- * A Markdown note for the Print page: one of the cheat sheet's rules, a
+ * A Markdown note for the Print page: one of the cheat sheet's principles (UI: "Regeln"), a
  * practical note, or the Daylicious note (no fixed Counts). The body is the
  * Markdown text; `order` sorts notes within their kind.
  */
 export const noteSchema = z.strictObject({
-  kind: z.enum(["rule", "practical", "daylicious"]),
+  kind: z.enum(["principle", "practical", "daylicious"]),
   order: z.number().int().positive(),
   title: z.string().min(1),
 });

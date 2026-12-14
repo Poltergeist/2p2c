@@ -1,29 +1,19 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import { getExampleMeals } from "../data/example-meals";
 import Builder from "../components/Builder";
-import { formulaFor, type FormulaTable } from "../domain/formulas";
-import { MEALS, PHASES } from "../domain/url-state";
-import { BLOCK_TYPES } from "../domain/meal";
+import type { FormulaTable } from "../domain/formulas";
+import { groupByBlockType } from "../domain/catalog";
 
-const mainBlock = (counts: Partial<Record<string, number>>) =>
-  BLOCK_TYPES.findIndex((block) => counts[block]);
-const foods = (await getCollection("foods"))
-  .map((entry) => entry.data)
-  .sort(
-    (a, b) =>
-      mainBlock(a.counts) - mainBlock(b.counts) ||
-      a.name.localeCompare(b.name, "de"),
-  );
+// Grouped by main Block type, then by German name.
+const foods = groupByBlockType(
+  (await getCollection("foods")).map((entry) => entry.data),
+).flatMap((group) => group.foods);
 const formulas: FormulaTable = Object.fromEntries(
   (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
 );
-const examples = (await getCollection("exampleMeals")).map(
-  (entry) => entry.data,
-);
-// Fails the build when any Phase × Meal lacks a Formula.
-for (const phase of PHASES)
-  for (const meal of MEALS) formulaFor(formulas, phase, meal);
+const examples = await getExampleMeals();
 ---
 
 <Layout title="Builder">

@@ -45,6 +45,11 @@ test("Print: the cheat sheet generated from the data", async ({ page }) => {
   await expect(section("Komposits")).toContainText("2½P + 2C + 1F");
   await expect(section("Komposits")).toContainText("1 g Protein / 10 kcal");
   await expect(section("Regeln")).toContainText("C ist der Hebel");
+  // Note bodies are Markdown, rendered to HTML.
+  await expect(
+    section("Regeln").locator("strong", { hasText: "Protein bleibt fix." }),
+  ).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("**");
   await expect(section("Beispielmahlzeiten")).toContainText(
     "Als Overnight Oats ansetzen",
   );

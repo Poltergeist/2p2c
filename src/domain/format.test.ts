@@ -3,11 +3,23 @@ import {
   formatBlocks,
   formatCounts,
   formatFormula,
+  formatNumber,
   formatStatus,
 } from "./format";
 import { formulaFor } from "./formulas";
 import { loadFormulas } from "../data/load";
 import { evaluate } from "./meal";
+
+describe("formatNumber – German notation, at most one decimal", () => {
+  it.each([
+    [260, "260"],
+    [1234, "1.234"],
+    [22.75, "22,8"],
+    [0, "0"],
+  ])("%s → %s", (n, expected) => {
+    expect(formatNumber(n)).toBe(expected);
+  });
+});
 
 describe("formatBlocks – Block amounts as fractions", () => {
   it.each([

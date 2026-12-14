@@ -3,7 +3,7 @@
  *
  * A Phase is either defined (Formulas for every Meal, plus Flex and day total
  * as descriptive text for Print) or an alias of another Phase. Diet break is
- * an alias of Maintenance (rule 4): the Phase stays "diet-break" everywhere
+ * an alias of Maintenance (principle 4): the Phase stays "diet-break" everywhere
  * else; only the lookup follows the alias.
  */
 import type { Formula } from "./meal";

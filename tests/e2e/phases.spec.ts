@@ -71,7 +71,7 @@ test("Diet break keeps its Phase and uses the Maintenance Formula", async ({
   await page.goto("./?phase=diet-break&meal=dinner&f=salmon,whey-shake");
 
   await expect(
-    page.getByRole("heading", { name: "Diet Break · Abendessen" }),
+    page.getByRole("heading", { name: "Diet break · Abendessen" }),
   ).toBeVisible();
   await expect(page.getByTestId("status")).toHaveText("3 C fehlen · V fehlt");
   await expect(page).toHaveURL(/\?phase=diet-break&meal=dinner&f=/);
@@ -86,4 +86,34 @@ test("sauce over 100 kcal shows S over", async ({ page }) => {
     "S über 100 kcal (150 kcal)",
   );
   await expect(page.getByTestId("slot-s")).toHaveText("S 150 / 100 kcal");
+});
+
+test("a Phase from the URL applies only to that Meal and is never remembered", async ({
+  page,
+}) => {
+  // Nothing remembered: switching Meal falls back to the default Phase.
+  await page.goto("./?phase=diet-break&meal=dinner&f=salmon");
+  await expect(
+    page.getByRole("heading", { name: "Diet break · Abendessen" }),
+  ).toBeVisible();
+  await mealSwitch(page, "Frühstück").click();
+  await expect(
+    page.getByRole("heading", { name: "Cut · Frühstück" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\?phase=cut&meal=breakfast&f=salmon$/);
+  expect(await page.evaluate(() => localStorage.getItem("phase"))).toBeNull();
+
+  // An explicit switch is remembered; a later URL Phase falls back to it.
+  await phaseSwitch(page, "Maintenance").click();
+  await page.goto("./?phase=cut&meal=lunch");
+  await expect(
+    page.getByRole("heading", { name: "Cut · Mittagessen" }),
+  ).toBeVisible();
+  await mealSwitch(page, "Snack").click();
+  await expect(
+    page.getByRole("heading", { name: "Maintenance · Snack" }),
+  ).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("phase"))).toBe(
+    "maintenance",
+  );
 });

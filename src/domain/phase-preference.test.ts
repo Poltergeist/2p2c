@@ -69,4 +69,41 @@ describe("phasePreference", () => {
     );
     expect(() => preference.remember("maintenance")).not.toThrow();
   });
+
+  describe("afterMealSwitch", () => {
+    it("a Phase from the URL falls back to the remembered Phase", () => {
+      const { storage, writes } = memoryStorage({ phase: "maintenance" });
+
+      expect(
+        phasePreference(storage).afterMealSwitch({
+          phase: "diet-break",
+          phaseFromUrl: true,
+        }),
+      ).toBe("maintenance");
+      expect(writes).toEqual([]);
+    });
+
+    it("without a remembered Phase, a URL Phase falls back to the default (Cut)", () => {
+      const { storage, writes } = memoryStorage();
+
+      expect(
+        phasePreference(storage).afterMealSwitch({
+          phase: "diet-break",
+          phaseFromUrl: true,
+        }),
+      ).toBe("cut");
+      expect(writes).toEqual([]);
+    });
+
+    it("a Phase not from the URL stays", () => {
+      const { storage } = memoryStorage({ phase: "cut" });
+
+      expect(
+        phasePreference(storage).afterMealSwitch({
+          phase: "maintenance",
+          phaseFromUrl: false,
+        }),
+      ).toBe("maintenance");
+    });
+  });
 });

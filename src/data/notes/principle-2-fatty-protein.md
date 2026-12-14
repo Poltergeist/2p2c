@@ -1,5 +1,5 @@
 ---
-kind: rule
+kind: principle
 order: 2
 title: Fettes Protein = 1P + 1F
 ---

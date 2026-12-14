@@ -23,7 +23,7 @@ const exampleMeals = defineCollection({
   schema: exampleMealSchema,
 });
 
-/** Rules, practical notes and the Daylicious note for the Print page. */
+/** Principles, practical notes and the Daylicious note for the Print page. */
 const notes = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/data/notes" }),
   schema: noteSchema,

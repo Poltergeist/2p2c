@@ -11,25 +11,11 @@ import {
   type Tag,
 } from "../domain/catalog";
 import { BLOCK_TYPES, type BlockType } from "../domain/meal";
+import { blockTypeDescription } from "../domain/labels";
+import { BLOCK_BG } from "../lib/block-classes";
 import FoodRow, { type DisplayFood } from "./FoodRow";
 
 export type CatalogItem = DisplayFood & FilterableFood & { id: string };
-
-const BLOCK_NAME: Record<BlockType, string> = {
-  P: "Protein",
-  C: "Kohlenhydrate",
-  F: "Fett",
-  V: "Gemüse (frei)",
-  S: "Soße (max. 100 kcal)",
-};
-
-const ACCENT: Record<BlockType, string> = {
-  P: "bg-block-p",
-  C: "bg-block-c",
-  F: "bg-block-f",
-  V: "bg-block-v",
-  S: "bg-block-s",
-};
 
 const toggle = <T,>(list: readonly T[], value: T): T[] =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -99,7 +85,7 @@ export default function Catalog({ foods }: { foods: CatalogItem[] }) {
               onClick={() => setBlockTypes(toggle(blockTypes, block))}
             >
               <span
-                className={`${ACCENT[block]} inline-block size-2.5 rounded-full`}
+                className={`${BLOCK_BG[block]} inline-block size-2.5 rounded-full`}
                 aria-hidden="true"
               />
               {block}
@@ -163,10 +149,10 @@ export default function Catalog({ foods }: { foods: CatalogItem[] }) {
             className="flex items-center gap-2 text-lg font-semibold"
           >
             <span
-              className={`${ACCENT[block]} inline-block size-3 rounded-full`}
+              className={`${BLOCK_BG[block]} inline-block size-3 rounded-full`}
               aria-hidden="true"
             />
-            {block} · {BLOCK_NAME[block]}
+            {block} · {blockTypeDescription(block)}
           </h2>
           <ul className="divide-line border-line bg-raised divide-y rounded-xl border">
             {foods.map((food) => (

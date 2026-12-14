@@ -132,7 +132,7 @@
   flavor: neutral
   tags: [quick]
 
-# --- P, Fatty proteins (rule 2: 1P + 1F) ---
+# --- P, Fatty proteins (principle 2: 1P + 1F) ---
 - id: salmon
   name: Lachs
   aliases: [Lachsfilet]

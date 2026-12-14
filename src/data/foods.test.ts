@@ -93,7 +93,7 @@ describe("Food catalog", () => {
     expect(byId("whole-eggs").counts).toEqual({ P: 1, F: 1.5 });
   });
 
-  it("counts the Fatty proteins of rule 2 as 1P + 1F", () => {
+  it("counts the Fatty proteins of principle 2 as 1P + 1F", () => {
     for (const id of ["salmon", "chicken-thighs-skin", "beef-mince-20"])
       expect(byId(id).counts, id).toEqual({ P: 1, F: 1 });
   });

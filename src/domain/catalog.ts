@@ -1,21 +1,39 @@
 /**
  * Catalog view helpers. Pure and framework-free.
  */
+import { SAUCE_TIER_LABEL } from "./labels";
 import { BLOCK_TYPES, type BlockType, type Counts } from "./meal";
 import { searchFoods, type SearchableFood } from "./search";
+
+/** Sauce tiers, from almost free to measure. */
+export const SAUCE_TIERS = ["free", "everyday", "measure"] as const;
+export type SauceTier = (typeof SAUCE_TIERS)[number];
+
+/** Composite kinds: a ready-made product or a recipe. */
+export const COMPOSITE_KINDS = ["product", "recipe"] as const;
+export type CompositeKind = (typeof COMPOSITE_KINDS)[number];
 
 /** The parts of a Food the Catalog needs to group and label it. */
 export interface CatalogFood {
   name: string;
   counts: Counts;
   tags: readonly string[];
-  kind?: "product" | "recipe" | undefined;
-  sauceTier?: "free" | "everyday" | "measure" | undefined;
+  kind?: CompositeKind | undefined;
+  sauceTier?: SauceTier | undefined;
 }
 
-/** First Block type in P, C, F, V, S order a Food counts for. */
-const mainBlockType = (food: CatalogFood): BlockType =>
+/** First Block type in P, C, F, V, S order a Food counts for: its main Block type. */
+export const mainBlockType = (food: { counts: Counts }): BlockType =>
   BLOCK_TYPES.find((block) => food.counts[block]) ?? "P";
+
+/**
+ * An F Food tagged as sauce that does not count S itself (pesto): listed with
+ * the sauces, but picking it fills F, not S.
+ */
+export const isSauceFat = (food: {
+  counts: Counts;
+  tags: readonly string[];
+}): boolean => !food.counts.S && !!food.counts.F && food.tags.includes("sauce");
 
 /** Foods grouped by their first Block type, groups in P, C, F, V, S order, Foods sorted by German name. */
 export function groupByBlockType<T extends CatalogFood>(
@@ -29,12 +47,6 @@ export function groupByBlockType<T extends CatalogFood>(
   })).filter((group) => group.foods.length > 0);
 }
 
-const SAUCE_TIER_LABEL = {
-  free: "fast frei",
-  everyday: "Alltag (50–100 kcal)",
-  measure: "abmessen (100–250+ kcal)",
-} as const;
-
 const KIND_LABEL = { product: "Produkt", recipe: "Rezept" } as const;
 
 /** German labels: Composite, Fatty protein, Sauce tier, sauce-tagged F Food. */
@@ -43,8 +55,7 @@ export function foodLabels(food: CatalogFood): string[] {
   if (food.kind) labels.push(`Komposit · ${KIND_LABEL[food.kind]}`);
   else if (food.counts.P && food.counts.F) labels.push("Fettes Protein");
   if (food.sauceTier) labels.push(SAUCE_TIER_LABEL[food.sauceTier]);
-  else if (food.tags.includes("sauce") && food.counts.F)
-    labels.push("auch als Soße");
+  else if (isSauceFat(food)) labels.push("auch als Soße");
   return labels;
 }
 

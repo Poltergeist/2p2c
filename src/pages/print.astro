@@ -3,26 +3,40 @@
  * The cheat sheet regenerated from the collections: two A4 pages when
  * printed. Static HTML, no island.
  */
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import { foodLabels, groupByBlockType } from "../domain/catalog";
-import { formatCounts, formatFormula } from "../domain/format";
+import { getExampleMeals } from "../data/example-meals";
+import {
+  SAUCE_TIERS,
+  foodLabels,
+  groupByBlockType,
+  isSauceFat,
+} from "../domain/catalog";
+import { formatCounts, formatFormula, formatNumber } from "../domain/format";
 import { formulaFor, phaseInfo, type FormulaTable } from "../domain/formulas";
+import {
+  MEAL_LABEL,
+  PHASE_LABEL,
+  SAUCE_TIER_LABEL,
+  blockTypeDescription,
+} from "../domain/labels";
 import { evaluate, type BlockType } from "../domain/meal";
-import { MEALS, PHASES, type Meal, type Phase } from "../domain/url-state";
+import { MEALS, PHASES } from "../domain/url-state";
+import { BLOCK_BG, BLOCK_BORDER } from "../lib/block-classes";
+import type { NoteData } from "../data/schema";
 
 const foods = (await getCollection("foods")).map((entry) => entry.data);
 const formulas: FormulaTable = Object.fromEntries(
   (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
 );
-// In Meal order; the collection itself has no order.
-const examples = (await getCollection("exampleMeals"))
-  .map((entry) => entry.data)
-  .sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal));
-const notes = (await getCollection("notes")).sort(
-  (a, b) => a.data.order - b.data.order,
+const examples = await getExampleMeals();
+/** Notes in `order`, each with its Markdown body rendered. */
+const notes = await Promise.all(
+  (await getCollection("notes"))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (note) => ({ ...note, Body: (await render(note)).Content })),
 );
-const notesOf = (kind: "rule" | "practical" | "daylicious") =>
+const notesOf = (kind: NoteData["kind"]) =>
   notes.filter((note) => note.data.kind === kind);
 const daylicious = notesOf("daylicious");
 
@@ -34,55 +48,14 @@ const groups = groupByBlockType(foods.filter((food) => !food.kind));
 const group = (block: BlockType) =>
   groups.find((g) => g.block === block)?.foods ?? [];
 /** F Foods tagged as sauce (pesto) also appear under S. */
-const sauceFats = foods.filter(
-  (food) => food.tags.includes("sauce") && food.counts.F,
-);
+const sauceFats = foods.filter(isSauceFat);
 
-const BLOCK_NAME: Record<BlockType, string> = {
-  P: "Protein (~25 g Protein)",
-  C: "Kohlenhydrate (~150 kcal)",
-  F: "Fett (~90 kcal)",
-  V: "Gemüse (frei)",
-  S: "Soße (max. 100 kcal)",
-};
-const BADGE: Record<BlockType, string> = {
-  P: "bg-block-p",
-  C: "bg-block-c",
-  F: "bg-block-f",
-  V: "bg-block-v",
-  S: "bg-block-s",
-};
-const EDGE: Record<BlockType, string> = {
-  P: "border-block-p",
-  C: "border-block-c",
-  F: "border-block-f",
-  V: "border-block-v",
-  S: "border-block-s",
-};
-const SAUCE_TIERS = [
-  ["free", "Fast frei"],
-  ["everyday", "Alltag (50–100 kcal)"],
-  ["measure", "Abmessen (100–250+ kcal)"],
-] as const;
-const PHASE_LABEL: Record<Phase, string> = {
-  cut: "Cut",
-  maintenance: "Maintenance",
-  "diet-break": "Diet Break",
-};
-const MEAL_LABEL: Record<Meal, string> = {
-  breakfast: "Frühstück",
-  lunch: "Mittagessen",
-  dinner: "Abendessen",
-  snack: "Snack",
-};
-
-/** Phases with their own Formulas (Diet break is an alias, see rule 4). */
+/** Phases with their own Formulas (Diet break is an alias, see principle 4). */
 const columns = PHASES.filter((phase) => {
   const entry = formulas[phase];
   return entry && !("aliasOf" in entry);
 });
 
-const kcal = (n: number) => n.toLocaleString("de-DE");
 const tableBlocks = ["P", "C", "F"] as const;
 
 function foodOf(id: string) {
@@ -124,12 +97,15 @@ const exampleRows = examples.map((example) => {
       {tableBlocks.map((block) => (
         <section class="flex flex-col gap-1">
           <h2 class="block-heading">
-            <span aria-hidden="true" class:list={["block-badge", BADGE[block]]}>
+            <span
+              aria-hidden="true"
+              class:list={["block-badge", BLOCK_BG[block]]}
+            >
               {block}
             </span>
-            {block} · {BLOCK_NAME[block]}
+            {block} · {blockTypeDescription(block)}
           </h2>
-          <table class:list={["food-table", EDGE[block]]}>
+          <table class:list={["food-table", BLOCK_BORDER[block]]}>
             <thead>
               <tr>
                 <th>Lebensmittel</th>
@@ -148,7 +124,7 @@ const exampleRows = examples.map((example) => {
                     ))}
                   </td>
                   <td>{food.portion}</td>
-                  <td class="num">{kcal(food.kcal)}</td>
+                  <td class="num">{formatNumber(food.kcal)}</td>
                   <td class="num font-semibold">{formatCounts(food.counts)}</td>
                 </tr>
               ))}
@@ -164,13 +140,13 @@ const exampleRows = examples.map((example) => {
           <span aria-hidden="true" class="block-badge bg-block-v">
             V
           </span>
-          V · {BLOCK_NAME.V}
+          V · {blockTypeDescription("V")}
         </h2>
         <p class="inline-list border-block-v">
           {group("V")
             .map(
               (food) =>
-                `${food.name} (${food.portion}, ~${kcal(food.kcal)} kcal)`,
+                `${food.name} (${food.portion}, ~${formatNumber(food.kcal)} kcal)`,
             )
             .join(" · ")}
         </p>
@@ -180,19 +156,19 @@ const exampleRows = examples.map((example) => {
           <span aria-hidden="true" class="block-badge bg-block-s">
             S
           </span>
-          S · {BLOCK_NAME.S}
+          S · {blockTypeDescription("S")}
         </h2>
         <dl class="inline-list border-block-s">
-          {SAUCE_TIERS.map(([tier, label]) => (
+          {SAUCE_TIERS.map((tier) => (
             <div>
-              <dt>{label}:</dt>{" "}
+              <dt>{SAUCE_TIER_LABEL[tier]}:</dt>{" "}
               <dd>
                 {[
                   ...group("S")
                     .filter((food) => food.sauceTier === tier)
                     .map(
                       (food) =>
-                        `${food.name} (${food.portion}, ~${kcal(food.kcal)} kcal)`,
+                        `${food.name} (${food.portion}, ~${formatNumber(food.kcal)} kcal)`,
                     ),
                   ...(tier === "measure"
                     ? sauceFats.map(
@@ -246,7 +222,7 @@ const exampleRows = examples.map((example) => {
           </tbody>
         </table>
         <p class="text-muted text-xs">
-          Diet Break = Spalte {PHASE_LABEL.maintenance}.
+          {PHASE_LABEL["diet-break"]} = Spalte {PHASE_LABEL.maintenance}.
         </p>
       </section>
 
@@ -271,14 +247,16 @@ const exampleRows = examples.map((example) => {
                   ))}
                 </td>
                 <td>{food.portion}</td>
-                <td class="num">{kcal(food.kcal)}</td>
+                <td class="num">{formatNumber(food.kcal)}</td>
                 <td class="num font-semibold">{formatCounts(food.counts)}</td>
               </tr>
             ))}
             {daylicious.map((note) => (
               <tr>
                 <td>{note.data.title}</td>
-                <td colspan="3">{note.body}</td>
+                <td colspan="3" class="note-body">
+                  <note.Body />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -288,9 +266,9 @@ const exampleRows = examples.map((example) => {
       <section class="flex flex-col gap-1">
         <h2 class="section-heading">Regeln</h2>
         <ol class="note-list">
-          {notesOf("rule").map((note) => (
-            <li>
-              <strong>{note.data.title}.</strong> {note.body}
+          {notesOf("principle").map((note) => (
+            <li class="note-body">
+              <strong>{note.data.title}.</strong> <note.Body />
             </li>
           ))}
         </ol>
@@ -300,8 +278,8 @@ const exampleRows = examples.map((example) => {
         <h2 class="section-heading">Praxis</h2>
         <ul class="note-list">
           {notesOf("practical").map((note) => (
-            <li>
-              <strong>{note.data.title}:</strong> {note.body}
+            <li class="note-body">
+              <strong>{note.data.title}:</strong> <note.Body />
             </li>
           ))}
         </ul>
@@ -316,8 +294,9 @@ const exampleRows = examples.map((example) => {
                 {example.title} ({MEAL_LABEL[example.meal]},{" "}
                 {PHASE_LABEL[example.phase]}):
               </strong>{" "}
-              {items.join(" + ")} = {formatCounts(sums)} · ≈ {kcal(totals.kcal)}{" "}
-              kcal / {totals.protein} g Protein
+              {items.join(" + ")} = {formatCounts(sums)} · ≈{" "}
+              {formatNumber(totals.kcal)} kcal / {formatNumber(totals.protein)}{" "}
+              g Protein
               {example.note && <em> – {example.note}</em>}
             </li>
           ))}
@@ -411,6 +390,14 @@ const exampleRows = examples.map((example) => {
     flex-direction: column;
     gap: 0.2rem;
     font-size: 0.85rem;
+  }
+  /* Rendered Markdown bodies run on after the note's bold title. */
+  .print-sheet .note-body p {
+    display: inline;
+  }
+  .print-sheet .note-body ul {
+    list-style: disc;
+    padding-left: 1rem;
   }
   .print-sheet ol.note-list {
     list-style: decimal;

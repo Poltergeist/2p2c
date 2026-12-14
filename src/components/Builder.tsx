@@ -24,7 +24,9 @@ import {
   type SlotState,
 } from "../domain/meal";
 import { formulaFor, type FormulaTable } from "../domain/formulas";
-import { formatStatus } from "../domain/format";
+import { formatNumber, formatStatus } from "../domain/format";
+import { BLOCK_TYPE_LABEL, MEAL_LABEL, PHASE_LABEL } from "../domain/labels";
+import { BLOCK_BG, BLOCK_BORDER } from "../lib/block-classes";
 
 export interface BuilderFood extends MealFood, SheetFood {
   formerIds?: string[];
@@ -35,19 +37,6 @@ interface Props {
   formulas: FormulaTable;
   examples?: readonly ExampleMeal[];
 }
-
-const phaseLabel: Record<Phase, string> = {
-  cut: "Cut",
-  maintenance: "Maintenance",
-  "diet-break": "Diet Break",
-};
-
-const mealLabel: Record<Meal, string> = {
-  breakfast: "Frühstück",
-  lunch: "Mittagessen",
-  dinner: "Abendessen",
-  snack: "Snack",
-};
 
 const shareUrl = (state: MealState) =>
   new URL(withBase(`?${encode(state)}`), window.location.origin).href;
@@ -65,38 +54,12 @@ function initialMeal(foods: BuilderFood[]) {
   const decoded = decode(new URLSearchParams(window.location.search), foods);
   return {
     phase: phasePreference(storage()).initial(decoded),
+    phaseFromUrl: decoded.phaseFromUrl,
     meal: decoded.meal,
     foodIds: decoded.foodIds,
     unknownIds: decoded.unknownIds,
   };
 }
-
-const accent: Record<BlockType, string> = {
-  P: "bg-block-p",
-  C: "bg-block-c",
-  F: "bg-block-f",
-  V: "bg-block-v",
-  S: "bg-block-s",
-};
-
-const border: Record<BlockType, string> = {
-  P: "border-block-p",
-  C: "border-block-c",
-  F: "border-block-f",
-  V: "border-block-v",
-  S: "border-block-s",
-};
-
-const formatNumber = (n: number) =>
-  n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
-
-const blockName: Record<BlockType, string> = {
-  P: "Protein",
-  C: "Kohlenhydrate",
-  F: "Fett",
-  V: "Gemüse",
-  S: "Soße",
-};
 
 /** A partly filled Slot: left half in the Block colour. */
 const halfFill: Record<CountedBlockType, string> = {
@@ -144,14 +107,14 @@ function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
   const base = "inline-block size-8 rounded-md border-2";
   const cls =
     state === "filled"
-      ? `${accent[block]} ${border[block]}`
+      ? `${BLOCK_BG[block]} ${BLOCK_BORDER[block]}`
       : state === "partial"
-        ? `${border[block]} ${halfFill[block]}`
+        ? `${BLOCK_BORDER[block]} ${halfFill[block]}`
         : state === "over"
-          ? `${accent[block]} border-warn opacity-60`
+          ? `${BLOCK_BG[block]} border-warn opacity-60`
           : state === "required-empty"
-            ? border[block]
-            : `${border[block]} border-dashed opacity-60`;
+            ? BLOCK_BORDER[block]
+            : `${BLOCK_BORDER[block]} border-dashed opacity-60`;
   return (
     <span className={`${base} ${cls}`} data-slot={state} aria-hidden="true" />
   );
@@ -160,6 +123,8 @@ function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
 export default function Builder({ foods, formulas, examples = [] }: Props) {
   // Server render shows the default Meal; the URL is read after hydration.
   const [phase, setPhase] = useState<Phase>(DEFAULT_PHASE);
+  /** The shown Phase came from the URL: it applies to this Meal only. */
+  const [phaseFromUrl, setPhaseFromUrl] = useState(false);
   const [meal, setMeal] = useState<Meal>(DEFAULT_MEAL);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [unknownIds, setUnknownIds] = useState<string[]>([]);
@@ -177,6 +142,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   useEffect(() => {
     const initial = initialMeal(foods);
     setPhase(initial.phase);
+    setPhaseFromUrl(initial.phaseFromUrl);
     setMeal(initial.meal);
     setPicked(initial.foodIds);
     setUnknownIds(initial.unknownIds);
@@ -201,14 +167,24 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   /** An explicit Phase switch: the only place the Phase is remembered. */
   const switchPhase = (next: Phase) => {
     setPhase(next);
+    setPhaseFromUrl(false);
     phasePreference(storage()).remember(next);
+  };
+
+  /** A Meal switch drops a Phase that came from the URL (story 6). */
+  const switchMeal = (next: Meal) => {
+    setMeal(next);
+    setPhase(
+      phasePreference(storage()).afterMealSwitch({ phase, phaseFromUrl }),
+    );
+    setPhaseFromUrl(false);
   };
 
   const add = (id: string) => setPicked((p) => [...p, id]);
   const openPicker = (block: BlockType | null) =>
     setSheet({
       title: block
-        ? `${block} · ${blockName[block]} wählen`
+        ? `${block} · ${BLOCK_TYPE_LABEL[block]} wählen`
         : "Lebensmittel hinzufügen",
       options: pickerOptions(foods, pickedFoods, block),
     });
@@ -222,7 +198,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
-          title: `${phaseLabel[phase]} · ${mealLabel[meal]}`,
+          title: `${PHASE_LABEL[phase]} · ${MEAL_LABEL[meal]}`,
           url,
         });
       } catch {
@@ -252,7 +228,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
       >
         <div className="flex items-center justify-between gap-3">
           <h1 id="formula-heading" className="text-xl font-semibold">
-            {phaseLabel[phase]} · {mealLabel[meal]}
+            {PHASE_LABEL[phase]} · {MEAL_LABEL[meal]}
           </h1>
           <button
             type="button"
@@ -265,16 +241,16 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
         <Switch
           label="Phase"
           options={PHASES}
-          labels={phaseLabel}
+          labels={PHASE_LABEL}
           value={phase}
           onChange={switchPhase}
         />
         <Switch
           label="Mahlzeit"
           options={MEALS}
-          labels={mealLabel}
+          labels={MEAL_LABEL}
           value={meal}
-          onChange={setMeal}
+          onChange={switchMeal}
         />
         {shareNotice && (
           <p role="status" className="text-muted text-sm break-all">
@@ -293,53 +269,57 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
             {unknownIds.join(", ")}
           </p>
         )}
-        <div
-          className="flex flex-wrap items-center gap-x-4 gap-y-2"
-          data-testid="slots"
-        >
-          {slots.counted.map(({ block, slots: states }) => (
-            <button
-              key={block}
-              type="button"
-              onClick={() => openPicker(block)}
-              aria-label={`${block} wählen`}
-              data-testid={`slot-${block.toLowerCase()}`}
-              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
-            >
-              <span className="w-5 font-bold">{block}</span>
-              {states.map((state, i) => (
-                <Slot key={i} block={block} state={state} />
-              ))}
-            </button>
-          ))}
-          {slots.V && (
-            <button
-              type="button"
-              onClick={() => openPicker("V")}
-              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
-              data-testid="slot-v"
-            >
-              <span
-                className={`${slots.V.present ? accent.V : ""} border-block-v inline-block size-3 rounded-full border-2 ${slots.V.flag === "allowed" ? "border-dashed" : ""}`}
-                aria-hidden="true"
-              />
-              {slots.V.flag === "allowed" ? "(V) frei, optional" : "V frei"}
-              {slots.V.present && " ✓"}
-            </button>
-          )}
-          {slots.S && (
-            <button
-              type="button"
-              onClick={() => openPicker("S")}
-              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
-              data-testid="slot-s"
-            >
-              <span
-                className={`${slots.S.kcal > 0 ? accent.S : ""} border-block-s inline-block size-3 rounded-full border-2`}
-                aria-hidden="true"
-              />
-              S {formatNumber(slots.S.kcal)} / {SAUCE_CAP_KCAL} kcal
-            </button>
+        {/* Counted Slots on one row, the V and S flags on their own row below. */}
+        <div className="flex flex-col gap-1" data-testid="slots">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {slots.counted.map(({ block, slots: states }) => (
+              <button
+                key={block}
+                type="button"
+                onClick={() => openPicker(block)}
+                aria-label={`${block} wählen`}
+                data-testid={`slot-${block.toLowerCase()}`}
+                className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+              >
+                <span className="w-5 font-bold">{block}</span>
+                {states.map((state, i) => (
+                  <Slot key={i} block={block} state={state} />
+                ))}
+              </button>
+            ))}
+          </div>
+          {(slots.V || slots.S) && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {slots.V && (
+                <button
+                  type="button"
+                  onClick={() => openPicker("V")}
+                  className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+                  data-testid="slot-v"
+                >
+                  <span
+                    className={`${slots.V.present ? BLOCK_BG.V : ""} border-block-v inline-block size-3 rounded-full border-2 ${slots.V.flag === "allowed" ? "border-dashed" : ""}`}
+                    aria-hidden="true"
+                  />
+                  {slots.V.flag === "allowed" ? "(V) frei, optional" : "V frei"}
+                  {slots.V.present && " ✓"}
+                </button>
+              )}
+              {slots.S && (
+                <button
+                  type="button"
+                  onClick={() => openPicker("S")}
+                  className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+                  data-testid="slot-s"
+                >
+                  <span
+                    className={`${slots.S.kcal > 0 ? BLOCK_BG.S : ""} border-block-s inline-block size-3 rounded-full border-2`}
+                    aria-hidden="true"
+                  />
+                  S {formatNumber(slots.S.kcal)} / {SAUCE_CAP_KCAL} kcal
+                </button>
+              )}
+            </div>
           )}
         </div>
       </section>

@@ -1,18 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { BlockType } from "../domain/meal";
+import { mainBlockType } from "../domain/catalog";
 import type { PickerFood, PickerOption } from "../domain/picker";
 import { searchFoods, type SearchableFood } from "../domain/search";
+import { BLOCK_BG } from "../lib/block-classes";
 import FoodRow, { type DisplayFood } from "./FoodRow";
 
 export type SheetFood = PickerFood & DisplayFood & SearchableFood;
-
-const accent: Record<BlockType, string> = {
-  P: "bg-block-p",
-  C: "bg-block-c",
-  F: "bg-block-f",
-  V: "bg-block-v",
-  S: "bg-block-s",
-};
 
 /**
  * Bottom sheet listing Foods to pick, with search by name and alias. A native
@@ -99,7 +92,7 @@ export default function PickerSheet<T extends SheetFood>({
                 className="flex min-h-14 w-full items-center gap-3 py-3 text-left"
               >
                 <span
-                  className={`${accent[fills ?? mainBlock(food)]} inline-block h-10 w-1.5 shrink-0 rounded-full`}
+                  className={`${BLOCK_BG[fills ?? mainBlockType(food)]} inline-block h-10 w-1.5 shrink-0 rounded-full`}
                   aria-hidden="true"
                 />
                 <span className="flex-1">
@@ -131,7 +124,3 @@ export default function PickerSheet<T extends SheetFood>({
     </dialog>
   );
 }
-
-const BLOCK_ORDER: BlockType[] = ["P", "C", "F", "V", "S"];
-const mainBlock = (food: PickerFood): BlockType =>
-  BLOCK_ORDER.find((b) => food.counts[b]) ?? "P";

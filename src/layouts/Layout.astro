@@ -35,7 +35,12 @@ const { title, wide = false } = Astro.props;
   </head>
   <body class="bg-surface text-ink min-h-dvh antialiased">
     <header class="border-line border-b print:hidden">
-      <nav class="mx-auto flex max-w-xl items-center gap-4 px-4">
+      <nav
+        class:list={[
+          "mx-auto flex items-center gap-4 px-4",
+          wide ? "max-w-5xl" : "max-w-xl",
+        ]}
+      >
         <a href={withBase()} class="flex min-h-12 items-center font-semibold">
           Meal Blocks
         </a>

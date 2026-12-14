@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { loadExampleMeals } from "../../src/data/load";
 
 test("the empty Builder offers the Example meals as Meal links", async ({
   page,
@@ -38,4 +39,28 @@ test("opening an Example meal yields an editable Meal", async ({ page }) => {
     .getByRole("button", { name: "Whey-Shake hinzufügen" })
     .click();
   await expect(page).toHaveURL(/f=carrots,cucumber,peppers,whey-shake$/);
+});
+
+test("Example meals keep the sheet (YAML) order in the Builder and on Print", async ({
+  page,
+}) => {
+  const sheetOrder = loadExampleMeals().map((example) => example.title);
+
+  await page.goto("./");
+  const links = page
+    .getByRole("navigation", { name: "Beispielmahlzeiten" })
+    .getByRole("link");
+  await expect(links).toHaveCount(sheetOrder.length);
+  const builderTitles = await links.locator("span:first-child").allInnerTexts();
+  expect(builderTitles).toEqual(sheetOrder);
+
+  await page.goto("print");
+  const printTitles = await page
+    .locator("section")
+    .filter({
+      has: page.getByRole("heading", { name: "Beispielmahlzeiten" }),
+    })
+    .locator("li > strong")
+    .allInnerTexts();
+  expect(printTitles.map((t) => t.replace(/ \(.*$/, ""))).toEqual(sheetOrder);
 });

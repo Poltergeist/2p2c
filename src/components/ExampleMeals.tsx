@@ -1,4 +1,5 @@
 import { withBase } from "../lib/url";
+import { MEAL_LABEL } from "../domain/labels";
 import { encode, type Meal, type Phase } from "../domain/url-state";
 
 export interface ExampleMeal {
@@ -9,13 +10,6 @@ export interface ExampleMeal {
   /** Food IDs, one entry per portion, in pick order. */
   foods: readonly string[];
 }
-
-const mealLabel: Record<Meal, string> = {
-  breakfast: "Frühstück",
-  lunch: "Mittagessen",
-  dinner: "Abendessen",
-  snack: "Snack",
-};
 
 /** Empty-state starting points: each Example meal is a plain Meal URL. */
 export default function ExampleMeals({
@@ -40,7 +34,7 @@ export default function ExampleMeals({
               className="border-line bg-raised flex min-h-14 flex-col justify-center rounded-xl border px-4 py-2"
             >
               <span className="font-medium">{title}</span>
-              <span className="text-muted text-sm">{mealLabel[meal]}</span>
+              <span className="text-muted text-sm">{MEAL_LABEL[meal]}</span>
             </a>
           </li>
         ))}

@@ -1,5 +1,5 @@
 ---
-kind: rule
+kind: principle
 order: 4
 title: Diet Break / Maintenance
 ---

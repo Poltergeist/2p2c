@@ -1,5 +1,5 @@
 import { foodLabels, type CatalogFood } from "../domain/catalog";
-import { formatCounts } from "../domain/format";
+import { formatCounts, formatNumber } from "../domain/format";
 
 /** The parts of a Food shown in a row. */
 export interface DisplayFood extends CatalogFood {
@@ -7,8 +7,6 @@ export interface DisplayFood extends CatalogFood {
   kcal: number;
   protein: number;
 }
-
-const kcal = (n: number) => n.toLocaleString("de-DE");
 
 /**
  * One Food's name, Counts, portion, kcal, protein and labels. Renders only the
@@ -33,7 +31,8 @@ export default function FoodRow({
         </span>
       </div>
       <p className="text-muted text-sm">
-        {food.portion} · ≈ {kcal(food.kcal)} kcal · ≈ {food.protein} g Protein
+        {food.portion} · ≈ {formatNumber(food.kcal)} kcal · ≈{" "}
+        {formatNumber(food.protein)} g Protein
       </p>
       {labels.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">

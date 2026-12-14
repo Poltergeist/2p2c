@@ -11,6 +11,10 @@ import {
   type Formula,
 } from "./meal";
 
+/** A kcal or gram value in German notation, at most one decimal: 1234.56 → "1.234,6". */
+export const formatNumber = (n: number): string =>
+  n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+
 const QUARTERS: Record<number, string> = { 1: "¼", 2: "½", 3: "¾" };
 
 /** A Block amount as a fraction where possible: 0.5 → "½", 2.5 → "2½". */
@@ -34,7 +38,7 @@ export const formatCounts = (counts: Counts): string =>
 /** One deviation in German, e.g. "½ P zu viel", "+1 F extra", "V fehlt". */
 export function formatDeviation(deviation: Deviation): string {
   if ("kcal" in deviation)
-    return `S über ${SAUCE_CAP_KCAL} kcal (${deviation.kcal.toLocaleString("de-DE")} kcal)`;
+    return `S über ${SAUCE_CAP_KCAL} kcal (${formatNumber(deviation.kcal)} kcal)`;
   if (!("amount" in deviation)) return "V fehlt";
   const { kind, block, amount } = deviation;
   const blocks = formatBlocks(amount);

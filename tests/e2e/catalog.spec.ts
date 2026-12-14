@@ -27,7 +27,7 @@ test("Catalog: Foods grouped by Block type with counts, tiers and labels", async
   await expect(food("Lachs")).toContainText("Fettes Protein");
   await expect(food("Lachs")).toContainText("260 kcal");
   await expect(food("Lachs")).toContainText("26 g Protein");
-  await expect(food("Mayo")).toContainText("abmessen");
+  await expect(food("Mayo")).toContainText("Abmessen");
 });
 
 test("navigation between Builder and Catalog respects the base path", async ({

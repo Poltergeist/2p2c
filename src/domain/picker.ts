@@ -5,13 +5,14 @@
  * what is already picked. Nothing is hidden and nothing is picked
  * automatically: ordering only.
  */
+import { isSauceFat, type Flavor } from "./catalog";
 import type { BlockType, Counts } from "./meal";
 
 /** The parts of a Food the picker needs. */
 export interface PickerFood {
   id: string;
   counts: Counts;
-  flavor: "sweet" | "savory" | "neutral";
+  flavor: Flavor;
   tags: readonly string[];
 }
 
@@ -24,12 +25,6 @@ export interface PickerOption<T extends PickerFood> {
    */
   fills: BlockType | null;
 }
-
-/** In the S list: sauce-tagged F Foods count as F, not S. */
-const isSauceFat = (food: PickerFood) =>
-  !food.counts.S && !!food.counts.F && food.tags.includes("sauce");
-
-type Flavor = PickerFood["flavor"];
 
 /** Flavor order after a savory or sweet pick. */
 const AFFINITY: Record<"savory" | "sweet", readonly Flavor[]> = {
@@ -63,6 +58,7 @@ export function pickerOptions<T extends PickerFood>(
     block === null
       ? foods
       : foods.filter(
+          // In the S list, sauce-tagged F Foods are listed and fill F.
           (food) => food.counts[block] || (block === "S" && isSauceFat(food)),
         );
   const ordered = lean

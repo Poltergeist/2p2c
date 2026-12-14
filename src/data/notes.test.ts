@@ -10,7 +10,7 @@ const ofKind = (kind: string) =>
     .sort((a, b) => a.data.order - b.data.order);
 
 describe("Note schema rejects malformed entries", () => {
-  const valid = { kind: "rule", order: 1, title: "C ist der Hebel" };
+  const valid = { kind: "principle", order: 1, title: "C ist der Hebel" };
 
   it("accepts a well-formed note", () => {
     expect(noteSchema.safeParse(valid).success).toBe(true);
@@ -18,7 +18,7 @@ describe("Note schema rejects malformed entries", () => {
 
   it.each([
     ["unknown kind", { ...valid, kind: "tip" }],
-    ["missing order", { kind: "rule", title: "x" }],
+    ["missing order", { kind: "principle", title: "x" }],
     ["fractional order", { ...valid, order: 1.5 }],
     ["empty title", { ...valid, title: "" }],
     ["unknown key", { ...valid, kcal: 1 }],
@@ -28,8 +28,8 @@ describe("Note schema rejects malformed entries", () => {
 });
 
 describe("Notes", () => {
-  it("are the five rules from the cheat sheet, in sheet order", () => {
-    expect(ofKind("rule").map((n) => n.data.title)).toEqual([
+  it("are the five principles (UI: Regeln) from the cheat sheet, in sheet order", () => {
+    expect(ofKind("principle").map((n) => n.data.title)).toEqual([
       "C ist der Hebel",
       "Fettes Protein = 1P + 1F",
       "Bratfett zählt",
@@ -53,7 +53,7 @@ describe("Notes", () => {
   });
 
   it("have a unique order per kind and a body", () => {
-    for (const kind of ["rule", "practical", "daylicious"]) {
+    for (const kind of ["principle", "practical", "daylicious"]) {
       const orders = ofKind(kind).map((n) => n.data.order);
       expect(new Set(orders).size).toBe(orders.length);
     }

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { loadFoods } from "../data/load";
-import { filterFoods, foodLabels, groupByBlockType } from "./catalog";
+import {
+  filterFoods,
+  foodLabels,
+  groupByBlockType,
+  isSauceFat,
+} from "./catalog";
 
 const foods = loadFoods();
 const byId = (id: string) => {
@@ -51,9 +56,9 @@ describe("foodLabels", () => {
   });
 
   it("labels sauces with their Sauce tier", () => {
-    expect(foodLabels(byId("sriracha"))).toEqual(["fast frei"]);
+    expect(foodLabels(byId("sriracha"))).toEqual(["Fast frei"]);
     expect(foodLabels(byId("teriyaki"))).toEqual(["Alltag (50–100 kcal)"]);
-    expect(foodLabels(byId("mayo"))).toEqual(["abmessen (100–250+ kcal)"]);
+    expect(foodLabels(byId("mayo"))).toEqual(["Abmessen (100–250+ kcal)"]);
   });
 
   it("labels F Foods tagged sauce as usable for S", () => {
@@ -63,6 +68,18 @@ describe("foodLabels", () => {
   it("gives plain Foods no labels", () => {
     expect(foodLabels(byId("chicken-breast"))).toEqual([]);
     expect(foodLabels(byId("whole-milk"))).toEqual([]);
+  });
+});
+
+describe("isSauceFat", () => {
+  it("is an F Food tagged sauce that does not count S", () => {
+    expect(isSauceFat(byId("pesto"))).toBe(true);
+  });
+
+  it("excludes S Foods, untagged F Foods and sauce-tagged Foods without F", () => {
+    expect(isSauceFat({ counts: { F: 1, S: 1 }, tags: ["sauce"] })).toBe(false);
+    expect(isSauceFat(byId("avocado"))).toBe(false);
+    expect(isSauceFat(byId("teriyaki"))).toBe(false);
   });
 });
 

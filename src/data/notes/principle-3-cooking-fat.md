@@ -1,5 +1,5 @@
 ---
-kind: rule
+kind: principle
 order: 3
 title: Bratfett zählt
 ---
