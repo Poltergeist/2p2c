@@ -10,6 +10,7 @@ export default defineConfig(
   {
     ignores: [
       "dist/",
+      ".claude/",
       ".astro/",
       "node_modules/",
       "test-results/",

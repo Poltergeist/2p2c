@@ -5,3 +5,4 @@ docs/
 test-results/
 playwright-report/
 *.md
+.claude/
