@@ -1,0 +1,3 @@
+# Meal status is computed from summed counts, not slot assignment
+
+A meal's status (fits / missing / over) is computed by summing the `counts` of every picked food per block type and comparing each sum against the formula's number or range. Foods are never assigned to individual slots. Fatty proteins (1P + 1F), composites (2.5P + 2C + 1F) and fractional counts (½C milk) would make slot matching ambiguous and order-dependent; summing has one answer, is a pure function, and keeps the meal URL a plain list of food ids. The slot boxes in the builder are a rendering of those sums, not a data structure.
