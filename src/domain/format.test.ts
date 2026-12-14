@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formatBlocks, formatCounts } from "./format";
+import { formatBlocks, formatCounts, formatStatus } from "./format";
+import { evaluate } from "./meal";
 
 describe("formatBlocks – Block amounts as fractions", () => {
   it.each([
@@ -27,5 +28,37 @@ describe("formatCounts – Counts in P, C, F, V, S order", () => {
   it("uses fractions", () => {
     expect(formatCounts({ C: 0.5, F: 0.5 })).toBe("½C + ½F");
     expect(formatCounts({ P: 2.5, C: 2, F: 1 })).toBe("2½P + 2C + 1F");
+  });
+});
+
+describe("formatStatus – German Status line", () => {
+  it("says Passt when the Meal fits", () => {
+    expect(formatStatus({ fits: true, deviations: [] })).toBe("Passt");
+  });
+
+  it("lists every deviation, with fractions", () => {
+    expect(
+      formatStatus({
+        fits: false,
+        deviations: [
+          { kind: "over", block: "P", amount: 0.5 },
+          { kind: "missing", block: "C", amount: 1 },
+          { kind: "missing", block: "F", amount: 2 },
+          { kind: "extra", block: "F", amount: 1.5 },
+          { kind: "missing", block: "V" },
+          { kind: "over", block: "S", kcal: 150 },
+        ],
+      }),
+    ).toBe(
+      "½ P zu viel · 1 C fehlt · 2 F fehlen · +1½ F extra · V fehlt · S über 100 kcal (150 kcal)",
+    );
+  });
+
+  it("formats a real evaluation", () => {
+    const { status } = evaluate(
+      { P: 2, C: 2, V: "expected", S: "allowed" },
+      [{ id: "frosta", kcal: 600, protein: 50, counts: { P: 2.5, C: 2, F: 1 } }],
+    );
+    expect(formatStatus(status)).toBe("½ P zu viel · +1 F extra · V fehlt");
   });
 });

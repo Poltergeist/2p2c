@@ -2,7 +2,13 @@
  * Display formatting for Blocks. Pure and framework-free; shared by Catalog,
  * Builder and Print.
  */
-import { BLOCK_TYPES, type Counts } from "./meal";
+import {
+  BLOCK_TYPES,
+  SAUCE_CAP_KCAL,
+  type Counts,
+  type Deviation,
+  type Evaluation,
+} from "./meal";
 
 const QUARTERS: Record<number, string> = { 1: "¼", 2: "½", 3: "¾" };
 
@@ -23,3 +29,19 @@ export const formatCounts = (counts: Counts): string =>
   BLOCK_TYPES.filter((block) => counts[block])
     .map((block) => `${formatBlocks(counts[block] ?? 0)}${block}`)
     .join(" + ");
+
+/** One deviation in German, e.g. "½ P zu viel", "+1 F extra", "V fehlt". */
+export function formatDeviation(deviation: Deviation): string {
+  if ("kcal" in deviation)
+    return `S über ${SAUCE_CAP_KCAL} kcal (${deviation.kcal.toLocaleString("de-DE")} kcal)`;
+  if (!("amount" in deviation)) return "V fehlt";
+  const { kind, block, amount } = deviation;
+  const blocks = formatBlocks(amount);
+  if (kind === "extra") return `+${blocks} ${block} extra`;
+  if (kind === "over") return `${blocks} ${block} zu viel`;
+  return `${blocks} ${block} ${amount > 1 ? "fehlen" : "fehlt"}`;
+}
+
+/** The Status line: "Passt" or every deviation joined with " · ". */
+export const formatStatus = ({ fits, deviations }: Evaluation["status"]) =>
+  fits ? "Passt" : deviations.map(formatDeviation).join(" · ");

@@ -57,18 +57,40 @@ const amountSchema = z.union([
     }),
 ]);
 
+/** V and S: "expected" (bare on the sheet) or "allowed" (in parentheses, e.g. Cut Snack "(+ V)"). */
+const flagSchema = z.enum(["expected", "allowed"]);
+
 export const formulaSchema = z.strictObject({
   P: amountSchema.optional(),
   C: amountSchema.optional(),
   F: amountSchema.optional(),
-  V: z.boolean().optional(),
-  S: z.boolean().optional(),
+  V: flagSchema.optional(),
+  S: flagSchema.optional(),
 });
 
 export const mealSchema = z.enum(["breakfast", "lunch", "dinner", "snack"]);
 
-/** One Phase: its Formulas keyed by Meal. */
-export const phaseFormulasSchema = z.partialRecord(mealSchema, formulaSchema);
+export const phaseSchema = z.enum(["cut", "maintenance", "diet-break"]);
+
+/**
+ * One Phase: a Formula for every Meal, plus Flex and the day total as
+ * descriptive text for Print — or an alias of another Phase (Diet break →
+ * Maintenance).
+ */
+export const phaseEntrySchema = z.union([
+  z.strictObject({
+    meals: z.strictObject({
+      breakfast: formulaSchema,
+      lunch: formulaSchema,
+      dinner: formulaSchema,
+      snack: formulaSchema,
+    }),
+    flex: z.string().min(1),
+    dayTotal: z.string().min(1),
+  }),
+  z.strictObject({ aliasOf: phaseSchema }),
+]);
 
 export type FoodData = z.infer<typeof foodSchema>;
 export type FormulaData = z.infer<typeof formulaSchema>;
+export type PhaseEntryData = z.infer<typeof phaseEntrySchema>;

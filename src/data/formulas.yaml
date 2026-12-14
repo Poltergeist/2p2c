@@ -1,3 +1,24 @@
-# Formulas per Phase, keyed by Meal. P/C/F: exact number or [min, max]. V/S: flags.
+# Formulas per Phase, keyed by Meal (cheat sheet, page 2).
+# P/C/F: exact number or [min, max]. V/S: expected (bare on the sheet) or
+# allowed (in parentheses). S is a sauce allowance (capped at 100 kcal), so it
+# is never reported missing; it is "allowed" wherever the sheet lists it.
+# flex and dayTotal are descriptive text for the Print page only.
 cut:
-  lunch: { P: 2, C: 2, V: true, S: true }
+  meals:
+    breakfast: { P: 2, C: [1, 2], F: [0, 1] }
+    lunch: { P: 2, C: 2, V: expected, S: allowed }
+    dinner: { P: 2, C: 2, V: expected, S: allowed }
+    snack: { P: 1, V: allowed }
+  flex: 250 kcal
+  dayTotal: 7P + 5–6C + ~1F, ~175 g Protein
+maintenance:
+  meals:
+    breakfast: { P: 2, C: 2, F: 1 }
+    lunch: { P: 2, C: 3, V: expected, S: allowed }
+    dinner: { P: 2, C: 3, F: 1, V: expected, S: allowed }
+    snack: { P: 1, C: 1 }
+  flex: 250–300 kcal
+  dayTotal: 7P + 9C + ~2F
+# Rule 4: a diet break switches to the Maintenance column.
+diet-break:
+  aliasOf: maintenance
