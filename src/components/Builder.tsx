@@ -5,6 +5,8 @@ import { phasePreference } from "../domain/phase-preference";
 import {
   DEFAULT_MEAL,
   DEFAULT_PHASE,
+  MEALS,
+  PHASES,
   decode,
   encode,
   type Meal,
@@ -12,25 +14,21 @@ import {
   type Phase,
 } from "../domain/url-state";
 import {
+  SAUCE_CAP_KCAL,
   evaluate,
   type BlockType,
   type CountedBlockType,
-  type Deviation,
-  type Formula,
   type MealFood,
   type SlotState,
 } from "../domain/meal";
+import { formulaFor, type FormulaTable } from "../domain/formulas";
+import { formatCounts, formatStatus } from "../domain/format";
 
 export interface BuilderFood extends MealFood {
   name: string;
   portion: string;
   formerIds?: string[];
 }
-
-/** Formulas per Phase, keyed by Meal — only what the data defines. */
-export type FormulaTable = Partial<
-  Record<string, Partial<Record<Meal, Formula>>>
->;
 
 interface Props {
   foods: BuilderFood[];
@@ -54,24 +52,20 @@ const mealLabel: Record<Meal, string> = {
 const shareUrl = (state: MealState) =>
   new URL(withBase(`?${encode(state)}`), window.location.origin).href;
 
-/** Reads the Meal from the URL. A Phase/Meal without Formula data falls back to the defaults. */
-function initialMeal(foods: BuilderFood[], formulas: FormulaTable) {
-  const decoded = decode(new URLSearchParams(window.location.search), foods);
-  let storage: Storage | undefined;
+function storage(): Storage | undefined {
   try {
-    storage = window.localStorage;
+    return window.localStorage;
   } catch {
-    storage = undefined;
+    return undefined;
   }
-  let phase = phasePreference(storage).initial(decoded);
-  let meal = decoded.meal;
-  if (!formulas[phase]?.[meal]) {
-    phase = DEFAULT_PHASE;
-    meal = DEFAULT_MEAL;
-  }
+}
+
+/** Reads the Meal from the URL; without a Phase in the URL, the remembered Phase applies. */
+function initialMeal(foods: BuilderFood[]) {
+  const decoded = decode(new URLSearchParams(window.location.search), foods);
   return {
-    phase,
-    meal,
+    phase: phasePreference(storage()).initial(decoded),
+    meal: decoded.meal,
     foodIds: decoded.foodIds,
     unknownIds: decoded.unknownIds,
   };
@@ -98,24 +92,60 @@ const border: Record<BlockType, string> = {
 const formatNumber = (n: number) =>
   n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
 
-const formatCounts = (counts: MealFood["counts"]) =>
-  BLOCK_ORDER.filter((b) => counts[b])
-    .map((b) => `${formatNumber(counts[b] ?? 0)}${b}`)
-    .join(" + ");
+/** A partly filled Slot: left half in the Block colour. */
+const halfFill: Record<CountedBlockType, string> = {
+  P: "bg-linear-to-r from-block-p from-50% to-transparent to-50%",
+  C: "bg-linear-to-r from-block-c from-50% to-transparent to-50%",
+  F: "bg-linear-to-r from-block-f from-50% to-transparent to-50%",
+};
 
-const formatDeviation = ({ kind, block, amount }: Deviation) =>
-  `${formatNumber(amount)} ${block} ${kind === "over" ? "zu viel" : amount > 1 ? "fehlen" : "fehlt"}`;
+/** A row of toggle buttons; the current option is aria-pressed. */
+function Switch<T extends string>({
+  label,
+  options,
+  labels,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly T[];
+  labels: Record<T, string>;
+  value: T;
+  onChange: (next: T) => void;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="border-line bg-raised flex rounded-full border p-1"
+    >
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={option === value}
+          onClick={() => option !== value && onChange(option)}
+          className="aria-pressed:bg-ink aria-pressed:text-surface min-h-11 flex-1 rounded-full px-2 text-sm font-medium"
+        >
+          {labels[option]}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
   const base = "inline-block size-8 rounded-md border-2";
   const cls =
     state === "filled"
       ? `${accent[block]} ${border[block]}`
-      : state === "over"
-        ? `${accent[block]} border-warn opacity-60`
-        : state === "required-empty"
-          ? border[block]
-          : `${border[block]} border-dashed opacity-60`;
+      : state === "partial"
+        ? `${border[block]} ${halfFill[block]}`
+        : state === "over"
+          ? `${accent[block]} border-warn opacity-60`
+          : state === "required-empty"
+            ? border[block]
+            : `${border[block]} border-dashed opacity-60`;
   return (
     <span className={`${base} ${cls}`} data-slot={state} aria-hidden="true" />
   );
@@ -134,13 +164,13 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   // mismatch the server-rendered default Meal.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const initial = initialMeal(foods, formulas);
+    const initial = initialMeal(foods);
     setPhase(initial.phase);
     setMeal(initial.meal);
     setPicked(initial.foodIds);
     setUnknownIds(initial.unknownIds);
     setLoaded(true);
-  }, [foods, formulas]);
+  }, [foods]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -152,10 +182,16 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
     );
   }, [loaded, phase, meal, picked]);
 
-  const formula = formulas[phase]?.[meal] ?? {};
+  const formula = formulaFor(formulas, phase, meal);
   const byId = new Map(foods.map((f) => [f.id, f]));
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
+
+  /** An explicit Phase switch: the only place the Phase is remembered. */
+  const switchPhase = (next: Phase) => {
+    setPhase(next);
+    phasePreference(storage()).remember(next);
+  };
 
   const add = (id: string) => setPicked((p) => [...p, id]);
   const removeAt = (index: number) =>
@@ -206,6 +242,20 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
             Teilen
           </button>
         </div>
+        <Switch
+          label="Phase"
+          options={PHASES}
+          labels={phaseLabel}
+          value={phase}
+          onChange={switchPhase}
+        />
+        <Switch
+          label="Mahlzeit"
+          options={MEALS}
+          labels={mealLabel}
+          value={meal}
+          onChange={setMeal}
+        />
         {shareNotice && (
           <p role="status" className="text-muted text-sm break-all">
             {shareNotice}
@@ -236,21 +286,22 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
             </div>
           ))}
           {slots.V && (
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5" data-testid="slot-v">
               <span
-                className={`${accent.V} inline-block size-3 rounded-full`}
+                className={`${slots.V.present ? accent.V : ""} border-block-v inline-block size-3 rounded-full border-2 ${slots.V.flag === "allowed" ? "border-dashed" : ""}`}
                 aria-hidden="true"
               />
-              V frei
+              {slots.V.flag === "allowed" ? "(V) frei, optional" : "V frei"}
+              {slots.V.present && " ✓"}
             </span>
           )}
           {slots.S && (
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5" data-testid="slot-s">
               <span
-                className={`${accent.S} inline-block size-3 rounded-full`}
+                className={`${slots.S.kcal > 0 ? accent.S : ""} border-block-s inline-block size-3 rounded-full border-2`}
                 aria-hidden="true"
               />
-              S ≤ 100 kcal
+              S {formatNumber(slots.S.kcal)} / {SAUCE_CAP_KCAL} kcal
             </span>
           )}
         </div>
@@ -274,9 +325,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
             status.fits ? "text-fits font-semibold" : "text-warn font-semibold"
           }
         >
-          {status.fits
-            ? "Passt"
-            : status.deviations.map(formatDeviation).join(" · ")}
+          {formatStatus(status)}
         </p>
       </section>
 

@@ -4,7 +4,7 @@ test("a Meal URL restores the Meal, and every change is written back to the URL"
   page,
 }) => {
   await page.goto(
-    "./?phase=cut&meal=lunch&f=chicken-breast,rice,chicken-breast",
+    "./?phase=cut&meal=lunch&f=chicken-breast,rice,chicken-breast,broccoli",
   );
 
   const status = page.getByTestId("status");
@@ -16,7 +16,7 @@ test("a Meal URL restores the Meal, and every change is written back to the URL"
   await page.getByRole("button", { name: "Reis hinzufügen" }).click();
   await expect(status).toHaveText("Passt");
   await expect(page).toHaveURL(
-    /\/2p2c\/\?phase=cut&meal=lunch&f=chicken-breast,rice,chicken-breast,rice$/,
+    /\/2p2c\/\?phase=cut&meal=lunch&f=chicken-breast,rice,chicken-breast,broccoli,rice$/,
   );
 
   await page.reload();

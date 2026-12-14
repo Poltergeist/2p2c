@@ -55,10 +55,9 @@ describe("formatStatus – German Status line", () => {
   });
 
   it("formats a real evaluation", () => {
-    const { status } = evaluate(
-      { P: 2, C: 2, V: "expected", S: "allowed" },
-      [{ id: "frosta", kcal: 600, protein: 50, counts: { P: 2.5, C: 2, F: 1 } }],
-    );
+    const { status } = evaluate({ P: 2, C: 2, V: "expected", S: "allowed" }, [
+      { id: "frosta", kcal: 600, protein: 50, counts: { P: 2.5, C: 2, F: 1 } },
+    ]);
     expect(formatStatus(status)).toBe("½ P zu viel · +1 F extra · V fehlt");
   });
 });

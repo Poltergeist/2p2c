@@ -8,13 +8,12 @@ import { phaseEntrySchema } from "./schema";
 const formulas = loadFormulas();
 
 describe("Formula table", () => {
-  it.each(PHASES.flatMap((phase) => MEALS.map((meal) => [phase, meal])))(
-    "%s × %s resolves to a Formula",
-    (phase, meal) => {
-      const formula = formulaFor(formulas, phase, meal);
-      expect(formula.P).toBeDefined();
-    },
-  );
+  it.each(
+    PHASES.flatMap((phase) => MEALS.map((meal) => [phase, meal] as const)),
+  )("%s × %s resolves to a Formula", (phase, meal) => {
+    const formula = formulaFor(formulas, phase, meal);
+    expect(formula.P).toBeDefined();
+  });
 
   it("Diet break uses the Maintenance Formulas", () => {
     for (const meal of MEALS)
@@ -74,15 +73,18 @@ describe("Formula schema rejects malformed entries", () => {
 
   it("accepts a Phase and an alias", () => {
     expect(phaseEntrySchema.safeParse(valid).success).toBe(true);
-    expect(
-      phaseEntrySchema.safeParse({ aliasOf: "maintenance" }).success,
-    ).toBe(true);
+    expect(phaseEntrySchema.safeParse({ aliasOf: "maintenance" }).success).toBe(
+      true,
+    );
   });
 
   it.each([
     ["a missing Meal", { ...valid, meals: { ...meals, snack: undefined } }],
     ["a boolean V flag", { ...valid, meals: { ...meals, lunch: { V: true } } }],
-    ["an inverted range", { ...valid, meals: { ...meals, lunch: { C: [2, 1] } } }],
+    [
+      "an inverted range",
+      { ...valid, meals: { ...meals, lunch: { C: [2, 1] } } },
+    ],
     ["an unknown alias target", { aliasOf: "bulk" }],
     ["missing Flex", { meals, dayTotal: "7P" }],
   ])("rejects %s", (_, entry) => {

@@ -57,11 +57,7 @@ export type Deviation =
  * sum; "over" boxes are Blocks beyond the Formula's maximum.
  */
 export type SlotState =
-  | "filled"
-  | "partial"
-  | "required-empty"
-  | "optional-empty"
-  | "over";
+  "filled" | "partial" | "required-empty" | "optional-empty" | "over";
 
 export interface SlotRendering {
   /** Counted Block types of the Formula, in P, C, F order. */
@@ -114,13 +110,15 @@ export function evaluate(
   }
 
   if (!formula.V) {
-    if (sums.V > 0) deviations.push({ kind: "extra", block: "V", amount: sums.V });
+    if (sums.V > 0)
+      deviations.push({ kind: "extra", block: "V", amount: sums.V });
   } else if (formula.V === "expected" && sums.V === 0) {
     deviations.push({ kind: "missing", block: "V" });
   }
 
   if (!formula.S) {
-    if (sums.S > 0) deviations.push({ kind: "extra", block: "S", amount: sums.S });
+    if (sums.S > 0)
+      deviations.push({ kind: "extra", block: "S", amount: sums.S });
   } else if (sauceKcal > SAUCE_CAP_KCAL) {
     deviations.push({ kind: "over", block: "S", kcal: sauceKcal });
   }

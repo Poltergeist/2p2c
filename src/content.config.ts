@@ -1,10 +1,6 @@
 import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
-import {
-  exampleMealSchema,
-  foodSchema,
-  phaseEntrySchema,
-} from "./data/schema";
+import { exampleMealSchema, foodSchema, phaseEntrySchema } from "./data/schema";
 
 const foods = defineCollection({
   loader: file("src/data/foods.yaml"),

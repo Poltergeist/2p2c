@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import Builder, { type FormulaTable } from "../components/Builder";
+import Builder from "../components/Builder";
+import { formulaFor, type FormulaTable } from "../domain/formulas";
+import { MEALS, PHASES } from "../domain/url-state";
 import { BLOCK_TYPES } from "../domain/meal";
 
 const mainBlock = (counts: Partial<Record<string, number>>) =>
@@ -19,7 +21,9 @@ const formulas: FormulaTable = Object.fromEntries(
 const examples = (await getCollection("exampleMeals")).map(
   (entry) => entry.data,
 );
-if (!formulas.cut?.lunch) throw new Error("Formula Cut × Lunch is missing");
+// Fails the build when any Phase × Meal lacks a Formula.
+for (const phase of PHASES)
+  for (const meal of MEALS) formulaFor(formulas, phase, meal);
 ---
 
 <Layout title="Builder">

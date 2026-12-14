@@ -82,10 +82,7 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
   });
 
   it("a Composite fills several Block types at once, with fractional over", () => {
-    const result = evaluate(
-      cutLunch,
-      pick("frosta-high-protein", "broccoli"),
-    );
+    const result = evaluate(cutLunch, pick("frosta-high-protein", "broccoli"));
 
     expect(result.status.deviations).toEqual([
       { kind: "over", block: "P", amount: 0.5 },
@@ -179,12 +176,14 @@ describe("evaluate – Cut × Breakfast (2P + 1–2C + 0–1F)", () => {
   });
 
   it("reports missing below and over above a range", () => {
-    expect(evaluate(cutBreakfast, pick("skyr", "skyr")).status.deviations).toEqual([
-      { kind: "missing", block: "C", amount: 1 },
-    ]);
     expect(
-      evaluate(cutBreakfast, pick("skyr", "skyr", "oats", "oats", "oats", "whole-eggs"))
-        .status.deviations,
+      evaluate(cutBreakfast, pick("skyr", "skyr")).status.deviations,
+    ).toEqual([{ kind: "missing", block: "C", amount: 1 }]);
+    expect(
+      evaluate(
+        cutBreakfast,
+        pick("skyr", "skyr", "oats", "oats", "oats", "whole-eggs"),
+      ).status.deviations,
     ).toEqual([
       { kind: "over", block: "P", amount: 1 },
       { kind: "over", block: "C", amount: 1 },
@@ -203,7 +202,14 @@ describe("evaluate – Cut × Breakfast (2P + 1–2C + 0–1F)", () => {
   it("vegetables without a V in the Formula are extra", () => {
     const result = evaluate(
       cutBreakfast,
-      pick("cottage-cheese", "turkey-cold-cuts", "wholegrain-bread", "wholegrain-bread", "cucumber", "tomato"),
+      pick(
+        "cottage-cheese",
+        "turkey-cold-cuts",
+        "wholegrain-bread",
+        "wholegrain-bread",
+        "cucumber",
+        "tomato",
+      ),
     );
 
     expect(result.status.deviations).toEqual([
@@ -218,9 +224,9 @@ describe("evaluate – Snack", () => {
     const cutSnack = formula("cut", "snack");
 
     expect(evaluate(cutSnack, pick("whey-shake")).status.fits).toBe(true);
-    expect(
-      evaluate(cutSnack, pick("whey-shake", "carrots")).status.fits,
-    ).toBe(true);
+    expect(evaluate(cutSnack, pick("whey-shake", "carrots")).status.fits).toBe(
+      true,
+    );
     expect(evaluate(cutSnack, []).slots.V).toEqual({
       flag: "allowed",
       present: false,
@@ -242,12 +248,18 @@ describe("evaluate – Snack", () => {
 
 describe("evaluate – switching Phase keeps the Foods and swaps the Formula", () => {
   it("the same Lunch fits Cut and is 1C short in Maintenance and Diet break", () => {
-    const foods = pick("chicken-breast", "chicken-breast", "rice", "rice", "broccoli");
+    const foods = pick(
+      "chicken-breast",
+      "chicken-breast",
+      "rice",
+      "rice",
+      "broccoli",
+    );
 
     expect(evaluate(formula("cut", "lunch"), foods).status.fits).toBe(true);
     for (const phase of ["maintenance", "diet-break"] as const)
-      expect(evaluate(formula(phase, "lunch"), foods).status.deviations).toEqual([
-        { kind: "missing", block: "C", amount: 1 },
-      ]);
+      expect(
+        evaluate(formula(phase, "lunch"), foods).status.deviations,
+      ).toEqual([{ kind: "missing", block: "C", amount: 1 }]);
   });
 });
