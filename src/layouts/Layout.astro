@@ -1,0 +1,35 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/url";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <title>{title} · Meal Blocks</title>
+  </head>
+  <body class="bg-surface text-ink min-h-dvh antialiased">
+    <header class="border-line border-b">
+      <nav class="mx-auto flex max-w-xl items-center gap-4 px-4">
+        <a href={withBase()} class="flex min-h-12 items-center font-semibold">
+          Meal Blocks
+        </a>
+        <a href={withBase()} class="text-muted flex min-h-12 items-center">
+          Builder
+        </a>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-xl px-4 py-4">
+      <slot />
+    </main>
+  </body>
+</html>

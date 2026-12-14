@@ -1,0 +1,59 @@
+import { z } from "astro/zod";
+
+export const blockTypeSchema = z.enum(["P", "C", "F", "V", "S"]);
+
+export const tagSchema = z.enum([
+  "family",
+  "quick",
+  "meal-prep",
+  "sauce",
+  "high-fiber",
+  "salty",
+]);
+
+export const flavorSchema = z.enum(["sweet", "savory", "neutral"]);
+
+export const countsSchema = z
+  .partialRecord(blockTypeSchema, z.number().positive())
+  .refine((counts) => Object.keys(counts).length > 0, {
+    message: "counts needs at least one Block type",
+  });
+
+export const foodSchema = z.strictObject({
+  id: z
+    .string()
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be English kebab-case"),
+  name: z.string().min(1),
+  portion: z.string().min(1),
+  kcal: z.number().nonnegative(),
+  protein: z.number().nonnegative(),
+  counts: countsSchema,
+  flavor: flavorSchema,
+  tags: z.array(tagSchema).default([]),
+});
+
+/** Exact number of Blocks or an inclusive [min, max] range. */
+const amountSchema = z.union([
+  z.number().nonnegative(),
+  z
+    .tuple([z.number().nonnegative(), z.number().nonnegative()])
+    .refine(([min, max]) => min <= max, {
+      message: "range min must be <= max",
+    }),
+]);
+
+export const formulaSchema = z.strictObject({
+  P: amountSchema.optional(),
+  C: amountSchema.optional(),
+  F: amountSchema.optional(),
+  V: z.boolean().optional(),
+  S: z.boolean().optional(),
+});
+
+export const mealSchema = z.enum(["breakfast", "lunch", "dinner", "snack"]);
+
+/** One Phase: its Formulas keyed by Meal. */
+export const phaseFormulasSchema = z.partialRecord(mealSchema, formulaSchema);
+
+export type FoodData = z.infer<typeof foodSchema>;
+export type FormulaData = z.infer<typeof formulaSchema>;

@@ -1,0 +1,67 @@
+# Food IDs are permanent: never rename or delete one (shared Meal URLs reference them).
+# kcal/protein are approximate, for the stated portion.
+
+# --- P ---
+- id: chicken-breast
+  name: Hähnchenbrust
+  portion: 120 g roh
+  kcal: 130
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family, quick]
+
+- id: turkey-breast
+  name: Putenbrust
+  portion: 120 g roh
+  kcal: 130
+  protein: 28
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family, quick]
+
+- id: lean-beef-mince
+  name: Rinderhack mager (5 %)
+  portion: 120 g roh
+  kcal: 150
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family]
+
+- id: tuna
+  name: Thunfisch im eigenen Saft
+  portion: 1 Dose, abgetropft
+  kcal: 110
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick]
+
+# --- C ---
+- id: rice
+  name: Reis
+  portion: 40 g roh
+  kcal: 140
+  protein: 3
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [family, meal-prep]
+
+- id: pasta
+  name: Nudeln
+  portion: 40 g roh
+  kcal: 145
+  protein: 5
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [family, quick]
+
+- id: potatoes
+  name: Kartoffeln
+  portion: 200 g
+  kcal: 150
+  protein: 4
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [family]

@@ -1,0 +1,3 @@
+# Formulas per Phase, keyed by Meal. P/C/F: exact number or [min, max]. V/S: flags.
+cut:
+  lunch: { P: 2, C: 2, V: true, S: true }
