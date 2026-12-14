@@ -1,0 +1,406 @@
+---
+/**
+ * The cheat sheet regenerated from the collections: two A4 pages when
+ * printed. Static HTML, no island.
+ */
+import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { getExampleMeals } from "../data/example-meals";
+import {
+  SAUCE_TIERS,
+  foodLabels,
+  groupByBlockType,
+  isSauceFat,
+} from "../domain/catalog";
+import { formatCounts, formatFormula, formatNumber } from "../domain/format";
+import { formulaFor, phaseInfo, type FormulaTable } from "../domain/formulas";
+import {
+  MEAL_LABEL,
+  PHASE_LABEL,
+  SAUCE_TIER_LABEL,
+  blockTypeDescription,
+} from "../domain/labels";
+import { evaluate, type BlockType } from "../domain/meal";
+import { MEALS, PHASES } from "../domain/url-state";
+import { BLOCK_BG, BLOCK_BORDER } from "../lib/block-classes";
+import type { NoteData } from "../data/schema";
+
+const foods = (await getCollection("foods")).map((entry) => entry.data);
+const formulas: FormulaTable = Object.fromEntries(
+  (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
+);
+const examples = await getExampleMeals();
+/** Notes in `order`, each with its Markdown body rendered. */
+const notes = await Promise.all(
+  (await getCollection("notes"))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (note) => ({ ...note, Body: (await render(note)).Content })),
+);
+const notesOf = (kind: NoteData["kind"]) =>
+  notes.filter((note) => note.data.kind === kind);
+const daylicious = notesOf("daylicious");
+
+const foodById = new Map(foods.map((food) => [food.id, food]));
+const composites = foods
+  .filter((food) => food.kind)
+  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+const groups = groupByBlockType(foods.filter((food) => !food.kind));
+const group = (block: BlockType) =>
+  groups.find((g) => g.block === block)?.foods ?? [];
+/** F Foods tagged as sauce (pesto) also appear under S. */
+const sauceFats = foods.filter(isSauceFat);
+
+/** Phases with their own Formulas (Diet break is an alias, see principle 4). */
+const columns = PHASES.filter((phase) => {
+  const entry = formulas[phase];
+  return entry && !("aliasOf" in entry);
+});
+
+const tableBlocks = ["P", "C", "F"] as const;
+
+function foodOf(id: string) {
+  const food = foodById.get(id);
+  if (!food) throw new Error(`Example meal references unknown Food "${id}"`);
+  return food;
+}
+
+/** Example meal Foods with repeats collapsed: "2× Hähnchenbrust". */
+function exampleItems(ids: readonly string[]) {
+  const items = new Map<string, number>();
+  for (const id of ids) items.set(id, (items.get(id) ?? 0) + 1);
+  return [...items].map(
+    ([id, n]) => `${n > 1 ? `${n}× ` : ""}${foodOf(id).name}`,
+  );
+}
+const exampleRows = examples.map((example) => {
+  const { sums, totals } = evaluate(
+    formulaFor(formulas, example.phase, example.meal),
+    example.foods.map(foodOf),
+  );
+  return { example, items: exampleItems(example.foods), sums, totals };
+});
+---
+
+<Layout title="Drucken" wide>
+  <article class="print-sheet flex flex-col gap-6 print:gap-2">
+    <header>
+      <h1 class="text-xl font-semibold print:text-lg">
+        Meal Blocks – Spickzettel
+      </h1>
+      <p class="text-muted text-sm">
+        Blocks wählen, der Formel folgen, nichts tracken. Alle Werte sind
+        Näherungswerte.
+      </p>
+    </header>
+
+    <div class="grid gap-6 md:grid-cols-3 print:grid-cols-3 print:gap-3">
+      {tableBlocks.map((block) => (
+        <section class="flex flex-col gap-1">
+          <h2 class="block-heading">
+            <span
+              aria-hidden="true"
+              class:list={["block-badge", BLOCK_BG[block]]}
+            >
+              {block}
+            </span>
+            {block} · {blockTypeDescription(block)}
+          </h2>
+          <table class:list={["food-table", BLOCK_BORDER[block]]}>
+            <thead>
+              <tr>
+                <th>Lebensmittel</th>
+                <th>Portion</th>
+                <th class="num">kcal</th>
+                <th class="num">Blocks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {group(block).map((food) => (
+                <tr>
+                  <td>
+                    {food.name}
+                    {foodLabels(food).map((label) => (
+                      <span class="label">{label}</span>
+                    ))}
+                  </td>
+                  <td>{food.portion}</td>
+                  <td class="num">{formatNumber(food.kcal)}</td>
+                  <td class="num font-semibold">{formatCounts(food.counts)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 print:grid-cols-2 print:gap-3">
+      <section class="flex flex-col gap-1">
+        <h2 class="block-heading">
+          <span aria-hidden="true" class="block-badge bg-block-v">
+            V
+          </span>
+          V · {blockTypeDescription("V")}
+        </h2>
+        <p class="inline-list border-block-v">
+          {group("V")
+            .map(
+              (food) =>
+                `${food.name} (${food.portion}, ~${formatNumber(food.kcal)} kcal)`,
+            )
+            .join(" · ")}
+        </p>
+      </section>
+      <section class="flex flex-col gap-1">
+        <h2 class="block-heading">
+          <span aria-hidden="true" class="block-badge bg-block-s">
+            S
+          </span>
+          S · {blockTypeDescription("S")}
+        </h2>
+        <dl class="inline-list border-block-s">
+          {SAUCE_TIERS.map((tier) => (
+            <div>
+              <dt>{SAUCE_TIER_LABEL[tier]}:</dt>{" "}
+              <dd>
+                {[
+                  ...group("S")
+                    .filter((food) => food.sauceTier === tier)
+                    .map(
+                      (food) =>
+                        `${food.name} (${food.portion}, ~${formatNumber(food.kcal)} kcal)`,
+                    ),
+                  ...(tier === "measure"
+                    ? sauceFats.map(
+                        (food) =>
+                          `${food.name} (zählt als ${formatCounts(food.counts)})`,
+                      )
+                    : []),
+                ].join(" · ")}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <div class="page-2 grid gap-6 md:grid-cols-2 print:grid-cols-2 print:gap-3">
+      <section class="flex flex-col gap-1">
+        <h2 class="section-heading">Formeln</h2>
+        <table class="food-table border-line">
+          <thead>
+            <tr>
+              <th>Mahlzeit</th>
+              {columns.map((phase) => (
+                <th>{PHASE_LABEL[phase]}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {MEALS.map((meal) => (
+              <tr>
+                <th scope="row">{MEAL_LABEL[meal]}</th>
+                {columns.map((phase) => (
+                  <td class="font-semibold">
+                    {formatFormula(formulaFor(formulas, phase, meal))}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">Flex</th>
+              {columns.map((phase) => (
+                <td>{phaseInfo(formulas, phase).flex}</td>
+              ))}
+            </tr>
+            <tr>
+              <th scope="row">Tagessumme</th>
+              {columns.map((phase) => (
+                <td>{phaseInfo(formulas, phase).dayTotal}</td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-muted text-xs">
+          {PHASE_LABEL["diet-break"]} = Spalte {PHASE_LABEL.maintenance}.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-1">
+        <h2 class="section-heading">Komposits</h2>
+        <table class="food-table border-line">
+          <thead>
+            <tr>
+              <th>Komposit</th>
+              <th>Portion</th>
+              <th class="num">kcal</th>
+              <th class="num">Blocks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {composites.map((food) => (
+              <tr>
+                <td>
+                  {food.name}
+                  {foodLabels(food).map((label) => (
+                    <span class="label">{label}</span>
+                  ))}
+                </td>
+                <td>{food.portion}</td>
+                <td class="num">{formatNumber(food.kcal)}</td>
+                <td class="num font-semibold">{formatCounts(food.counts)}</td>
+              </tr>
+            ))}
+            {daylicious.map((note) => (
+              <tr>
+                <td>{note.data.title}</td>
+                <td colspan="3" class="note-body">
+                  <note.Body />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="flex flex-col gap-1">
+        <h2 class="section-heading">Regeln</h2>
+        <ol class="note-list">
+          {notesOf("principle").map((note) => (
+            <li class="note-body">
+              <strong>{note.data.title}.</strong> <note.Body />
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="flex flex-col gap-1">
+        <h2 class="section-heading">Praxis</h2>
+        <ul class="note-list">
+          {notesOf("practical").map((note) => (
+            <li class="note-body">
+              <strong>{note.data.title}:</strong> <note.Body />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-1 md:col-span-2 print:col-span-2">
+        <h2 class="section-heading">Beispielmahlzeiten</h2>
+        <ul class="note-list">
+          {exampleRows.map(({ example, items, sums, totals }) => (
+            <li>
+              <strong>
+                {example.title} ({MEAL_LABEL[example.meal]},{" "}
+                {PHASE_LABEL[example.phase]}):
+              </strong>{" "}
+              {items.join(" + ")} = {formatCounts(sums)} · ≈{" "}
+              {formatNumber(totals.kcal)} kcal / {formatNumber(totals.protein)}{" "}
+              g Protein
+              {example.note && <em> – {example.note}</em>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  @media print {
+    html {
+      font-size: 8.5pt;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    body {
+      background: white;
+    }
+    .page-2 {
+      break-before: page;
+    }
+    .print-sheet section,
+    .print-sheet tr {
+      break-inside: avoid;
+    }
+  }
+
+  .print-sheet .block-heading,
+  .print-sheet .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+  .print-sheet .block-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 0.3em;
+    /* Dark ink on the accent: readable for yellow F too. */
+    color: oklch(0.22 0.01 260);
+    font-weight: 700;
+  }
+  .print-sheet .food-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top-width: 3px;
+    font-size: 0.85rem;
+  }
+  .print-sheet .food-table th,
+  .print-sheet .food-table td {
+    padding: 0.15rem 0.2rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-sheet .food-table thead th {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+  .print-sheet .food-table .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .print-sheet .label {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.85em;
+  }
+  .print-sheet .inline-list {
+    border-left-width: 3px;
+    padding-left: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .print-sheet .inline-list dt {
+    display: inline;
+    font-weight: 600;
+  }
+  .print-sheet .inline-list dd {
+    display: inline;
+  }
+  .print-sheet .note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+  }
+  /* Rendered Markdown bodies run on after the note's bold title. */
+  .print-sheet .note-body p {
+    display: inline;
+  }
+  .print-sheet .note-body ul {
+    list-style: disc;
+    padding-left: 1rem;
+  }
+  .print-sheet ol.note-list {
+    list-style: decimal;
+    padding-left: 1.2rem;
+  }
+</style>

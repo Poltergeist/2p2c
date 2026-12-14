@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/url";
+
+interface Props {
+  title: string;
+  /** Wider content column, e.g. for the Print page. */
+  wide?: boolean;
+}
+
+const { title, wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <link rel="manifest" href={withBase("manifest.webmanifest")} />
+    <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
+    <meta name="apple-mobile-web-app-title" content="Blöcke" />
+    <!-- --color-surface per scheme -->
+    <meta
+      name="theme-color"
+      content="#fcfcf9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f1216"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>{title} · Meal Blocks</title>
+  </head>
+  <body class="bg-surface text-ink min-h-dvh antialiased">
+    <header class="border-line border-b print:hidden">
+      <nav
+        class:list={[
+          "mx-auto flex items-center gap-4 px-4",
+          wide ? "max-w-5xl" : "max-w-xl",
+        ]}
+      >
+        <a href={withBase()} class="flex min-h-12 items-center font-semibold">
+          Meal Blocks
+        </a>
+        <a href={withBase()} class="text-muted flex min-h-12 items-center">
+          Builder
+        </a>
+        <a
+          href={withBase("catalog")}
+          class="text-muted flex min-h-12 items-center"
+        >
+          Katalog
+        </a>
+        <a
+          href={withBase("print")}
+          class="text-muted flex min-h-12 items-center"
+        >
+          Drucken
+        </a>
+      </nav>
+    </header>
+    <main
+      class:list={[
+        "mx-auto px-4 py-4 print:max-w-none print:p-0",
+        wide ? "max-w-5xl" : "max-w-xl",
+      ]}
+    >
+      <slot />
+    </main>
+  </body>
+</html>

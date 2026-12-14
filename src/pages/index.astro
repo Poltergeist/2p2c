@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { getExampleMeals } from "../data/example-meals";
+import Builder from "../components/Builder";
+import type { FormulaTable } from "../domain/formulas";
+import { groupByBlockType } from "../domain/catalog";
+
+// Grouped by main Block type, then by German name.
+const foods = groupByBlockType(
+  (await getCollection("foods")).map((entry) => entry.data),
+).flatMap((group) => group.foods);
+const formulas: FormulaTable = Object.fromEntries(
+  (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
+);
+const examples = await getExampleMeals();
+---
+
+<Layout title="Builder">
+  <Builder client:load foods={foods} formulas={formulas} examples={examples} />
+</Layout>

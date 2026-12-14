@@ -1,0 +1,128 @@
+/** Seam 2 – data integrity of the Food catalog. */
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { describe, expect, it } from "vitest";
+import { loadFoods } from "./load";
+import { foodSchema } from "./schema";
+
+const rawFoods = parse(
+  readFileSync(new URL("./foods.yaml", import.meta.url), "utf8"),
+) as { id: string }[];
+const foods = loadFoods();
+const byId = (id: string) => {
+  const food = foods.find((f) => f.id === id);
+  if (!food) throw new Error(`unknown food ${id}`);
+  return food;
+};
+
+const valid = {
+  id: "test-food",
+  name: "Test",
+  portion: "100 g",
+  kcal: 100,
+  protein: 10,
+  counts: { P: 1 },
+  flavor: "savory",
+};
+
+describe("Food schema rejects malformed entries", () => {
+  it("accepts a well-formed Food", () => {
+    expect(foodSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it.each([
+    ["missing kcal", { ...valid, kcal: undefined }],
+    ["unknown tag", { ...valid, tags: ["spicy"] }],
+    ["unknown key", { ...valid, colour: "red" }],
+    ["empty counts", { ...valid, counts: {} }],
+    ["unknown Block type", { ...valid, counts: { X: 1 } }],
+    ["unknown Sauce tier", { ...valid, sauceTier: "heavy" }],
+    ["unknown kind", { ...valid, kind: "bundle" }],
+  ])("rejects %s", (_, food) => {
+    expect(foodSchema.safeParse(food).success).toBe(false);
+  });
+});
+
+describe("Food catalog", () => {
+  it("has unique IDs", () => {
+    const ids = rawFoods.map((f) => f.id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it("has unique names", () => {
+    const names = foods.map((f) => f.name);
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+  });
+
+  it("keeps the permanent seed IDs", () => {
+    for (const id of [
+      "chicken-breast",
+      "turkey-breast",
+      "lean-beef-mince",
+      "tuna",
+      "rice",
+      "pasta",
+      "potatoes",
+    ])
+      expect(() => byId(id)).not.toThrow();
+  });
+
+  it("gives every Food non-empty counts", () => {
+    for (const food of foods)
+      expect(Object.keys(food.counts).length, food.id).toBeGreaterThan(0);
+  });
+
+  it("puts a Sauce tier on every S Food and on no other Food", () => {
+    for (const food of foods)
+      expect(food.sauceTier !== undefined, food.id).toBe(
+        food.counts.S !== undefined,
+      );
+  });
+
+  it("has pesto once, as an F Food tagged sauce", () => {
+    const pesto = foods.filter((f) => /pesto/i.test(f.name));
+    expect(pesto).toHaveLength(1);
+    expect(pesto[0]?.counts).toEqual({ F: 1 });
+    expect(pesto[0]?.tags).toContain("sauce");
+  });
+
+  it("models fractional counts from the cheat sheet", () => {
+    expect(byId("milk").counts).toEqual({ C: 0.5 });
+    expect(byId("whole-milk").counts).toEqual({ C: 0.5, F: 0.5 });
+    expect(byId("rice-meal-prep").counts).toEqual({ C: 1.5 });
+    expect(byId("whole-eggs").counts).toEqual({ P: 1, F: 1.5 });
+  });
+
+  it("counts the Fatty proteins of principle 2 as 1P + 1F", () => {
+    for (const id of ["salmon", "chicken-thighs-skin", "beef-mince-20"])
+      expect(byId(id).counts, id).toEqual({ P: 1, F: 1 });
+  });
+
+  it("marks the cheat-sheet Composites with a kind", () => {
+    expect(byId("frosta-high-protein")).toMatchObject({
+      kind: "product",
+      counts: { P: 2.5, C: 2, F: 1 },
+    });
+    expect(byId("frosta-schlemmerfilet")).toMatchObject({
+      kind: "product",
+      counts: { P: 1.5, F: 1 },
+    });
+    expect(byId("bean-pot")).toMatchObject({
+      kind: "recipe",
+      counts: { P: 2, C: 2 },
+    });
+    expect(byId("bean-pot-chickpeas")).toMatchObject({
+      kind: "recipe",
+      counts: { P: 2, C: 2, F: 1 },
+    });
+    expect(foods.some((f) => /daylicious/i.test(f.name))).toBe(false);
+  });
+
+  it("has a Food for every Block type", () => {
+    for (const block of ["P", "C", "F", "V", "S"] as const)
+      expect(
+        foods.some((f) => f.counts[block]),
+        block,
+      ).toBe(true);
+  });
+});
