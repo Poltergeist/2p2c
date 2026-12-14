@@ -17,6 +17,20 @@ const { title, wide = false } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <link rel="manifest" href={withBase("manifest.webmanifest")} />
+    <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
+    <meta name="apple-mobile-web-app-title" content="Blöcke" />
+    <!-- --color-surface per scheme -->
+    <meta
+      name="theme-color"
+      content="#fcfcf9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f1216"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>{title} · Meal Blocks</title>
   </head>
   <body class="bg-surface text-ink min-h-dvh antialiased">
