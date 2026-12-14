@@ -44,3 +44,12 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+
+## Food additions
+
+Issues labelled `food` come from the **Food addition** form (`.github/ISSUE_TEMPLATE/food-addition.yml`): a product name plus a photo of the nutrition label. To resolve one:
+
+1. Read the nutrition values from the attached photo (per 100 g and per portion). If the photo is unreadable or the portion is unclear, comment, apply `needs-info` and stop.
+2. Derive Counts from the reference sizes in `GLOSSARY.md` (Block type) (P ≈ 25 g protein, C ≈ 150 kcal, F ≈ 90 kcal, S ≤ 100 kcal per Meal). A Food that fills more than one type is a Fatty protein or a Composite (`kind: product`).
+3. Add the Food to `src/data/foods.yaml` (new permanent English kebab-case `id`, German `name`, `aliases`, `portion`, rounded `kcal` / `protein`, `counts`, `flavor`, `tags`, `sauceTier` for S Foods) and append its id to `src/data/published-ids.json`.
+4. Run `pnpm test` and `pnpm build`, then open a PR with `Closes #<n>` that quotes the label values used.

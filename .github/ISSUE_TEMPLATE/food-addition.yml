@@ -1,0 +1,50 @@
+name: Food addition
+description: Propose a new Food, e.g. from a photo of a nutrition label in the supermarket.
+title: "Food: "
+labels: ["food", "needs-triage"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Product name
+      description: As on the package (German), incl. brand if it matters.
+      placeholder: "e.g. Milbona Skyr Natur"
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Nutrition label photo
+      description: Attach a photo of the nutrition table (and the front of the pack if useful). Tap here, then attach or paste the image.
+    validations:
+      required: true
+  - type: input
+    id: portion
+    attributes:
+      label: Portion I'd eat
+      placeholder: "e.g. 1 Becher (250 g), 2 EL, ½ Packung"
+  - type: dropdown
+    id: block-type
+    attributes:
+      label: Block type (guess)
+      multiple: true
+      options:
+        - P
+        - C
+        - F
+        - V
+        - S
+        - Not sure
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Flavor
+      options:
+        - savory
+        - sweet
+        - neutral
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Store, price, how you'd use it, alternative names.
