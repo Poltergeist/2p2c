@@ -1,0 +1,25 @@
+/**
+ * Display formatting for Blocks. Pure and framework-free; shared by Catalog,
+ * Builder and Print.
+ */
+import { BLOCK_TYPES, type Counts } from "./meal";
+
+const QUARTERS: Record<number, string> = { 1: "¼", 2: "½", 3: "¾" };
+
+/** A Block amount as a fraction where possible: 0.5 → "½", 2.5 → "2½". */
+export function formatBlocks(amount: number): string {
+  const quarters = amount * 4;
+  if (Number.isInteger(quarters)) {
+    const whole = Math.floor(amount);
+    const fraction = QUARTERS[quarters % 4];
+    if (!fraction) return String(whole);
+    return whole === 0 ? fraction : `${whole}${fraction}`;
+  }
+  return amount.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+}
+
+/** Counts in P, C, F, V, S order, e.g. "1P + ½F". */
+export const formatCounts = (counts: Counts): string =>
+  BLOCK_TYPES.filter((block) => counts[block])
+    .map((block) => `${formatBlocks(counts[block] ?? 0)}${block}`)
+    .join(" + ");

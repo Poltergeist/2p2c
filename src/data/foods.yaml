@@ -1,9 +1,12 @@
 # Food IDs are permanent: never rename or delete one (shared Meal URLs reference them).
-# kcal/protein are approximate, for the stated portion.
+# kcal/protein are approximate, for the stated portion. Values not on the
+# cheat sheet are estimates from standard German nutrition data / labels
+# (rounded to 5 kcal / 1 g) and await owner review.
 
 # --- P ---
 - id: chicken-breast
   name: Hähnchenbrust
+  aliases: [Hähnchen, Huhn, Hühnerbrust]
   portion: 120 g roh
   kcal: 130
   protein: 26
@@ -13,6 +16,7 @@
 
 - id: turkey-breast
   name: Putenbrust
+  aliases: [Pute, Truthahn]
   portion: 120 g roh
   kcal: 130
   protein: 28
@@ -22,6 +26,7 @@
 
 - id: lean-beef-mince
   name: Rinderhack mager (5 %)
+  aliases: [Hackfleisch, Hack, Rinderhackfleisch]
   portion: 120 g roh
   kcal: 150
   protein: 25
@@ -31,12 +36,177 @@
 
 - id: tuna
   name: Thunfisch im eigenen Saft
+  aliases: [Thunfisch, Thun]
   portion: 1 Dose, abgetropft
   kcal: 110
   protein: 25
   counts: { P: 1 }
   flavor: savory
   tags: [quick]
+
+- id: skyr
+  name: Skyr
+  portion: 250 g
+  kcal: 160
+  protein: 28
+  counts: { P: 1 }
+  flavor: sweet
+  tags: [quick]
+
+- id: low-fat-quark
+  name: Magerquark
+  aliases: [Quark]
+  portion: 250 g
+  kcal: 160
+  protein: 30
+  counts: { P: 1 }
+  flavor: sweet
+  tags: [quick]
+
+- id: herb-quark
+  name: Kräuterquark (Magerstufe)
+  aliases: [Quark, Dip]
+  portion: 250 g
+  kcal: 190
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick]
+
+- id: cottage-cheese
+  name: Körniger Frischkäse
+  aliases: [Hüttenkäse, Cottage Cheese]
+  portion: 200 g Becher
+  kcal: 200
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
+- id: eggs-with-whites
+  name: Eier mit Eiklar
+  aliases: [Ei, Eiweiß, Rührei]
+  portion: 2 Eier + 100 g Eiklar
+  kcal: 190
+  protein: 24
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick]
+
+- id: whole-eggs
+  name: Eier (nur ganze Eier)
+  aliases: [Ei, Rührei, Spiegelei]
+  portion: 4 Eier
+  kcal: 300
+  protein: 26
+  counts: { P: 1, F: 1.5 }
+  flavor: savory
+  tags: [quick]
+
+- id: whey-shake
+  name: Whey-Shake
+  aliases: [Proteinshake, Eiweißshake, Whey]
+  portion: 30 g Pulver
+  kcal: 120
+  protein: 24
+  counts: { P: 1 }
+  flavor: sweet
+  tags: [quick]
+
+- id: turkey-cold-cuts
+  name: Putenbrust-Aufschnitt
+  aliases: [Pute, Aufschnitt, Putenaufschnitt]
+  portion: 120 g
+  kcal: 120
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
+- id: tofu
+  name: Tofu (natur, fest)
+  portion: 200 g
+  kcal: 240
+  protein: 28
+  counts: { P: 1 }
+  flavor: neutral
+  tags: [quick]
+
+# --- P, Fatty proteins (rule 2: 1P + 1F) ---
+- id: salmon
+  name: Lachs
+  aliases: [Lachsfilet]
+  portion: 130 g roh
+  kcal: 260
+  protein: 26
+  counts: { P: 1, F: 1 }
+  flavor: savory
+  tags: [family]
+
+- id: chicken-thighs-skin
+  name: Hähnchenschenkel mit Haut
+  aliases: [Hähnchenkeule, Hähnchen, Huhn]
+  portion: 150 g roh, ohne Knochen
+  kcal: 330
+  protein: 25
+  counts: { P: 1, F: 1 }
+  flavor: savory
+  tags: [family]
+
+- id: beef-mince-20
+  name: Rinderhack (20 %)
+  aliases: [Hackfleisch, Hack]
+  portion: 120 g roh
+  kcal: 300
+  protein: 22
+  counts: { P: 1, F: 1 }
+  flavor: savory
+  tags: [family]
+
+# --- Composites ---
+- id: frosta-high-protein
+  name: Frosta High Protein (Beutel)
+  aliases: [Frosta, Fertiggericht]
+  portion: 1 Beutel (500 g)
+  kcal: 600
+  protein: 60
+  counts: { P: 2.5, C: 2, F: 1 }
+  flavor: savory
+  tags: [quick, salty]
+  kind: product
+
+- id: frosta-schlemmerfilet
+  name: Frosta Schlemmerfilet High Protein
+  aliases: [Frosta, Fisch, Schlemmerfilet]
+  portion: 1 Packung (380 g)
+  kcal: 400
+  protein: 40
+  counts: { P: 1.5, F: 1 }
+  flavor: savory
+  tags: [family, salty]
+  kind: product
+
+- id: bean-pot
+  name: Bohnentopf
+  aliases: [Bohnen, Eintopf]
+  portion: ¼ Rezept (600 g gekochte Bohnen für 4 Portionen)
+  kcal: 165
+  protein: 11
+  counts: { P: 2, C: 2 }
+  flavor: savory
+  tags: [meal-prep, high-fiber]
+  kind: recipe
+
+- id: bean-pot-chickpeas
+  name: Bohnentopf mit Kichererbsen
+  aliases: [Kichererbsen, Eintopf]
+  portion: ¼ Rezept (600 g gekochte Kichererbsen für 4 Portionen)
+  kcal: 210
+  protein: 12
+  counts: { P: 2, C: 2, F: 1 }
+  flavor: savory
+  tags: [meal-prep, high-fiber]
+  kind: recipe
 
 # --- C ---
 - id: rice
@@ -48,8 +218,19 @@
   flavor: neutral
   tags: [family, meal-prep]
 
+- id: rice-meal-prep
+  name: Reis, Meal-Prep-Portion
+  aliases: [Reis]
+  portion: 60 g roh
+  kcal: 210
+  protein: 4
+  counts: { C: 1.5 }
+  flavor: neutral
+  tags: [family, meal-prep]
+
 - id: pasta
   name: Nudeln
+  aliases: [Pasta, Spaghetti]
   portion: 40 g roh
   kcal: 145
   protein: 5
@@ -65,3 +246,480 @@
   counts: { C: 1 }
   flavor: neutral
   tags: [family]
+
+- id: oats
+  name: Haferflocken
+  aliases: [Hafer, Porridge, Overnight Oats]
+  portion: 40 g
+  kcal: 150
+  protein: 5
+  counts: { C: 1 }
+  flavor: sweet
+  tags: [quick, high-fiber]
+
+- id: wholegrain-bread
+  name: Vollkornbrot
+  aliases: [Brot]
+  portion: 1 Scheibe (~60 g), Brot einmal wiegen
+  kcal: 130
+  protein: 4
+  counts: { C: 1 }
+  flavor: savory
+  tags: [quick, high-fiber]
+
+- id: beans
+  name: Bohnen (gekocht)
+  aliases: [Kidneybohnen, Hülsenfrüchte]
+  portion: 150 g gekocht
+  kcal: 150
+  protein: 10
+  counts: { C: 1 }
+  flavor: savory
+  tags: [high-fiber]
+
+- id: lentils
+  name: Linsen (gekocht)
+  aliases: [Hülsenfrüchte]
+  portion: 150 g gekocht
+  kcal: 170
+  protein: 10
+  counts: { C: 1 }
+  flavor: savory
+  tags: [high-fiber]
+
+- id: wrap
+  name: Wrap
+  aliases: [Tortilla]
+  portion: 1 Stück (~60 g)
+  kcal: 180
+  protein: 5
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick]
+
+- id: banana
+  name: Banane
+  aliases: [Obst]
+  portion: 1 Stück (~120 g geschält)
+  kcal: 110
+  protein: 1
+  counts: { C: 1 }
+  flavor: sweet
+  tags: [quick]
+
+- id: berries
+  name: Beeren
+  aliases: [Obst, Himbeeren, Heidelbeeren, Erdbeeren]
+  portion: 300 g
+  kcal: 135
+  protein: 3
+  counts: { C: 1 }
+  flavor: sweet
+  tags: [quick, high-fiber]
+
+- id: milk
+  name: Milch 1,5 %
+  aliases: [fettarme Milch]
+  portion: 200 ml
+  kcal: 95
+  protein: 7
+  counts: { C: 0.5 }
+  flavor: neutral
+  tags: [quick]
+
+- id: skimmed-milk
+  name: Magermilch
+  aliases: [Milch]
+  portion: 200 ml
+  kcal: 70
+  protein: 7
+  counts: { C: 0.5 }
+  flavor: neutral
+  tags: [quick]
+
+- id: whole-milk
+  name: Vollmilch 3,5 %
+  aliases: [Milch]
+  portion: 200 ml
+  kcal: 130
+  protein: 7
+  counts: { C: 0.5, F: 0.5 }
+  flavor: neutral
+  tags: [quick]
+
+# --- F ---
+- id: oil
+  name: Öl
+  aliases: [Olivenöl, Rapsöl, Bratfett]
+  portion: 1 EL (zählt auch in der Pfanne)
+  kcal: 90
+  protein: 0
+  counts: { F: 1 }
+  flavor: neutral
+  tags: []
+
+- id: nuts
+  name: Nüsse
+  aliases: [Mandeln, Walnüsse, Cashews]
+  portion: 15 g
+  kcal: 95
+  protein: 3
+  counts: { F: 1 }
+  flavor: neutral
+  tags: [quick]
+
+- id: cheese
+  name: Käse
+  aliases: [Gouda, Schnittkäse, Reibekäse]
+  portion: 25 g
+  kcal: 90
+  protein: 6
+  counts: { F: 1 }
+  flavor: savory
+  tags: [family]
+
+- id: feta
+  name: Feta
+  aliases: [Schafskäse, Hirtenkäse]
+  portion: 25 g
+  kcal: 65
+  protein: 4
+  counts: { F: 1 }
+  flavor: savory
+  tags: [salty]
+
+- id: avocado
+  name: Avocado
+  portion: ⅓ Avocado (~50 g)
+  kcal: 80
+  protein: 1
+  counts: { F: 1 }
+  flavor: neutral
+  tags: []
+
+- id: pesto
+  name: Pesto
+  aliases: [Basilikumpesto, Soße, Sauce]
+  portion: 1 EL (15 g)
+  kcal: 75
+  protein: 1
+  counts: { F: 1 }
+  flavor: savory
+  tags: [sauce]
+
+# --- V (free) ---
+- id: broccoli
+  name: Brokkoli
+  portion: 200 g
+  kcal: 70
+  protein: 6
+  counts: { V: 1 }
+  flavor: savory
+  tags: [family, high-fiber]
+
+- id: cauliflower
+  name: Blumenkohl
+  portion: 200 g
+  kcal: 50
+  protein: 4
+  counts: { V: 1 }
+  flavor: savory
+  tags: [family, high-fiber]
+
+- id: peppers
+  name: Paprika
+  portion: 200 g
+  kcal: 60
+  protein: 2
+  counts: { V: 1 }
+  flavor: savory
+  tags: [quick]
+
+- id: tomato
+  name: Tomaten
+  aliases: [Tomate]
+  portion: 200 g
+  kcal: 35
+  protein: 2
+  counts: { V: 1 }
+  flavor: savory
+  tags: [quick]
+
+- id: cucumber
+  name: Gurke
+  aliases: [Salatgurke]
+  portion: 200 g
+  kcal: 25
+  protein: 1
+  counts: { V: 1 }
+  flavor: neutral
+  tags: [quick]
+
+- id: zucchini
+  name: Zucchini
+  portion: 200 g
+  kcal: 40
+  protein: 3
+  counts: { V: 1 }
+  flavor: savory
+  tags: [family]
+
+- id: spinach
+  name: Spinat
+  aliases: [Blattspinat]
+  portion: 200 g
+  kcal: 45
+  protein: 6
+  counts: { V: 1 }
+  flavor: savory
+  tags: [high-fiber]
+
+- id: salad
+  name: Blattsalat
+  aliases: [Salat]
+  portion: 100 g
+  kcal: 15
+  protein: 1
+  counts: { V: 1 }
+  flavor: neutral
+  tags: [quick]
+
+- id: mushrooms
+  name: Champignons
+  aliases: [Pilze]
+  portion: 200 g
+  kcal: 45
+  protein: 6
+  counts: { V: 1 }
+  flavor: savory
+  tags: [quick]
+
+- id: cabbage
+  name: Weißkohl
+  aliases: [Kohl, Krautsalat]
+  portion: 200 g
+  kcal: 50
+  protein: 3
+  counts: { V: 1 }
+  flavor: savory
+  tags: [meal-prep, high-fiber]
+
+- id: carrots
+  name: Karotten
+  aliases: [Möhren, Mohrrüben]
+  portion: 200 g
+  kcal: 80
+  protein: 2
+  counts: { V: 1 }
+  flavor: neutral
+  tags: [family, high-fiber]
+
+- id: wok-vegetables
+  name: Wokgemüse (TK)
+  aliases: [Gemüsemischung, Pfannengemüse]
+  portion: 200 g
+  kcal: 60
+  protein: 3
+  counts: { V: 1 }
+  flavor: savory
+  tags: [quick]
+
+# --- S, almost free ---
+- id: soy-sauce
+  name: Sojasauce
+  aliases: [Sojasoße]
+  portion: 1 EL
+  kcal: 10
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, salty]
+  sauceTier: free
+
+- id: sriracha
+  name: Sriracha
+  aliases: [Chilisauce, Scharf]
+  portion: 1 EL
+  kcal: 20
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, salty]
+  sauceTier: free
+
+- id: mustard
+  name: Senf
+  portion: 1 EL
+  kcal: 15
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
+- id: salsa
+  name: Salsa
+  aliases: [Tomatensalsa]
+  portion: 2 EL
+  kcal: 10
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
+- id: lemon
+  name: Zitronensaft
+  aliases: [Zitrone]
+  portion: 1 EL
+  kcal: 5
+  protein: 0
+  counts: { S: 1 }
+  flavor: neutral
+  tags: [sauce]
+  sauceTier: free
+
+- id: herbs
+  name: Kräuter
+  aliases: [Schnittlauch, Petersilie, Basilikum]
+  portion: 1 Handvoll
+  kcal: 5
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
+- id: passata
+  name: Passata
+  aliases: [passierte Tomaten]
+  portion: 100 g
+  kcal: 35
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
+# --- S, everyday (50–100 kcal) ---
+- id: skyr-dip
+  name: Skyr-Dip
+  aliases: [Kräuterdip, Dip, Kräuter-Skyr-Dip]
+  portion: 100 g
+  kcal: 65
+  protein: 10
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: everyday
+
+- id: yogurt-dip
+  name: Joghurt-Dip
+  aliases: [Dip, Tzatziki, Joghurtsoße]
+  portion: 100 g
+  kcal: 65
+  protein: 4
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: everyday
+
+- id: tomato-sauce
+  name: Tomatensoße
+  aliases: [Tomatensauce]
+  portion: 125 g
+  kcal: 70
+  protein: 2
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, family]
+  sauceTier: everyday
+
+- id: teriyaki
+  name: Teriyaki-Sauce
+  aliases: [Teriyaki]
+  portion: 2 EL
+  kcal: 50
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, salty]
+  sauceTier: everyday
+
+- id: sweet-chili
+  name: Sweet-Chili-Sauce
+  aliases: [Chilisauce, Süß-Chili]
+  portion: 2 EL
+  kcal: 65
+  protein: 0
+  counts: { S: 1 }
+  flavor: sweet
+  tags: [sauce]
+  sauceTier: everyday
+
+- id: light-gravy
+  name: Bratensoße (light)
+  aliases: [Soße, Sauce, Bratensauce]
+  portion: 100 ml
+  kcal: 50
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, family]
+  sauceTier: everyday
+
+# --- S, measure (100–250+ kcal) ---
+- id: mayo
+  name: Mayo
+  aliases: [Mayonnaise]
+  portion: 1 EL
+  kcal: 40
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: measure
+
+- id: sriracha-mayo
+  name: Sriracha Mayo
+  aliases: [Mayo, Mayonnaise]
+  portion: 1 EL
+  kcal: 40
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, salty]
+  sauceTier: measure
+
+- id: cream-sauce
+  name: Sahnesoße
+  aliases: [Rahmsoße, Sahnesauce]
+  portion: 100 g
+  kcal: 150
+  protein: 2
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce, family]
+  sauceTier: measure
+
+- id: coconut-curry
+  name: Kokos-Currysoße
+  aliases: [Curry, Kokosmilch]
+  portion: 100 g
+  kcal: 150
+  protein: 1
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: measure
+
+- id: peanut-sauce
+  name: Erdnusssoße
+  aliases: [Satésoße, Erdnusssauce]
+  portion: 50 g
+  kcal: 150
+  protein: 5
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: measure

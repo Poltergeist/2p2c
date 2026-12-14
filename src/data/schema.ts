@@ -13,6 +13,12 @@ export const tagSchema = z.enum([
 
 export const flavorSchema = z.enum(["sweet", "savory", "neutral"]);
 
+/** How carefully a sauce must be measured: almost free, everyday (50–100 kcal), measure (100–250+ kcal). */
+export const sauceTierSchema = z.enum(["free", "everyday", "measure"]);
+
+/** Marks a Food as a Composite: a ready-made product or a recipe. */
+export const compositeKindSchema = z.enum(["product", "recipe"]);
+
 export const countsSchema = z
   .partialRecord(blockTypeSchema, z.number().positive())
   .refine((counts) => Object.keys(counts).length > 0, {
@@ -24,12 +30,17 @@ export const foodSchema = z.strictObject({
     .string()
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be English kebab-case"),
   name: z.string().min(1),
+  /** Alternative names for search, e.g. "Pute". */
+  aliases: z.array(z.string().min(1)).optional(),
   portion: z.string().min(1),
   kcal: z.number().nonnegative(),
   protein: z.number().nonnegative(),
   counts: countsSchema,
   flavor: flavorSchema,
   tags: z.array(tagSchema).default([]),
+  kind: compositeKindSchema.optional(),
+  /** Only on S Foods (checked in the data-integrity suite). */
+  sauceTier: sauceTierSchema.optional(),
 });
 
 /** Exact number of Blocks or an inclusive [min, max] range. */
