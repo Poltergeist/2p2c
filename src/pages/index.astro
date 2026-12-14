@@ -1,7 +1,7 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import Builder from "../components/Builder";
+import Builder, { type FormulaTable } from "../components/Builder";
 import { BLOCK_TYPES } from "../domain/meal";
 
 const mainBlock = (counts: Partial<Record<string, number>>) =>
@@ -13,17 +13,12 @@ const foods = (await getCollection("foods"))
       mainBlock(a.counts) - mainBlock(b.counts) ||
       a.name.localeCompare(b.name, "de"),
   );
-const cut = await getEntry("formulas", "cut");
-const formula = cut?.data.lunch;
-if (!formula) throw new Error("Formula Cut × Lunch is missing");
+const formulas: FormulaTable = Object.fromEntries(
+  (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
+);
+if (!formulas.cut?.lunch) throw new Error("Formula Cut × Lunch is missing");
 ---
 
 <Layout title="Builder">
-  <Builder
-    client:load
-    foods={foods}
-    formula={formula}
-    phaseLabel="Cut"
-    mealLabel="Mittagessen"
-  />
+  <Builder client:load foods={foods} formulas={formulas} />
 </Layout>

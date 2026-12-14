@@ -1,4 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { withBase } from "../lib/url";
+import { phasePreference } from "../domain/phase-preference";
+import {
+  DEFAULT_MEAL,
+  DEFAULT_PHASE,
+  decode,
+  encode,
+  type Meal,
+  type MealState,
+  type Phase,
+} from "../domain/url-state";
 import {
   evaluate,
   type BlockType,
@@ -12,13 +23,56 @@ import {
 export interface BuilderFood extends MealFood {
   name: string;
   portion: string;
+  formerIds?: string[];
 }
+
+/** Formulas per Phase, keyed by Meal — only what the data defines. */
+export type FormulaTable = Partial<
+  Record<string, Partial<Record<Meal, Formula>>>
+>;
 
 interface Props {
   foods: BuilderFood[];
-  formula: Formula;
-  phaseLabel: string;
-  mealLabel: string;
+  formulas: FormulaTable;
+}
+
+const phaseLabel: Record<Phase, string> = {
+  cut: "Cut",
+  maintenance: "Maintenance",
+  "diet-break": "Diet Break",
+};
+
+const mealLabel: Record<Meal, string> = {
+  breakfast: "Frühstück",
+  lunch: "Mittagessen",
+  dinner: "Abendessen",
+  snack: "Snack",
+};
+
+const shareUrl = (state: MealState) =>
+  new URL(withBase(`?${encode(state)}`), window.location.origin).href;
+
+/** Reads the Meal from the URL. A Phase/Meal without Formula data falls back to the defaults. */
+function initialMeal(foods: BuilderFood[], formulas: FormulaTable) {
+  const decoded = decode(new URLSearchParams(window.location.search), foods);
+  let storage: Storage | undefined;
+  try {
+    storage = window.localStorage;
+  } catch {
+    storage = undefined;
+  }
+  let phase = phasePreference(storage).initial(decoded);
+  let meal = decoded.meal;
+  if (!formulas[phase]?.[meal]) {
+    phase = DEFAULT_PHASE;
+    meal = DEFAULT_MEAL;
+  }
+  return {
+    phase,
+    meal,
+    foodIds: decoded.foodIds,
+    unknownIds: decoded.unknownIds,
+  };
 }
 
 const BLOCK_ORDER: BlockType[] = ["P", "C", "F", "V", "S"];
@@ -65,13 +119,38 @@ function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
   );
 }
 
-export default function Builder({
-  foods,
-  formula,
-  phaseLabel,
-  mealLabel,
-}: Props) {
-  const [picked, setPicked] = useState<string[]>([]);
+export default function Builder({ foods, formulas }: Props) {
+  // Server render shows the default Meal; the URL is read after hydration.
+  const [phase, setPhase] = useState<Phase>(DEFAULT_PHASE);
+  const [meal, setMeal] = useState<Meal>(DEFAULT_MEAL);
+  const [picked, setPicked] = useState<readonly string[]>([]);
+  const [unknownIds, setUnknownIds] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
+
+  // Sync from the URL once after hydration; reading it during render would
+  // mismatch the server-rendered default Meal.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const initial = initialMeal(foods, formulas);
+    setPhase(initial.phase);
+    setMeal(initial.meal);
+    setPicked(initial.foodIds);
+    setUnknownIds(initial.unknownIds);
+    setLoaded(true);
+  }, [foods, formulas]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (!loaded) return;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      withBase(`?${encode({ phase, meal, foodIds: picked })}`),
+    );
+  }, [loaded, phase, meal, picked]);
+
+  const formula = formulas[phase]?.[meal] ?? {};
   const byId = new Map(foods.map((f) => [f.id, f]));
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
@@ -80,15 +159,68 @@ export default function Builder({
   const removeAt = (index: number) =>
     setPicked((p) => p.filter((_, i) => i !== index));
 
+  const share = async () => {
+    const url = shareUrl({ phase, meal, foodIds: picked });
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: `${phaseLabel[phase]} · ${mealLabel[meal]}`,
+          url,
+        });
+      } catch {
+        // Dismissing the share sheet is not an error.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareNotice("Link kopiert");
+    } catch {
+      setShareNotice(`Kopieren nicht möglich: ${url}`);
+    }
+  };
+
+  useEffect(() => {
+    if (!shareNotice) return;
+    const timer = window.setTimeout(() => setShareNotice(null), 3000);
+    return () => window.clearTimeout(timer);
+  }, [shareNotice]);
+
   return (
     <div className="flex flex-col gap-6">
       <section
         aria-labelledby="formula-heading"
         className="flex flex-col gap-3"
       >
-        <h1 id="formula-heading" className="text-xl font-semibold">
-          {phaseLabel} · {mealLabel}
-        </h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 id="formula-heading" className="text-xl font-semibold">
+            {phaseLabel[phase]} · {mealLabel[meal]}
+          </h1>
+          <button
+            type="button"
+            onClick={share}
+            className="border-line bg-raised min-h-11 rounded-full border px-4 font-medium"
+          >
+            Teilen
+          </button>
+        </div>
+        {shareNotice && (
+          <p role="status" className="text-muted text-sm break-all">
+            {shareNotice}
+          </p>
+        )}
+        {unknownIds.length > 0 && (
+          <p
+            role="alert"
+            data-testid="unknown-notice"
+            className="border-warn text-warn rounded-lg border px-3 py-2 text-sm"
+          >
+            {unknownIds.length === 1
+              ? "Ein Lebensmittel aus dem Link ist unbekannt und wurde übersprungen: "
+              : `${unknownIds.length} Lebensmittel aus dem Link sind unbekannt und wurden übersprungen: `}
+            {unknownIds.join(", ")}
+          </p>
+        )}
         <div
           className="flex flex-wrap items-center gap-x-4 gap-y-2"
           data-testid="slots"
