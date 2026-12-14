@@ -103,7 +103,19 @@ export const exampleMealSchema = z.strictObject({
   note: z.string().min(1).optional(),
 });
 
+/**
+ * A Markdown note for the Print page: one of the cheat sheet's rules, a
+ * practical note, or the Daylicious note (no fixed Counts). The body is the
+ * Markdown text; `order` sorts notes within their kind.
+ */
+export const noteSchema = z.strictObject({
+  kind: z.enum(["rule", "practical", "daylicious"]),
+  order: z.number().int().positive(),
+  title: z.string().min(1),
+});
+
 export type FoodData = z.infer<typeof foodSchema>;
 export type FormulaData = z.infer<typeof formulaSchema>;
 export type PhaseEntryData = z.infer<typeof phaseEntrySchema>;
 export type ExampleMealData = z.infer<typeof exampleMealSchema>;
+export type NoteData = z.infer<typeof noteSchema>;

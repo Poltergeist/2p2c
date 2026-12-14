@@ -1,6 +1,11 @@
 import { defineCollection } from "astro:content";
-import { file } from "astro/loaders";
-import { exampleMealSchema, foodSchema, phaseEntrySchema } from "./data/schema";
+import { file, glob } from "astro/loaders";
+import {
+  exampleMealSchema,
+  foodSchema,
+  noteSchema,
+  phaseEntrySchema,
+} from "./data/schema";
 
 const foods = defineCollection({
   loader: file("src/data/foods.yaml"),
@@ -18,4 +23,10 @@ const exampleMeals = defineCollection({
   schema: exampleMealSchema,
 });
 
-export const collections = { foods, formulas, exampleMeals };
+/** Rules, practical notes and the Daylicious note for the Print page. */
+const notes = defineCollection({
+  loader: glob({ pattern: "*.md", base: "src/data/notes" }),
+  schema: noteSchema,
+});
+
+export const collections = { foods, formulas, exampleMeals, notes };

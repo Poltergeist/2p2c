@@ -8,6 +8,7 @@ import {
   type Counts,
   type Deviation,
   type Evaluation,
+  type Formula,
 } from "./meal";
 
 const QUARTERS: Record<number, string> = { 1: "¼", 2: "½", 3: "¾" };
@@ -45,3 +46,28 @@ export function formatDeviation(deviation: Deviation): string {
 /** The Status line: "Passt" or every deviation joined with " · ". */
 export const formatStatus = ({ fits, deviations }: Evaluation["status"]) =>
   fits ? "Passt" : deviations.map(formatDeviation).join(" · ");
+
+/**
+ * A Formula as the cheat sheet writes it, e.g. "2P + 1–2C (+ 0–1F)",
+ * "1P (+ V)". Ranges starting at 0 and allowed V/S are optional, in
+ * parentheses.
+ */
+export function formatFormula(formula: Formula): string {
+  const required: string[] = [];
+  const optional: string[] = [];
+  for (const block of BLOCK_TYPES) {
+    const value = formula[block];
+    if (value === undefined) continue;
+    if (value === "expected") required.push(block);
+    else if (value === "allowed") optional.push(block);
+    else if (typeof value === "number")
+      required.push(`${formatBlocks(value)}${block}`);
+    else {
+      const text = `${formatBlocks(value[0])}–${formatBlocks(value[1])}${block}`;
+      (value[0] === 0 ? optional : required).push(text);
+    }
+  }
+  return [required.join(" + "), ...optional.map((part) => `(+ ${part})`)]
+    .filter(Boolean)
+    .join(" ");
+}

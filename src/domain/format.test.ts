@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatBlocks, formatCounts, formatStatus } from "./format";
+import {
+  formatBlocks,
+  formatCounts,
+  formatFormula,
+  formatStatus,
+} from "./format";
+import { formulaFor } from "./formulas";
+import { loadFormulas } from "../data/load";
 import { evaluate } from "./meal";
 
 describe("formatBlocks – Block amounts as fractions", () => {
@@ -59,5 +66,18 @@ describe("formatStatus – German Status line", () => {
       { id: "frosta", kcal: 600, protein: 50, counts: { P: 2.5, C: 2, F: 1 } },
     ]);
     expect(formatStatus(status)).toBe("½ P zu viel · +1 F extra · V fehlt");
+  });
+});
+
+describe("formatFormula – Formulas written as on the cheat sheet", () => {
+  const table = loadFormulas();
+  it.each([
+    ["cut", "breakfast", "2P + 1–2C (+ 0–1F)"],
+    ["cut", "lunch", "2P + 2C + V + S"],
+    ["cut", "snack", "1P (+ V)"],
+    ["maintenance", "dinner", "2P + 3C + 1F + V + S"],
+    ["maintenance", "snack", "1P + 1C"],
+  ] as const)("%s × %s → %s", (phase, meal, expected) => {
+    expect(formatFormula(formulaFor(table, phase, meal))).toBe(expected);
   });
 });
