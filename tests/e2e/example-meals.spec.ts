@@ -32,6 +32,10 @@ test("opening an Example meal yields an editable Meal", async ({ page }) => {
   ).toHaveCount(0);
 
   await remove.click();
-  await page.getByRole("button", { name: "Whey-Shake hinzufügen" }).click();
+  await page.getByRole("button", { name: "P wählen" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Whey-Shake hinzufügen" })
+    .click();
   await expect(page).toHaveURL(/f=carrots,cucumber,peppers,whey-shake$/);
 });
