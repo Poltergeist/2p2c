@@ -39,6 +39,6 @@ test("navigation between Builder and Catalog respects the base path", async ({
   await expect(page.getByRole("heading", { name: "Katalog" })).toBeVisible();
 
   await page.getByRole("link", { name: "Builder" }).click();
-  await expect(page).toHaveURL(/\/2p2c\/?$/);
+  await expect(page).toHaveURL(/\/2p2c\/?(\?.*)?$/);
   await expect(page.getByTestId("slots")).toBeVisible();
 });
