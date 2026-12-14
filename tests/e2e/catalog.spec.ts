@@ -42,3 +42,40 @@ test("navigation between Builder and Catalog respects the base path", async ({
   await expect(page).toHaveURL(/\/2p2c\/?(\?.*)?$/);
   await expect(page.getByTestId("slots")).toBeVisible();
 });
+
+test("Catalog: filter chips and search narrow the list, with an empty state", async ({
+  page,
+}) => {
+  await page.goto("catalog");
+  // Interactive once the island has hydrated (Astro drops the `ssr` attribute).
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+
+  const foods = page.getByTestId("catalog-food");
+  const names = page.getByTestId("catalog-food").getByRole("heading");
+  const total = await foods.count();
+  expect(total).toBeGreaterThan(9);
+
+  const chip = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await chip("P").click();
+  await chip("herzhaft").click();
+  await chip("schnell").click();
+  await expect(chip("P")).toHaveAttribute("aria-pressed", "true");
+  await expect(foods).toHaveCount(9);
+  await expect(names).toContainText([
+    "Putenbrust",
+    "Thunfisch im eigenen Saft",
+  ]);
+
+  await page.getByRole("searchbox", { name: "Suche" }).fill("pute");
+  await expect(names).toHaveText(["Putenbrust", "Putenbrust-Aufschnitt"]);
+
+  await chip("schnell").click();
+  await chip("Soße").click();
+  await expect(foods).toHaveCount(0);
+  await expect(page.getByTestId("catalog-empty")).toBeVisible();
+
+  await page.getByRole("button", { name: "Filter zurücksetzen" }).click();
+  await expect(page.getByRole("searchbox", { name: "Suche" })).toHaveValue("");
+  await expect(foods).toHaveCount(total);
+});

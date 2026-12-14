@@ -1,31 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import { foodLabels, groupByBlockType } from "../domain/catalog";
-import { formatCounts } from "../domain/format";
-import type { BlockType } from "../domain/meal";
+import Catalog from "../components/Catalog";
 
-const groups = groupByBlockType(
-  (await getCollection("foods")).map((entry) => entry.data),
-);
-
-const blockName: Record<BlockType, string> = {
-  P: "Protein",
-  C: "Kohlenhydrate",
-  F: "Fett",
-  V: "Gemüse (frei)",
-  S: "Soße (max. 100 kcal)",
-};
-
-const accent: Record<BlockType, string> = {
-  P: "bg-block-p",
-  C: "bg-block-c",
-  F: "bg-block-f",
-  V: "bg-block-v",
-  S: "bg-block-s",
-};
-
-const kcal = (n: number) => n.toLocaleString("de-DE");
+const foods = (await getCollection("foods")).map((entry) => entry.data);
 ---
 
 <Layout title="Katalog">
@@ -34,44 +12,6 @@ const kcal = (n: number) => n.toLocaleString("de-DE");
     <p class="text-muted text-sm">
       Alle Werte sind Näherungswerte für die angegebene Portion.
     </p>
-    {groups.map(({ block, foods }) => (
-      <section aria-labelledby={`group-${block}`} class="flex flex-col gap-2">
-        <h2
-          id={`group-${block}`}
-          class="flex items-center gap-2 text-lg font-semibold"
-        >
-          <span
-            class={`${accent[block]} inline-block size-3 rounded-full`}
-            aria-hidden="true"
-          />
-          {block} · {blockName[block]}
-        </h2>
-        <ul class="divide-line border-line bg-raised divide-y rounded-xl border">
-          {foods.map((food) => (
-            <li class="flex flex-col gap-1 px-4 py-3">
-              <div class="flex items-baseline justify-between gap-3">
-                <h3 class="font-medium">{food.name}</h3>
-                <span class="shrink-0 font-semibold">
-                  {formatCounts(food.counts)}
-                </span>
-              </div>
-              <p class="text-muted text-sm">
-                {food.portion} · ≈ {kcal(food.kcal)} kcal · ≈ {food.protein} g
-                Protein
-              </p>
-              {foodLabels(food).length > 0 && (
-                <ul class="flex flex-wrap gap-1.5">
-                  {foodLabels(food).map((label) => (
-                    <li class="border-line rounded-full border px-2 py-0.5 text-xs">
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+    <Catalog client:load foods={foods} />
   </div>
 </Layout>

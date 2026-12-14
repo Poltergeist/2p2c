@@ -1,0 +1,52 @@
+# Example meals from the cheat sheet, in sheet order. `foods` lists Food IDs,
+# one entry per portion, in pick order. Amounts are rounded to existing Foods.
+# All examples target Cut (the cheat sheet states no Phase).
+
+# Sheet: 250 g Magerquark + 40 g oats + 150 ml milk 1.5 % (~½C)
+# + 150 g berries (½C) + 15 g nuts. Milk rounds to the 200 ml Food (½C),
+# berries to the 300 g Food (1C). Shows P missing at Cut × Breakfast (honest).
+- id: sweet-breakfast
+  title: Süßes Frühstück
+  meal: breakfast
+  phase: cut
+  foods: [low-fat-quark, oats, milk, berries, nuts]
+  note: Als Overnight Oats ansetzen, Nüsse morgens dazu.
+
+# Sheet: cottage cheese tub + 120 g turkey + 2 slices bread + cucumber,
+# tomato, chives. Turkey = cold cuts (bread context); chives omitted.
+- id: savory-breakfast
+  title: Herzhaftes Frühstück
+  meal: breakfast
+  phase: cut
+  foods:
+    [
+      cottage-cheese,
+      turkey-cold-cuts,
+      wholegrain-bread,
+      wholegrain-bread,
+      cucumber,
+      tomato,
+    ]
+
+# Sheet: 240 g chicken + 80 g dry rice + wok veg + teriyaki or Sriracha.
+- id: chicken-rice-wok
+  title: Hähnchen-Reis-Wok
+  meal: lunch
+  phase: cut
+  foods: [chicken-breast, chicken-breast, rice, rice, wok-vegetables, teriyaki]
+
+# Sheet: Schlemmerfilet + 400 g potatoes + veg + herb skyr dip.
+# Generic "veg" = broccoli. Shows ½P missing and F extra at Cut × Dinner.
+- id: family-dinner
+  title: Familien-Abendessen
+  meal: dinner
+  phase: cut
+  foods: [frosta-schlemmerfilet, potatoes, potatoes, broccoli, skyr-dip]
+
+# Sheet: veg box (carrot, cucumber, pepper) + Kräuterquark dip, or a whey
+# shake. First alternative; Kräuterquark is a P Food.
+- id: veggie-snack
+  title: Gemüse-Snack mit Kräuterquark
+  meal: snack
+  phase: cut
+  foods: [carrots, cucumber, peppers, herb-quark]

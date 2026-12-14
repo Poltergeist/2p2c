@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "astro/zod";
-import { foodSchema, phaseEntrySchema } from "./schema";
+import { exampleMealSchema, foodSchema, phaseEntrySchema } from "./schema";
 
 const read = (file: string): unknown =>
   parse(readFileSync(new URL(file, import.meta.url), "utf8"));
@@ -14,3 +14,6 @@ export const loadFoods = () => z.array(foodSchema).parse(read("./foods.yaml"));
 
 export const loadFormulas = () =>
   z.record(z.string(), phaseEntrySchema).parse(read("./formulas.yaml"));
+
+export const loadExampleMeals = () =>
+  z.array(exampleMealSchema).parse(read("./example-meals.yaml"));

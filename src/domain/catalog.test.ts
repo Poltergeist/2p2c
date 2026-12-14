@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadFoods } from "../data/load";
-import { foodLabels, groupByBlockType } from "./catalog";
+import { filterFoods, foodLabels, groupByBlockType } from "./catalog";
 
 const foods = loadFoods();
 const byId = (id: string) => {
@@ -63,5 +63,59 @@ describe("foodLabels", () => {
   it("gives plain Foods no labels", () => {
     expect(foodLabels(byId("chicken-breast"))).toEqual([]);
     expect(foodLabels(byId("whole-milk"))).toEqual([]);
+  });
+});
+
+describe("filterFoods", () => {
+  const ids = (filter: Parameters<typeof filterFoods>[1]) =>
+    filterFoods(foods, filter).map((f) => f.id);
+
+  it("combines Block type, Flavor and tag: quick savory proteins", () => {
+    expect(
+      ids({ blockTypes: ["P"], flavors: ["savory"], tags: ["quick"] }).sort(),
+    ).toEqual(
+      [
+        "chicken-breast",
+        "cottage-cheese",
+        "eggs-with-whites",
+        "frosta-high-protein",
+        "herb-quark",
+        "tuna",
+        "turkey-breast",
+        "turkey-cold-cuts",
+        "whole-eggs",
+      ].sort(),
+    );
+  });
+
+  it("returns every Food when no filter is active", () => {
+    expect(filterFoods(foods, {})).toHaveLength(foods.length);
+  });
+
+  it("matches a Block type the Food counts for at all", () => {
+    const fat = ids({ blockTypes: ["F"] });
+    expect(fat).toEqual(
+      expect.arrayContaining(["oil", "salmon", "whole-milk", "pesto"]),
+    );
+    expect(fat).not.toContain("chicken-breast");
+  });
+
+  it("matches any selected value within one filter", () => {
+    const sweetOrNeutralCarbs = ids({
+      blockTypes: ["C"],
+      flavors: ["sweet", "neutral"],
+    });
+    expect(sweetOrNeutralCarbs).toEqual(
+      expect.arrayContaining(["oats", "banana", "rice", "milk"]),
+    );
+    expect(sweetOrNeutralCarbs).not.toContain("wholegrain-bread");
+  });
+
+  it("combines search with the filters", () => {
+    expect(ids({ blockTypes: ["P"], query: "pute" }).sort()).toEqual([
+      "turkey-breast",
+      "turkey-cold-cuts",
+    ]);
+    expect(ids({ tags: ["sauce"], query: "pute" })).toEqual([]);
   });
 });

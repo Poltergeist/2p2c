@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { withBase } from "../lib/url";
+import ExampleMeals, { type ExampleMeal } from "./ExampleMeals";
 import { phasePreference } from "../domain/phase-preference";
 import {
   DEFAULT_MEAL,
@@ -34,6 +35,7 @@ export type FormulaTable = Partial<
 interface Props {
   foods: BuilderFood[];
   formulas: FormulaTable;
+  examples?: readonly ExampleMeal[];
 }
 
 const phaseLabel: Record<Phase, string> = {
@@ -119,7 +121,7 @@ function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
   );
 }
 
-export default function Builder({ foods, formulas }: Props) {
+export default function Builder({ foods, formulas, examples = [] }: Props) {
   // Server render shows the default Meal; the URL is read after hydration.
   const [phase, setPhase] = useState<Phase>(DEFAULT_PHASE);
   const [meal, setMeal] = useState<Meal>(DEFAULT_MEAL);
@@ -277,6 +279,8 @@ export default function Builder({ foods, formulas }: Props) {
             : status.deviations.map(formatDeviation).join(" · ")}
         </p>
       </section>
+
+      {picked.length === 0 && <ExampleMeals examples={examples} />}
 
       {pickedFoods.length > 0 && (
         <section
