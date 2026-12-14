@@ -32,7 +32,7 @@ describe("Formula table", () => {
       P: 2,
       C: 2,
       V: "expected",
-      S: "allowed",
+      S: "expected",
     });
     expect(formulaFor(formulas, "cut", "snack")).toEqual({
       P: 1,
@@ -43,7 +43,7 @@ describe("Formula table", () => {
       C: 3,
       F: 1,
       V: "expected",
-      S: "allowed",
+      S: "expected",
     });
     expect(formulaFor(formulas, "maintenance", "snack")).toEqual({
       P: 1,

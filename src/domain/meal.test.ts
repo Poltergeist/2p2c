@@ -102,7 +102,7 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
         { block: "C", slots: ["filled", "filled", "over"] },
       ],
       V: { flag: "expected", present: false },
-      S: { flag: "allowed", kcal: 0 },
+      S: { flag: "expected", kcal: 0 },
     });
   });
 
@@ -135,7 +135,7 @@ describe("evaluate – S cap (sauce kcal ≤ 100)", () => {
     );
 
     expect(result.status.fits).toBe(true);
-    expect(result.slots.S).toEqual({ flag: "allowed", kcal: 100 });
+    expect(result.slots.S).toEqual({ flag: "expected", kcal: 100 });
   });
 
   it("a single heavy sauce is S over", () => {
@@ -160,7 +160,7 @@ describe("evaluate – S cap (sauce kcal ≤ 100)", () => {
     expect(result.status.deviations).toEqual([
       { kind: "extra", block: "F", amount: 1 },
     ]);
-    expect(result.slots.S).toEqual({ flag: "allowed", kcal: 0 });
+    expect(result.slots.S).toEqual({ flag: "expected", kcal: 0 });
   });
 });
 

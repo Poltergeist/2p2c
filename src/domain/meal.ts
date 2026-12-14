@@ -25,7 +25,11 @@ export interface MealFood {
 /** Exact number of Blocks or an inclusive [min, max] range. */
 export type Amount = number | readonly [min: number, max: number];
 
-/** V/S in a Formula: expected (reported missing when absent) or only allowed. */
+/**
+ * V/S in a Formula, as the cheat sheet writes them: expected (bare, "+ V") or
+ * allowed (in parentheses, "(+ V)"). A missing expected V is a deviation; S is
+ * a sauce allowance and is never reported missing, only over its kcal cap.
+ */
 export type Flag = "expected" | "allowed";
 
 export interface Formula {
