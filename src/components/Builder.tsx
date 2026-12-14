@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { withBase } from "../lib/url";
 import ExampleMeals, { type ExampleMeal } from "./ExampleMeals";
+import PickerSheet, { type SheetFood } from "./PickerSheet";
+import { pickerOptions, type PickerOption } from "../domain/picker";
 import { phasePreference } from "../domain/phase-preference";
 import {
   DEFAULT_MEAL,
@@ -22,11 +24,9 @@ import {
   type SlotState,
 } from "../domain/meal";
 import { formulaFor, type FormulaTable } from "../domain/formulas";
-import { formatCounts, formatStatus } from "../domain/format";
+import { formatStatus } from "../domain/format";
 
-export interface BuilderFood extends MealFood {
-  name: string;
-  portion: string;
+export interface BuilderFood extends MealFood, SheetFood {
   formerIds?: string[];
 }
 
@@ -71,8 +71,6 @@ function initialMeal(foods: BuilderFood[]) {
   };
 }
 
-const BLOCK_ORDER: BlockType[] = ["P", "C", "F", "V", "S"];
-
 const accent: Record<BlockType, string> = {
   P: "bg-block-p",
   C: "bg-block-c",
@@ -91,6 +89,14 @@ const border: Record<BlockType, string> = {
 
 const formatNumber = (n: number) =>
   n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+
+const blockName: Record<BlockType, string> = {
+  P: "Protein",
+  C: "Kohlenhydrate",
+  F: "Fett",
+  V: "Gemüse",
+  S: "Soße",
+};
 
 /** A partly filled Slot: left half in the Block colour. */
 const halfFill: Record<CountedBlockType, string> = {
@@ -159,6 +165,11 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   const [unknownIds, setUnknownIds] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [shareNotice, setShareNotice] = useState<string | null>(null);
+  /** The open picker: its title and options, ordered once when opened so rows don't jump while picking. */
+  const [sheet, setSheet] = useState<{
+    title: string;
+    options: PickerOption<BuilderFood>[];
+  } | null>(null);
 
   // Sync from the URL once after hydration; reading it during render would
   // mismatch the server-rendered default Meal.
@@ -194,6 +205,15 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   };
 
   const add = (id: string) => setPicked((p) => [...p, id]);
+  const openPicker = (block: BlockType | null) =>
+    setSheet({
+      title: block
+        ? `${block} · ${blockName[block]} wählen`
+        : "Lebensmittel hinzufügen",
+      options: pickerOptions(foods, pickedFoods, block),
+    });
+  const pickedCount = new Map<string, number>();
+  for (const id of picked) pickedCount.set(id, (pickedCount.get(id) ?? 0) + 1);
   const removeAt = (index: number) =>
     setPicked((p) => p.filter((_, i) => i !== index));
 
@@ -278,31 +298,48 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
           data-testid="slots"
         >
           {slots.counted.map(({ block, slots: states }) => (
-            <div key={block} className="flex items-center gap-1.5">
+            <button
+              key={block}
+              type="button"
+              onClick={() => openPicker(block)}
+              aria-label={`${block} wählen`}
+              data-testid={`slot-${block.toLowerCase()}`}
+              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+            >
               <span className="w-5 font-bold">{block}</span>
               {states.map((state, i) => (
                 <Slot key={i} block={block} state={state} />
               ))}
-            </div>
+            </button>
           ))}
           {slots.V && (
-            <span className="flex items-center gap-1.5" data-testid="slot-v">
+            <button
+              type="button"
+              onClick={() => openPicker("V")}
+              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+              data-testid="slot-v"
+            >
               <span
                 className={`${slots.V.present ? accent.V : ""} border-block-v inline-block size-3 rounded-full border-2 ${slots.V.flag === "allowed" ? "border-dashed" : ""}`}
                 aria-hidden="true"
               />
               {slots.V.flag === "allowed" ? "(V) frei, optional" : "V frei"}
               {slots.V.present && " ✓"}
-            </span>
+            </button>
           )}
           {slots.S && (
-            <span className="flex items-center gap-1.5" data-testid="slot-s">
+            <button
+              type="button"
+              onClick={() => openPicker("S")}
+              className="-mx-1.5 flex min-h-11 items-center gap-1.5 rounded-lg px-1.5"
+              data-testid="slot-s"
+            >
               <span
                 className={`${slots.S.kcal > 0 ? accent.S : ""} border-block-s inline-block size-3 rounded-full border-2`}
                 aria-hidden="true"
               />
               S {formatNumber(slots.S.kcal)} / {SAUCE_CAP_KCAL} kcal
-            </span>
+            </button>
           )}
         </div>
       </section>
@@ -362,44 +399,24 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="foods-heading" className="flex flex-col gap-2">
-        <h2
-          id="foods-heading"
-          className="text-muted text-sm font-semibold uppercase"
-        >
-          Lebensmittel hinzufügen
-        </h2>
-        <ul className="divide-line border-line bg-raised divide-y rounded-xl border">
-          {foods.map((food) => {
-            const main = BLOCK_ORDER.find((b) => food.counts[b]) ?? "P";
-            return (
-              <li key={food.id}>
-                <button
-                  type="button"
-                  onClick={() => add(food.id)}
-                  aria-label={`${food.name} hinzufügen`}
-                  className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left"
-                >
-                  <span
-                    className={`${accent[main]} inline-block h-8 w-1.5 shrink-0 rounded-full`}
-                    aria-hidden="true"
-                  />
-                  <span className="flex flex-1 flex-col">
-                    <span className="font-medium">{food.name}</span>
-                    <span className="text-muted text-sm">
-                      {food.portion} · ≈ {formatNumber(food.kcal)} kcal ·{" "}
-                      {formatCounts(food.counts)}
-                    </span>
-                  </span>
-                  <span className="text-2xl leading-none" aria-hidden="true">
-                    +
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <button
+        type="button"
+        onClick={() => openPicker(null)}
+        data-testid="add-food"
+        className="bg-ink text-surface min-h-12 rounded-full px-4 font-semibold"
+      >
+        + Lebensmittel hinzufügen
+      </button>
+
+      {sheet && (
+        <PickerSheet
+          title={sheet.title}
+          options={sheet.options}
+          pickedCount={pickedCount}
+          onPick={add}
+          onClose={() => setSheet(null)}
+        />
+      )}
     </div>
   );
 }

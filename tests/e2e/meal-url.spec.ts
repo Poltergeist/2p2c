@@ -13,7 +13,11 @@ test("a Meal URL restores the Meal, and every change is written back to the URL"
     page.getByRole("button", { name: "Hähnchenbrust entfernen" }),
   ).toHaveCount(2);
 
-  await page.getByRole("button", { name: "Reis hinzufügen" }).click();
+  await page.getByRole("button", { name: "C wählen" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Reis hinzufügen" })
+    .click();
   await expect(status).toHaveText("Passt");
   await expect(page).toHaveURL(
     /\/2p2c\/\?phase=cut&meal=lunch&f=chicken-breast,rice,chicken-breast,broccoli,rice$/,
