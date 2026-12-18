@@ -47,9 +47,4 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 
 ## Food additions
 
-Issues labelled `food` come from the **Food addition** form (`.github/ISSUE_TEMPLATE/food-addition.yml`): a product name plus a photo of the nutrition label. To resolve one:
-
-1. Read the nutrition values from the attached photo (per 100 g and per portion). If the photo is unreadable or the portion is unclear, comment, apply `needs-info` and stop.
-2. Derive Counts from the reference sizes in `GLOSSARY.md` (Block type) (P ≈ 25 g protein, C ≈ 150 kcal, F ≈ 90 kcal, S ≤ 100 kcal per Meal). A Food that fills more than one type is a Fatty protein or a Composite (`kind: product`).
-3. Add the Food to `src/data/foods.yaml` (new permanent English kebab-case `id`, German `name`, `aliases`, `portion`, rounded `kcal` / `protein`, `counts`, `flavor`, `tags`, `sauceTier` for S Foods) and append its id to `src/data/published-ids.json`.
-4. Run `pnpm test` and `pnpm build`, then open a PR with `Closes #<n>` that quotes the label values used.
+Issues labelled `food` come from the **Food addition** form (`.github/ISSUE_TEMPLATE/food-addition.yml`): a product name plus a photo of the nutrition label. The user resolves them with `/add-food <n>` (`.claude/skills/add-food/SKILL.md`); it is user-invoked only, so leave `food` issues to it.
