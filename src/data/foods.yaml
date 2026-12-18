@@ -208,17 +208,6 @@
   tags: [meal-prep, high-fiber]
   kind: recipe
 
-- id: creamy-shepherds-cheese
-  name: Cremiger Hirtenkäse (Lyttos)
-  aliases: [Hirtenkäse, Weißkäse, Käse in Salzlake, Lyttos]
-  portion: 1 Becher (300 g abgetropft)
-  kcal: 665
-  protein: 33
-  counts: { P: 1.5, C: 0.5, F: 5 }
-  flavor: savory
-  tags: [family, salty]
-  kind: product
-
 # --- C ---
 - id: rice
   name: Reis
@@ -394,6 +383,16 @@
   aliases: [Schafskäse, Hirtenkäse]
   portion: 25 g
   kcal: 65
+  protein: 4
+  counts: { F: 1 }
+  flavor: savory
+  tags: [salty]
+
+- id: creamy-shepherds-cheese
+  name: Cremiger Hirtenkäse (Lyttos)
+  aliases: [Hirtenkäse, Weißkäse, Käse in Salzlake, Lyttos]
+  portion: 40 g (abgetropft)
+  kcal: 90
   protein: 4
   counts: { F: 1 }
   flavor: savory
