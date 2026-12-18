@@ -17,6 +17,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "frosta-high-protein",
       "bean-pot",
       "bean-pot-chickpeas",
+      "creamy-shepherds-cheese",
       "rice",
       "rice-meal-prep",
       "pasta",
@@ -41,6 +42,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "frosta-high-protein",
       "bean-pot",
       "bean-pot-chickpeas",
+      "creamy-shepherds-cheese",
       "wholegrain-bread",
       "beans",
       "lentils",
@@ -68,7 +70,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "tofu",
       "chicken-breast",
     ]);
-    expect(ids(options).at(-1)).toBe("bean-pot-chickpeas");
+    expect(ids(options).at(-1)).toBe("creamy-shepherds-cheese");
   });
 
   it("only neutral Foods picked: the stable default order", () => {
