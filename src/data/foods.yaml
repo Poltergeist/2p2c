@@ -388,6 +388,16 @@
   flavor: savory
   tags: [salty]
 
+- id: creamy-shepherds-cheese
+  name: Cremiger Hirtenkäse (Lyttos)
+  aliases: [Hirtenkäse, Weißkäse, Käse in Salzlake, Lyttos]
+  portion: 40 g (abgetropft)
+  kcal: 90
+  protein: 4
+  counts: { F: 1 }
+  flavor: savory
+  tags: [salty]
+
 - id: avocado
   name: Avocado
   portion: ⅓ Avocado (~50 g)
