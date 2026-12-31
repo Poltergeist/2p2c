@@ -38,7 +38,7 @@ describe("groupByBlockType", () => {
   });
 
   it("sorts within a group by German name", () => {
-    expect(idsOf("C").slice(0, 3)).toEqual(["banana", "berries", "beans"]);
+    expect(idsOf("C").slice(0, 3)).toEqual(["apple", "banana", "berries"]);
   });
 });
 
@@ -93,10 +93,14 @@ describe("filterFoods", () => {
     ).toEqual(
       [
         "chicken-breast",
+        "cooked-ham",
         "cottage-cheese",
+        "edamame",
         "eggs-with-whites",
         "frosta-high-protein",
+        "harzer-cheese",
         "herb-quark",
+        "seitan",
         "tuna",
         "turkey-breast",
         "turkey-cold-cuts",
@@ -155,7 +159,8 @@ describe("filterFoods: Pantry", () => {
       "spinach",
       "wok-vegetables",
     ]);
-    expect(ids({ pantry: true, query: "reis" })).toEqual(["rice"]);
+    // Pasta has the alias "Reisnudeln".
+    expect(ids({ pantry: true, query: "reis" })).toEqual(["pasta", "rice"]);
   });
 
   it("shows every Food when off", () => {
