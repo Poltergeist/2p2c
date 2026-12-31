@@ -14,19 +14,26 @@ const ids = (options: { food: { id: string } }[]) =>
 describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
   it("nothing picked: every Food counting that Block type, in the stable default order", () => {
     expect(ids(pickerOptions(catalog, [], "C"))).toEqual([
+      "high-protein-semolina-pudding",
       "frosta-high-protein",
       "bean-pot",
       "bean-pot-chickpeas",
       "rice",
       "rice-meal-prep",
+      "microwave-rice",
       "pasta",
+      "red-lentil-pasta",
       "potatoes",
       "oats",
       "wholegrain-bread",
+      "pumpernickel",
+      "crispbread",
       "beans",
+      "baked-beans-no-added-sugar",
       "lentils",
       "wrap",
       "banana",
+      "apple",
       "berries",
       "milk",
       "skimmed-milk",
@@ -42,18 +49,25 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "bean-pot",
       "bean-pot-chickpeas",
       "wholegrain-bread",
+      "pumpernickel",
       "beans",
+      "baked-beans-no-added-sugar",
       "lentils",
       "rice",
       "rice-meal-prep",
+      "microwave-rice",
       "pasta",
+      "red-lentil-pasta",
       "potatoes",
+      "crispbread",
       "wrap",
       "milk",
       "skimmed-milk",
       "whole-milk",
+      "high-protein-semolina-pudding",
       "oats",
       "banana",
+      "apple",
       "berries",
     ]);
   });
@@ -61,10 +75,12 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
   it("after a sweet pick: sweet, then neutral, then savory", () => {
     const options = pickerOptions(catalog, [byId("oats")], "P");
 
-    expect(ids(options).slice(0, 5)).toEqual([
+    expect(ids(options).slice(0, 7)).toEqual([
       "skyr",
       "low-fat-quark",
+      "high-protein-semolina-pudding",
       "whey-shake",
+      "protein-pudding",
       "tofu",
       "chicken-breast",
     ]);
@@ -124,7 +140,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
     expect(ids(all).slice(0, 3)).toEqual([
       "skyr",
       "low-fat-quark",
-      "whey-shake",
+      "high-protein-semolina-pudding",
     ]);
     expect(all[0]?.fills).toBeNull();
     expect(ids(pickerOptions(catalog, [], null))).toEqual(

@@ -25,6 +25,16 @@
   flavor: savory
   tags: [family, quick]
 
+- id: pork-tenderloin
+  name: Schweinefilet
+  aliases: [Schwein, Schweinelende, Filet]
+  portion: 120 g roh
+  kcal: 130
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family]
+
 - id: lean-beef-mince
   name: Rinderhack mager (5 %)
   aliases: [Hackfleisch, Hack, Rinderhackfleisch]
@@ -46,6 +56,16 @@
   storage: shelf
   tags: [quick]
 
+- id: white-fish
+  name: Weißfisch (TK)
+  aliases: [Fisch, Fischfilet, Alaska-Seelachs, Seelachs, Kabeljau, Dorsch]
+  portion: 150 g roh
+  kcal: 115
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family]
+
 - id: skyr
   name: Skyr
   portion: 250 g
@@ -65,6 +85,16 @@
   flavor: sweet
   tags: [quick]
 
+- id: high-protein-semolina-pudding
+  name: High-Protein-Grießpudding (Milsani)
+  aliases: [Grießpudding, Grieß, Milsani]
+  portion: 330 g (⅔ Becher)
+  kcal: 260
+  protein: 25
+  counts: { P: 1, C: 1 }
+  flavor: sweet
+  tags: [quick]
+
 - id: herb-quark
   name: Kräuterquark (Magerstufe)
   aliases: [Quark, Dip]
@@ -81,6 +111,16 @@
   portion: 200 g Becher
   kcal: 200
   protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
+- id: harzer-cheese
+  name: Harzer Käse
+  aliases: [Harzer Roller, Handkäse, Harzer Minis, Sauermilchkäse]
+  portion: 100 g
+  kcal: 110
+  protein: 27
   counts: { P: 1 }
   flavor: savory
   tags: [quick, salty]
@@ -116,12 +156,32 @@
   storage: shelf
   tags: [quick]
 
+- id: protein-pudding
+  name: Proteinpudding
+  aliases: [High Protein Pudding, Eiweißpudding, Pudding, Milsani, Ehrmann]
+  portion: 1 Becher (200 g)
+  kcal: 160
+  protein: 20
+  counts: { P: 1 }
+  flavor: sweet
+  tags: [quick]
+
 - id: turkey-cold-cuts
   name: Putenbrust-Aufschnitt
   aliases: [Pute, Aufschnitt, Putenaufschnitt]
   portion: 120 g
   kcal: 120
   protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
+- id: cooked-ham
+  name: Kochschinken (mager)
+  aliases: [Schinken, gekochter Schinken, Aufschnitt]
+  portion: 120 g
+  kcal: 130
+  protein: 24
   counts: { P: 1 }
   flavor: savory
   tags: [quick, salty]
@@ -133,6 +193,16 @@
   protein: 28
   counts: { P: 1 }
   flavor: neutral
+  tags: [quick]
+
+- id: seitan
+  name: Seitan
+  aliases: [Weizeneiweiß]
+  portion: 100 g
+  kcal: 130
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
   tags: [quick]
 
 # --- P, Fatty proteins (principle 2: 1P + 1F) ---
@@ -166,6 +236,16 @@
   counts: { P: 1, F: 1 }
   flavor: savory
   tags: [family]
+
+- id: edamame
+  name: Edamame (TK, geschält)
+  aliases: [Sojabohnen]
+  portion: 220 g
+  kcal: 275
+  protein: 25
+  counts: { P: 1, F: 1 }
+  flavor: savory
+  tags: [quick, high-fiber]
 
 # --- Composites ---
 - id: frosta-high-protein
@@ -233,9 +313,19 @@
   flavor: neutral
   tags: [family, meal-prep]
 
+- id: microwave-rice
+  name: Reis, Mikrowellenbeutel
+  aliases: [Mikrowellen-Reis, Express-Reis, Expressreis, Reis]
+  portion: 100 g (aus dem Beutel)
+  kcal: 160
+  protein: 3
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick]
+
 - id: pasta
   name: Nudeln
-  aliases: [Pasta, Spaghetti]
+  aliases: [Pasta, Spaghetti, Reisnudeln]
   portion: 40 g roh
   kcal: 145
   protein: 5
@@ -243,6 +333,16 @@
   flavor: neutral
   storage: shelf
   tags: [family, quick]
+
+- id: red-lentil-pasta
+  name: Rote-Linsen-Nudeln
+  aliases: [Linsennudeln, Linsenpasta, Nudeln, Pasta, Hülsenfrüchte]
+  portion: 40 g roh
+  kcal: 135
+  protein: 10
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick, high-fiber]
 
 - id: potatoes
   name: Kartoffeln
@@ -274,6 +374,26 @@
   flavor: savory
   tags: [quick, high-fiber]
 
+- id: pumpernickel
+  name: Pumpernickel
+  aliases: [Brot, Schwarzbrot]
+  portion: 2 Scheiben (~80 g), Brot einmal wiegen
+  kcal: 150
+  protein: 4
+  counts: { C: 1 }
+  flavor: savory
+  tags: [quick, high-fiber]
+
+- id: crispbread
+  name: Knäckebrot
+  aliases: [Knäcke, Brot]
+  portion: 4 Scheiben (~40 g), Scheibe einmal wiegen
+  kcal: 140
+  protein: 4
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick, high-fiber]
+
 - id: beans
   name: Bohnen (gekocht)
   aliases: [Kidneybohnen, Hülsenfrüchte]
@@ -284,6 +404,16 @@
   flavor: savory
   storage: shelf
   tags: [high-fiber]
+
+- id: baked-beans-no-added-sugar
+  name: Heinz Beanz ohne Zuckerzusatz
+  aliases: [Baked Beans, Weiße Bohnen in Tomatensauce, Bohnen, Hülsenfrüchte]
+  portion: ½ Dose (~205 g)
+  kcal: 135
+  protein: 10
+  counts: { C: 1 }
+  flavor: savory
+  tags: [quick, high-fiber, salty]
 
 - id: lentils
   name: Linsen (gekocht)
@@ -313,6 +443,16 @@
   kcal: 110
   protein: 1
   counts: { C: 1 }
+  flavor: sweet
+  tags: [quick]
+
+- id: apple
+  name: Apfel
+  aliases: [Obst, Äpfel]
+  portion: 1 kleiner (~140 g ohne Kerngehäuse)
+  kcal: 75
+  protein: 0
+  counts: { C: 0.5 }
   flavor: sweet
   tags: [quick]
 
@@ -419,6 +559,16 @@
   flavor: neutral
   tags: []
 
+- id: light-coconut-milk
+  name: Kokosmilch light
+  aliases: [Kokosnussmilch, fettreduzierte Kokosmilch]
+  portion: 100 ml
+  kcal: 75
+  protein: 1
+  counts: { F: 1 }
+  flavor: neutral
+  tags: []
+
 - id: pesto
   name: Pesto
   aliases: [Basilikumpesto, Soße, Sauce]
@@ -427,6 +577,16 @@
   protein: 1
   counts: { F: 1 }
   flavor: savory
+  tags: [sauce]
+
+- id: tahini
+  name: Tahin (Sesammus)
+  aliases: [Tahini, Sesampaste, Sesam]
+  portion: 1 EL (15 g)
+  kcal: 90
+  protein: 3
+  counts: { F: 1 }
+  flavor: neutral
   tags: [sauce]
 
 # --- V (free) ---
@@ -590,6 +750,17 @@
   aliases: [Tomatensalsa]
   portion: 2 EL
   kcal: 10
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
+- id: ajvar
+  name: Ajvar
+  aliases: [Paprikapaste, Paprikamus]
+  portion: 2 EL (30 g)
+  kcal: 25
   protein: 0
   counts: { S: 1 }
   flavor: savory
