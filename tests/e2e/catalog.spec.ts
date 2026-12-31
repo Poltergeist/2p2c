@@ -111,7 +111,7 @@ test("Catalog: the Vorrat filter shows the Pantry Foods and where they are kept"
 
   await chip("Vorrat").click();
   await expect(chip("Vorrat")).toHaveAttribute("aria-pressed", "true");
-  await expect(foods).toHaveCount(28);
+  await expect(foods).toHaveCount(29);
   await expect(food("Reis")).toContainText("Regal");
   await expect(food("Lachs")).toContainText("Tiefkühler");
   await expect(page.getByRole("heading", { name: /^[PCFVS] ·/ })).toHaveCount(

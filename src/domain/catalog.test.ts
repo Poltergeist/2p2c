@@ -38,7 +38,7 @@ describe("groupByBlockType", () => {
   });
 
   it("sorts within a group by German name", () => {
-    expect(idsOf("C").slice(0, 3)).toEqual(["apple", "banana", "berries"]);
+    expect(idsOf("C").slice(0, 3)).toEqual(["pineapple", "apple", "banana"]);
   });
 });
 
@@ -161,7 +161,7 @@ describe("filterFoods: Pantry", () => {
 
   it("keeps only Foods with a storage", () => {
     const stored = filterFoods(foods, { pantry: true });
-    expect(stored).toHaveLength(28);
+    expect(stored).toHaveLength(29);
     expect(stored.every((f) => f.storage)).toBe(true);
   });
 

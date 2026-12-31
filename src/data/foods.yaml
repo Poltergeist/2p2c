@@ -517,6 +517,19 @@
   storage: shelf
   tags: [high-fiber]
 
+- id: chickpeas
+  name: Kichererbsen (gekocht)
+  aliases: [Hülsenfrüchte]
+  portion: 100 g gekocht
+  kcal: 140
+  protein: 8
+  salt: 0
+  saltSource: estimate
+  counts: { C: 1 }
+  flavor: savory
+  storage: shelf
+  tags: [high-fiber]
+
 - id: wrap
   name: Wrap
   aliases: [Tortilla]
@@ -547,6 +560,30 @@
   portion: 1 kleiner (~140 g ohne Kerngehäuse)
   kcal: 75
   protein: 0
+  salt: 0
+  saltSource: estimate
+  counts: { C: 0.5 }
+  flavor: sweet
+  tags: [quick]
+
+- id: pineapple
+  name: Ananas
+  aliases: [Obst]
+  portion: 140 g (frisch oder Dose in Saft, abgetropft)
+  kcal: 75
+  protein: 1
+  salt: 0
+  saltSource: estimate
+  counts: { C: 0.5 }
+  flavor: sweet
+  tags: [quick]
+
+- id: mandarins
+  name: Mandarinen
+  aliases: [Obst, Mandarine, Clementinen]
+  portion: 2 Stück (~150 g geschält)
+  kcal: 75
+  protein: 1
   salt: 0
   saltSource: estimate
   counts: { C: 0.5 }
