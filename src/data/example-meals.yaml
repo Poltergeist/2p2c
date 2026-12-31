@@ -79,7 +79,7 @@
       tomato,
       mushrooms,
     ]
-  note: Salzig (Schinken, Bohnen).
+  note: Sehr salzig (Schinken, Bohnen).
 
 # Proposed: pumpernickel + 120 g ham + 100 g Harzer + radishes, gherkins,
 # mustard + 1 apple. Cucumber stands in for radishes and gherkins. Shows V and
@@ -188,7 +188,7 @@
   meal: snack
   phase: cut
   foods: [harzer-cheese, crispbread]
-  note: Salzig (Harzer).
+  note: Sehr salzig (Harzer).
 
 # Proposed: 150 g edamame. Rounds to the 220 g Food (1P + 1F). Shows F extra
 # at Cut × Snack.

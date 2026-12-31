@@ -15,7 +15,7 @@ One unit of a block type, e.g. "1P" or "½C".
 _Avoid_: Portion, serving, point
 
 **Food**:
-A catalog entry with a fixed portion, its real kcal and protein, and the blocks it is worth.
+A catalog entry with a fixed portion, its real kcal, protein and salt, and the blocks it is worth.
 _Avoid_: Block, item, ingredient
 
 **Counts**:
@@ -66,6 +66,10 @@ _Avoid_: Score, result, validation
 **Flavor**:
 A food's taste category (sweet, savory or neutral), used only to order and filter lists.
 _Avoid_: Taste, category
+
+**Salt level**:
+How salty a built meal is, from the summed salt of its foods without salt added while cooking: no label under 1.5 g, salty (1.5–2.5 g) or very salty (over 2.5 g). A limit, not a target: it never affects status.
+_Avoid_: Salt status, salt score
 
 ### Reserved (not in the MVP)
 

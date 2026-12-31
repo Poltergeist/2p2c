@@ -59,7 +59,7 @@ Apply every check; each one either passes or becomes a finding:
 - **Carb lever**: principle 1 trims C when progress stalls, and protein stays fixed. A Food that hides C or F inside a "P" breaks that lever.
 - **Duplicate**: an existing Food with the same alias or nearly the same numbers per gram. Prefer extending its `aliases`; add a new Food only when the portion or numbers differ enough to matter (state by how much).
 - **Fit**: which Meals × Phases have a slot for it, and where it shows "over" (e.g. 1F on a Cut lunch). Say where it fits best.
-- **Salt**: salt per portion; tag `salty` when it adds up like the Foods in `practical-4-salt.md`.
+- **Salt**: salt per portion, to one decimal. From 1 g the Food gets the `salty` tag automatically; over 2.5 g it makes any Meal very salty on its own (Salt level in `GLOSSARY.md`), which is a finding.
 - **Composite claim**: `kind` only when it really replaces a Meal; a single ingredient that spans types is a Fatty protein or its dominant type.
 
 Done when every check has a verdict, and the overall verdict is one of: **add as proposed**, **re-model** (different type or portion), or **already covered** (point to the Food).
@@ -72,7 +72,7 @@ Show the user the label values, the energy profile, the entry you intend to writ
 
 On a branch `food/<n>-<id>`:
 
-- Add the Food to `src/data/foods.yaml` in the section of its category, beside its closest existing Foods: new English kebab-case `id` (permanent), German `name`, search `aliases`, `portion`, `kcal`, `protein`, `counts`, `flavor`, `tags`, `kind` for Composites, `sauceTier` for S Foods, `storage` (`shelf` or `freezer`) for Pantry Foods as defined in `GLOSSARY.md`.
+- Add the Food to `src/data/foods.yaml` in the section of its category, beside its closest existing Foods: new English kebab-case `id` (permanent), German `name`, search `aliases`, `portion`, `kcal`, `protein`, `salt` (g for the portion, one decimal), `saltSource` (`label` when read from the pack or product page, else `estimate`), `counts`, `flavor`, `tags`, `kind` for Composites, `sauceTier` for S Foods, `storage` (`shelf` or `freezer`) for Pantry Foods as defined in `GLOSSARY.md`. Never write the `salty` tag: it is derived from `salt`, and the schema rejects it.
 - Append the id to `src/data/published-ids.json`.
 - Update tests that pin Food lists (e.g. `src/domain/picker.test.ts`) only where the new Food legitimately appears.
 
@@ -84,10 +84,11 @@ Commit, push, open a PR with `Closes #<n>`, the label values, the energy profile
 
 ## Worked example: Cremiger Hirtenkäse (#13)
 
-Label per 100 g drained: 221 kcal, 17 g fat, 6 g carbs, 11 g protein. Reporter's portion: whole Becher, 300 g.
+Label per 100 g drained: 221 kcal, 17 g fat, 6 g carbs, 11 g protein, 2.5 g salt. Reporter's portion: whole Becher, 300 g.
 
 - Profile: 69 % fat; P cost ≈ 500 kcal → not P; fat dominates → **F**, beside Feta and Käse.
 - Reporter's portion = 665 kcal = 5F, against ~1F/day on Cut and ~2F/day on Maintenance → **re-model**.
 - Portion for 1F: 40 g = 90 kcal, 4 g protein. Fits Cut breakfast (0–1F) and Maintenance dinner (1F); shows +1F on Cut lunch/dinner, like Feta.
 - Duplicate check: Feta already aliases "Hirtenkäse", but this one is ~15 % lighter per gram and eaten in larger amounts → separate Food.
-- Result: `counts: { F: 1 }`, `tags: [salty]`.
+- Salt: 40 g × 2.5 g per 100 g = 1.0 g → tagged `salty` automatically.
+- Result: `counts: { F: 1 }`, `salt: 1`, `saltSource: label`, `tags: []`.

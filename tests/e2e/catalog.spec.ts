@@ -80,6 +80,20 @@ test("Catalog: filter chips and search narrow the list, with an empty state", as
   await expect(foods).toHaveCount(total);
 });
 
+test("Catalog: the salzig chip filters by the tag derived from salt", async ({
+  page,
+}) => {
+  await page.goto("catalog");
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "salzig", exact: true }).click();
+  const names = page.getByTestId("catalog-food").getByRole("heading");
+  await expect(
+    names.filter({ hasText: "Cremiger Hirtenkäse (Lyttos)" }),
+  ).toBeVisible();
+  await expect(names.filter({ hasText: /^Feta$/ })).toHaveCount(0);
+});
+
 test("Catalog: the Vorrat filter shows the Pantry Foods and where they are kept", async ({
   page,
 }) => {

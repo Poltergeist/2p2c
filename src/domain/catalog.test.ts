@@ -132,6 +132,18 @@ describe("filterFoods", () => {
     expect(sweetOrNeutralCarbs).not.toContain("wholegrain-bread");
   });
 
+  it("filters by the derived salty tag", () => {
+    const salty = ids({ tags: ["salty"] });
+    expect(salty.sort()).toEqual(
+      foods
+        .filter((f) => f.salt >= 1)
+        .map((f) => f.id)
+        .sort(),
+    );
+    expect(salty).toContain("creamy-shepherds-cheese");
+    expect(salty).not.toContain("feta");
+  });
+
   it("combines search with the filters", () => {
     expect(ids({ blockTypes: ["P"], query: "pute" }).sort()).toEqual([
       "turkey-breast",

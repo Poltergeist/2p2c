@@ -21,6 +21,8 @@ const valid = {
   portion: "100 g",
   kcal: 100,
   protein: 10,
+  salt: 0.5,
+  saltSource: "estimate",
   counts: { P: 1 },
   flavor: "savory",
 };
@@ -38,8 +40,38 @@ describe("Food schema rejects malformed entries", () => {
     ["unknown Block type", { ...valid, counts: { X: 1 } }],
     ["unknown Sauce tier", { ...valid, sauceTier: "heavy" }],
     ["unknown kind", { ...valid, kind: "bundle" }],
+    ["missing salt", { ...valid, salt: undefined }],
+    ["negative salt", { ...valid, salt: -0.1 }],
+    ["salt with two decimals", { ...valid, salt: 0.25 }],
+    ["salt without its source", { ...valid, saltSource: undefined }],
+    ["unknown salt source", { ...valid, saltSource: "guess" }],
+    ["hand-written salty tag", { ...valid, tags: ["salty"] }],
   ])("rejects %s", (_, food) => {
     expect(foodSchema.safeParse(food).success).toBe(false);
+  });
+});
+
+describe("Food salt", () => {
+  const tagsWithSalt = (salt: number) =>
+    foodSchema.parse({ ...valid, tags: ["quick"], salt }).tags;
+
+  it.each([0, 0.3, 0.7, 1.1, 2.6])("accepts %s g", (salt) => {
+    expect(foodSchema.safeParse({ ...valid, salt }).success).toBe(true);
+  });
+
+  it("derives the salty tag from 1 g per portion", () => {
+    expect(tagsWithSalt(0.9)).toEqual(["quick"]);
+    expect(tagsWithSalt(1)).toEqual(["quick", "salty"]);
+  });
+
+  it("comes from a label or product page only for these Foods; the rest are estimates", () => {
+    const fromLabel = foods.filter((f) => f.saltSource === "label");
+    expect(Object.fromEntries(fromLabel.map((f) => [f.id, f.salt]))).toEqual({
+      "creamy-shepherds-cheese": 1,
+      "baked-beans-no-added-sugar": 0.8,
+      "protein-pudding": 0.2,
+      "high-protein-semolina-pudding": 0.4,
+    });
   });
 });
 

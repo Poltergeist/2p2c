@@ -1,7 +1,7 @@
 /** Seam 2 – data integrity of the Example meals. */
 import { describe, expect, it } from "vitest";
 import { formulaFor } from "../domain/formulas";
-import { evaluate } from "../domain/meal";
+import { evaluate, saltLevel } from "../domain/meal";
 import { loadExampleMeals, loadFoods, loadFormulas } from "./load";
 import { exampleMealSchema } from "./schema";
 
@@ -100,7 +100,7 @@ describe("Example meals", () => {
     expect(oats).toMatchObject({ meal: "breakfast", phase: "cut" });
     expect(result.status).toEqual({ fits: true, deviations: [] });
     expect(result.sums).toEqual({ P: 2, C: 2, F: 0, V: 0, S: 0 });
-    expect(result.totals).toEqual({ kcal: 565, protein: 62 });
+    expect(result.totals).toMatchObject({ kcal: 565, protein: 62 });
   });
 
   it.each([
@@ -148,6 +148,16 @@ describe("Example meals", () => {
     "harzer-crispbread",
   ])("%s has a note about salt", (id) => {
     expect(examples.find((e) => e.id === id)?.note).toMatch(/salz/i);
+  });
+
+  it.each([
+    ["english-breakfast", /^Sehr salzig/, "very-salty"],
+    ["abendbrot-breakfast", /^Sehr salzig/, "very-salty"],
+    ["bean-chili", /^Salzig/, "salty"],
+    ["harzer-crispbread", /^Sehr salzig/, "very-salty"],
+  ])("the note of %s names its Salt level", (id, note, level) => {
+    expect(examples.find((e) => e.id === id)?.note).toMatch(note);
+    expect(saltLevel(evaluateExample(id).totals.salt)).toBe(level);
   });
 
   it("the Seitan stir-fry note says to count the oil", () => {
