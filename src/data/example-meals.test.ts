@@ -173,20 +173,4 @@ describe("Example meals", () => {
   it("the Seitan stir-fry note says to count the oil", () => {
     expect(examples.find((e) => e.id === "seitan-wok")?.note).toMatch(/Öl/);
   });
-
-  it.each([
-    ["bean-rice-indian", /Curry, Zimt, Ingwer/, /Koriander/],
-    ["bean-rice-mexican", /Kreuzkümmel, Chili/, /Limette/],
-    ["bean-rice-asian", /Ingwer, Fünf-Gewürze/, /Mandarinen/],
-    ["bean-rice-hawaiian", /Rauchpaprika/, /Ananas/],
-  ])(
-    "the recipe of %s has spices, method, finish and source",
-    (id, spices, finish) => {
-      const recipe = examples.find((e) => e.id === id)?.recipe;
-      expect(recipe).toMatch(spices);
-      expect(recipe).toMatch(/anbraten.*köcheln/);
-      expect(recipe).toMatch(finish);
-      expect(recipe).toMatch(/No Meat Athlete/);
-    },
-  );
 });

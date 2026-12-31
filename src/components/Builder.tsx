@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { withBase } from "../lib/url";
 import ExampleMeals, { type ExampleMeal } from "./ExampleMeals";
+import Switch from "./Switch";
 import PickerSheet, { type SheetFood } from "./PickerSheet";
 import { pickerOptions, type PickerOption } from "../domain/picker";
 import { phasePreference } from "../domain/phase-preference";
@@ -74,41 +75,6 @@ const halfFill: Record<CountedBlockType, string> = {
   F: "bg-linear-to-r from-block-f from-50% to-transparent to-50%",
 };
 
-/** A row of toggle buttons; the current option is aria-pressed. */
-function Switch<T extends string>({
-  label,
-  options,
-  labels,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: readonly T[];
-  labels: Record<T, string>;
-  value: T;
-  onChange: (next: T) => void;
-}) {
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      className="border-line bg-raised flex rounded-full border p-1"
-    >
-      {options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={option === value}
-          onClick={() => onChange(option)}
-          className="aria-pressed:bg-ink aria-pressed:text-surface min-h-11 flex-1 rounded-full px-2 text-sm font-medium"
-        >
-          {labels[option]}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function Slot({ block, state }: { block: CountedBlockType; state: SlotState }) {
   const base = "inline-block size-8 rounded-md border-2";
   const cls =
@@ -170,6 +136,10 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
   const level = saltLevel(totals.salt);
+  /** The picked Foods are exactly an Example meal that has a Recipe. */
+  const cooked = examples.find(
+    (e) => e.hasRecipe && e.foods.join() === picked.join(),
+  );
 
   /** An explicit Phase switch: the only place the Phase is remembered. */
   const switchPhase = (next: Phase) => {
@@ -396,6 +366,14 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
               </li>
             ))}
           </ul>
+          {cooked && (
+            <a
+              href={withBase(`recipes/${cooked.id}`)}
+              className="flex min-h-11 items-center font-medium underline"
+            >
+              Rezept: {cooked.title}
+            </a>
+          )}
         </section>
       )}
 

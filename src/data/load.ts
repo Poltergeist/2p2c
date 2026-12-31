@@ -10,6 +10,7 @@ import {
   foodSchema,
   noteSchema,
   phaseEntrySchema,
+  recipeSchema,
 } from "./schema";
 
 const read = (file: string): unknown =>
@@ -22,6 +23,9 @@ export const loadFormulas = () =>
 
 export const loadExampleMeals = () =>
   z.array(exampleMealSchema).parse(read("./example-meals.yaml"));
+
+export const loadRecipes = () =>
+  z.array(recipeSchema).parse(read("./recipes.yaml"));
 
 const notesDir = new URL("./notes/", import.meta.url);
 

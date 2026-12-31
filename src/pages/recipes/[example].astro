@@ -1,0 +1,123 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import RecipeIngredients from "../../components/RecipeIngredients";
+import { getExampleMeals } from "../../data/example-meals";
+import { getRecipes } from "../../data/recipes";
+import { formatCounts, formatNumber } from "../../domain/format";
+import { formulaFor, type FormulaTable } from "../../domain/formulas";
+import { MEAL_LABEL, PHASE_LABEL, SALT_LEVEL_LABEL } from "../../domain/labels";
+import { evaluate, saltLevel } from "../../domain/meal";
+import { encode } from "../../domain/url-state";
+import { withBase } from "../../lib/url";
+
+/** One page per variant, named after its Example meal. */
+export async function getStaticPaths() {
+  const examples = await getExampleMeals();
+  return (await getRecipes()).flatMap((recipe) =>
+    recipe.variants.map((variant) => {
+      const example = examples.find((e) => e.id === variant.example);
+      if (!example)
+        throw new Error(`Recipe for unknown Example meal "${variant.example}"`);
+      return {
+        params: { example: example.id },
+        props: { recipe, variant, example },
+      };
+    }),
+  );
+}
+
+const { recipe, variant, example } = Astro.props;
+
+const foods = new Map(
+  (await getCollection("foods")).map(({ data }) => [data.id, data]),
+);
+const foodOf = (id: string) => {
+  const food = foods.get(id);
+  if (!food) throw new Error(`Unknown Food "${id}"`);
+  return food;
+};
+const formulas: FormulaTable = Object.fromEntries(
+  (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
+);
+const { sums, totals } = evaluate(
+  formulaFor(formulas, example.phase, example.meal),
+  example.foods.map(foodOf),
+);
+const level = saltLevel(totals.salt);
+const ingredients = variant.ingredients.map(({ food, name, ...rest }) => ({
+  ...rest,
+  name: food ? foodOf(food).name : (name ?? ""),
+  counted: food !== undefined,
+}));
+const steps = variant.finish ? [...recipe.steps, variant.finish] : recipe.steps;
+const builderUrl = withBase(
+  `?${encode({ phase: example.phase, meal: example.meal, foodIds: example.foods })}`,
+);
+---
+
+<Layout title={example.title}>
+  <article class="flex flex-col gap-6">
+    <header class="flex flex-col gap-3">
+      <h1 class="text-xl font-semibold">{example.title}</h1>
+      <p class="text-muted text-sm">
+        {recipe.minutes} Min. · {MEAL_LABEL[example.meal]} ·{" "}
+        {PHASE_LABEL[example.phase]}
+      </p>
+      {recipe.variants.length > 1 && (
+        <nav aria-label="Variante" class="flex flex-wrap gap-2">
+          {recipe.variants.map(({ example: id, label }) => (
+            <a
+              href={withBase(`recipes/${id}`)}
+              aria-current={id === example.id ? "page" : undefined}
+              class="border-line bg-raised aria-[current=page]:bg-ink aria-[current=page]:text-surface flex min-h-11 items-center rounded-full border px-4 text-sm font-medium"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+
+    <section
+      aria-label="Nährwerte pro Portion"
+      data-testid="nutrition"
+      class="bg-raised border-line flex flex-col gap-1 rounded-xl border p-4"
+    >
+      <p class="text-lg">
+        ≈ {formatNumber(totals.kcal)} kcal · ≈ {formatNumber(totals.protein)} g
+        Protein
+      </p>
+      <p class="font-semibold">{formatCounts(sums)}</p>
+      <p class="text-muted text-sm">
+        Pro Portion · ≈ {formatNumber(totals.salt)} g Salz (ohne Zusalzen)
+        {level && ` · ${SALT_LEVEL_LABEL[level]}`}
+      </p>
+      {example.note && <p class="text-sm">{example.note}</p>}
+    </section>
+
+    <RecipeIngredients client:load ingredients={ingredients} />
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-semibold">Zubereitung</h2>
+      <ol class="flex list-decimal flex-col gap-2 pl-6">
+        {steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+      {recipe.tip && (
+        <p>
+          <strong>Tipp:</strong> {recipe.tip}
+        </p>
+      )}
+    </section>
+
+    <a
+      href={builderUrl}
+      class="bg-ink text-surface flex min-h-12 items-center justify-center rounded-full px-4 font-semibold"
+    >
+      Im Builder öffnen
+    </a>
+    {recipe.source && <p class="text-muted text-sm">{recipe.source}</p>}
+  </article>
+</Layout>
