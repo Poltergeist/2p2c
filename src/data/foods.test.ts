@@ -77,6 +77,14 @@ describe("Food storage", () => {
       mustard: "shelf",
       sriracha: "shelf",
       herbs: "freezer",
+      "white-fish": "freezer",
+      edamame: "freezer",
+      "red-lentil-pasta": "shelf",
+      "baked-beans-no-added-sugar": "shelf",
+      "microwave-rice": "shelf",
+      crispbread: "shelf",
+      tahini: "shelf",
+      "light-coconut-milk": "shelf",
     });
   });
 });

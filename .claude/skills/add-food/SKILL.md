@@ -72,7 +72,7 @@ Show the user the label values, the energy profile, the entry you intend to writ
 
 On a branch `food/<n>-<id>`:
 
-- Add the Food to `src/data/foods.yaml` in the section of its category, beside its closest existing Foods: new English kebab-case `id` (permanent), German `name`, search `aliases`, `portion`, `kcal`, `protein`, `counts`, `flavor`, `tags`, `kind` for Composites, `sauceTier` for S Foods.
+- Add the Food to `src/data/foods.yaml` in the section of its category, beside its closest existing Foods: new English kebab-case `id` (permanent), German `name`, search `aliases`, `portion`, `kcal`, `protein`, `counts`, `flavor`, `tags`, `kind` for Composites, `sauceTier` for S Foods, `storage` (`shelf` or `freezer`) for Pantry Foods as defined in `GLOSSARY.md`.
 - Append the id to `src/data/published-ids.json`.
 - Update tests that pin Food lists (e.g. `src/domain/picker.test.ts`) only where the new Food legitimately appears.
 
