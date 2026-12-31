@@ -258,6 +258,16 @@
   flavor: neutral
   tags: [family, quick]
 
+- id: red-lentil-pasta
+  name: Rote-Linsen-Nudeln
+  aliases: [Linsennudeln, Linsenpasta, Nudeln, Pasta, Hülsenfrüchte]
+  portion: 40 g roh
+  kcal: 135
+  protein: 10
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick, high-fiber]
+
 - id: potatoes
   name: Kartoffeln
   portion: 200 g
