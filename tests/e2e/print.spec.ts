@@ -98,7 +98,7 @@ test("Print: the Vorrat list, grouped by Block type and storage", async ({
     "V · Gemüse",
     "S · Soße",
   ]);
-  await expect(pantry.getByRole("listitem")).toHaveCount(20);
+  await expect(pantry.getByRole("listitem")).toHaveCount(28);
   await expect(
     pantry.getByRole("row", { name: /^P ·/ }).getByRole("cell"),
   ).toHaveText([

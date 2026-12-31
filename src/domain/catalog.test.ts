@@ -149,7 +149,7 @@ describe("filterFoods: Pantry", () => {
 
   it("keeps only Foods with a storage", () => {
     const stored = filterFoods(foods, { pantry: true });
-    expect(stored).toHaveLength(20);
+    expect(stored).toHaveLength(28);
     expect(stored.every((f) => f.storage)).toBe(true);
   });
 
@@ -160,7 +160,11 @@ describe("filterFoods: Pantry", () => {
       "wok-vegetables",
     ]);
     // Pasta has the alias "Reisnudeln".
-    expect(ids({ pantry: true, query: "reis" })).toEqual(["pasta", "rice"]);
+    expect(ids({ pantry: true, query: "reis" })).toEqual([
+      "microwave-rice",
+      "pasta",
+      "rice",
+    ]);
   });
 
   it("shows every Food when off", () => {

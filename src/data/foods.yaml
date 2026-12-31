@@ -64,6 +64,7 @@
   protein: 26
   counts: { P: 1 }
   flavor: savory
+  storage: freezer
   tags: [family]
 
 - id: skyr
@@ -245,6 +246,7 @@
   protein: 25
   counts: { P: 1, F: 1 }
   flavor: savory
+  storage: freezer
   tags: [quick, high-fiber]
 
 # --- Composites ---
@@ -321,6 +323,7 @@
   protein: 3
   counts: { C: 1 }
   flavor: neutral
+  storage: shelf
   tags: [quick]
 
 - id: pasta
@@ -342,6 +345,7 @@
   protein: 10
   counts: { C: 1 }
   flavor: neutral
+  storage: shelf
   tags: [quick, high-fiber]
 
 - id: potatoes
@@ -392,6 +396,7 @@
   protein: 4
   counts: { C: 1 }
   flavor: neutral
+  storage: shelf
   tags: [quick, high-fiber]
 
 - id: beans
@@ -413,6 +418,7 @@
   protein: 10
   counts: { C: 1 }
   flavor: savory
+  storage: shelf
   tags: [quick, high-fiber, salty]
 
 - id: lentils
@@ -567,6 +573,7 @@
   protein: 1
   counts: { F: 1 }
   flavor: neutral
+  storage: shelf
   tags: []
 
 - id: pesto
@@ -587,6 +594,7 @@
   protein: 3
   counts: { F: 1 }
   flavor: neutral
+  storage: shelf
   tags: [sauce]
 
 # --- V (free) ---
