@@ -54,6 +54,16 @@
   flavor: savory
   tags: [quick]
 
+- id: white-fish
+  name: Weißfisch (TK)
+  aliases: [Fisch, Fischfilet, Alaska-Seelachs, Seelachs, Kabeljau, Dorsch]
+  portion: 150 g roh
+  kcal: 115
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family]
+
 - id: skyr
   name: Skyr
   portion: 250 g
