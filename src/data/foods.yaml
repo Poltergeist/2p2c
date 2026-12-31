@@ -357,6 +357,16 @@
   flavor: savory
   tags: [quick, high-fiber]
 
+- id: crispbread
+  name: Knäckebrot
+  aliases: [Knäcke, Brot]
+  portion: 4 Scheiben (~40 g), Scheibe einmal wiegen
+  kcal: 140
+  protein: 4
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick, high-fiber]
+
 - id: beans
   name: Bohnen (gekocht)
   aliases: [Kidneybohnen, Hülsenfrüchte]
