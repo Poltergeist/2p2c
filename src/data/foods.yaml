@@ -83,6 +83,16 @@
   flavor: savory
   tags: [quick, salty]
 
+- id: harzer-cheese
+  name: Harzer Käse
+  aliases: [Harzer Roller, Handkäse, Harzer Minis, Sauermilchkäse]
+  portion: 100 g
+  kcal: 110
+  protein: 27
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
 - id: eggs-with-whites
   name: Eier mit Eiklar
   aliases: [Ei, Eiweiß, Rührei]

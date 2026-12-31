@@ -97,6 +97,7 @@ describe("filterFoods", () => {
         "cottage-cheese",
         "eggs-with-whites",
         "frosta-high-protein",
+        "harzer-cheese",
         "herb-quark",
         "seitan",
         "tuna",

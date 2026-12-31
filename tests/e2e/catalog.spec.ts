@@ -61,7 +61,7 @@ test("Catalog: filter chips and search narrow the list, with an empty state", as
   await chip("herzhaft").click();
   await chip("schnell").click();
   await expect(chip("P")).toHaveAttribute("aria-pressed", "true");
-  await expect(foods).toHaveCount(11);
+  await expect(foods).toHaveCount(12);
   await expect(names).toContainText([
     "Putenbrust",
     "Thunfisch im eigenen Saft",
