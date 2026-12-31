@@ -248,6 +248,16 @@
   flavor: neutral
   tags: [family, meal-prep]
 
+- id: microwave-rice
+  name: Reis, Mikrowellenbeutel
+  aliases: [Mikrowellen-Reis, Express-Reis, Expressreis, Reis]
+  portion: 100 g (aus dem Beutel)
+  kcal: 160
+  protein: 3
+  counts: { C: 1 }
+  flavor: neutral
+  tags: [quick]
+
 - id: pasta
   name: Nudeln
   aliases: [Pasta, Spaghetti, Reisnudeln]
