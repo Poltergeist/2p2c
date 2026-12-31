@@ -11,7 +11,7 @@ import {
   type Tag,
 } from "../domain/catalog";
 import { BLOCK_TYPES, type BlockType } from "../domain/meal";
-import { blockTypeDescription } from "../domain/labels";
+import { STORAGE_LABEL, blockTypeDescription } from "../domain/labels";
 import { BLOCK_BG } from "../lib/block-classes";
 import FoodRow, { type DisplayFood } from "./FoodRow";
 
@@ -48,17 +48,21 @@ export default function Catalog({ foods }: { foods: CatalogItem[] }) {
   const [blockTypes, setBlockTypes] = useState<BlockType[]>([]);
   const [flavors, setFlavors] = useState<Flavor[]>([]);
   const [tags, setTags] = useState<Tag[]>([]);
+  const [pantry, setPantry] = useState(false);
   const [query, setQuery] = useState("");
 
   const groups = groupByBlockType(
-    filterFoods(foods, { blockTypes, flavors, tags, query }),
+    filterFoods(foods, { blockTypes, flavors, tags, pantry, query }),
   );
   const active =
-    blockTypes.length + flavors.length + tags.length > 0 || query !== "";
+    blockTypes.length + flavors.length + tags.length > 0 ||
+    pantry ||
+    query !== "";
   const reset = () => {
     setBlockTypes([]);
     setFlavors([]);
     setTags([]);
+    setPantry(false);
     setQuery("");
   };
 
@@ -118,6 +122,11 @@ export default function Catalog({ foods }: { foods: CatalogItem[] }) {
             </Chip>
           ))}
         </div>
+        <div className="flex">
+          <Chip pressed={pantry} onClick={() => setPantry(!pantry)}>
+            Vorrat
+          </Chip>
+        </div>
         {active && (
           <button
             type="button"
@@ -161,7 +170,14 @@ export default function Catalog({ foods }: { foods: CatalogItem[] }) {
                 data-testid="catalog-food"
                 className="px-4 py-3"
               >
-                <FoodRow food={food} />
+                <FoodRow
+                  food={food}
+                  extraLabel={
+                    pantry && food.storage
+                      ? STORAGE_LABEL[food.storage]
+                      : undefined
+                  }
+                />
               </li>
             ))}
           </ul>

@@ -79,3 +79,36 @@ test("Catalog: filter chips and search narrow the list, with an empty state", as
   await expect(page.getByRole("searchbox", { name: "Suche" })).toHaveValue("");
   await expect(foods).toHaveCount(total);
 });
+
+test("Catalog: the Vorrat filter shows the Pantry Foods and where they are kept", async ({
+  page,
+}) => {
+  await page.goto("catalog");
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+
+  const foods = page.getByTestId("catalog-food");
+  const names = foods.getByRole("heading");
+  const food = (name: string) =>
+    foods.filter({ has: page.getByRole("heading", { name, exact: true }) });
+  const chip = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const total = await foods.count();
+  await expect(food("Reis")).not.toContainText("Regal");
+
+  await chip("Vorrat").click();
+  await expect(chip("Vorrat")).toHaveAttribute("aria-pressed", "true");
+  await expect(foods).toHaveCount(20);
+  await expect(food("Reis")).toContainText("Regal");
+  await expect(food("Lachs")).toContainText("Tiefkühler");
+  await expect(page.getByRole("heading", { name: /^[PCFVS] ·/ })).toHaveCount(
+    5,
+  );
+
+  await chip("V").click();
+  await expect(names).toHaveText(["Brokkoli", "Spinat", "Wokgemüse (TK)"]);
+
+  await page.getByRole("button", { name: "Filter zurücksetzen" }).click();
+  await expect(chip("Vorrat")).toHaveAttribute("aria-pressed", "false");
+  await expect(foods).toHaveCount(total);
+  await expect(food("Reis")).not.toContainText("Regal");
+});

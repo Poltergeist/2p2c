@@ -136,3 +136,29 @@ describe("filterFoods", () => {
     expect(ids({ tags: ["sauce"], query: "pute" })).toEqual([]);
   });
 });
+
+describe("filterFoods: Pantry", () => {
+  const ids = (filter: Parameters<typeof filterFoods>[1]) =>
+    filterFoods(foods, filter)
+      .map((f) => f.id)
+      .sort();
+
+  it("keeps only Foods with a storage", () => {
+    const stored = filterFoods(foods, { pantry: true });
+    expect(stored).toHaveLength(20);
+    expect(stored.every((f) => f.storage)).toBe(true);
+  });
+
+  it("combines with the other filters", () => {
+    expect(ids({ pantry: true, blockTypes: ["V"] })).toEqual([
+      "broccoli",
+      "spinach",
+      "wok-vegetables",
+    ]);
+    expect(ids({ pantry: true, query: "reis" })).toEqual(["rice"]);
+  });
+
+  it("shows every Food when off", () => {
+    expect(filterFoods(foods, { pantry: false })).toHaveLength(foods.length);
+  });
+});

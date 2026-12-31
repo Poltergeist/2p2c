@@ -43,6 +43,44 @@ describe("Food schema rejects malformed entries", () => {
   });
 });
 
+describe("Food storage", () => {
+  it.each(["shelf", "freezer"])("accepts %s", (storage) => {
+    expect(foodSchema.safeParse({ ...valid, storage }).success).toBe(true);
+  });
+
+  it("rejects any other value", () => {
+    expect(foodSchema.safeParse({ ...valid, storage: "fridge" }).success).toBe(
+      false,
+    );
+  });
+
+  it("marks exactly the Pantry Foods", () => {
+    const pantry = foods.filter((f) => f.storage);
+    expect(Object.fromEntries(pantry.map((f) => [f.id, f.storage]))).toEqual({
+      tuna: "shelf",
+      "whey-shake": "shelf",
+      salmon: "freezer",
+      "chicken-breast": "freezer",
+      beans: "shelf",
+      lentils: "shelf",
+      rice: "shelf",
+      pasta: "shelf",
+      oats: "shelf",
+      berries: "freezer",
+      oil: "shelf",
+      nuts: "shelf",
+      "wok-vegetables": "freezer",
+      broccoli: "freezer",
+      spinach: "freezer",
+      passata: "shelf",
+      "soy-sauce": "shelf",
+      mustard: "shelf",
+      sriracha: "shelf",
+      herbs: "freezer",
+    });
+  });
+});
+
 describe("Food catalog", () => {
   it("has unique IDs", () => {
     const ids = rawFoods.map((f) => f.id);

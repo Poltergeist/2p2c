@@ -1,8 +1,8 @@
 /**
- * German UI labels for the domain enums. The one place Phase, Meal, Block type
- * and Sauce tier names are spelled; shared by Builder, Catalog, picker and Print.
+ * German UI labels for the domain enums. The one place Phase, Meal, Block type,
+ * Sauce tier and Pantry storage names are spelled; shared by Builder, Catalog, picker and Print.
  */
-import type { SauceTier } from "./catalog";
+import type { PantryStorage, SauceTier } from "./catalog";
 import type { BlockType } from "./meal";
 import type { Meal, Phase } from "./url-state";
 
@@ -44,4 +44,9 @@ export const SAUCE_TIER_LABEL: Record<SauceTier, string> = {
   free: "Fast frei",
   everyday: "Alltag (50–100 kcal)",
   measure: "Abmessen (100–250+ kcal)",
+};
+
+export const STORAGE_LABEL: Record<PantryStorage, string> = {
+  shelf: "Regal",
+  freezer: "Tiefkühler",
 };
