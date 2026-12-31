@@ -50,3 +50,12 @@
   meal: snack
   phase: cut
   foods: [carrots, cucumber, peppers, herb-quark]
+
+# Not from the cheat sheet: proposed in issue #33. Whey and water instead of
+# milk, so it fits Cut × Breakfast (2P + 2C).
+- id: protein-overnight-oats
+  title: Protein-Overnight-Oats
+  meal: breakfast
+  phase: cut
+  foods: [low-fat-quark, whey-shake, oats, berries]
+  note: Abends mit 150 ml Wasser verrühren, über Nacht kühlen.

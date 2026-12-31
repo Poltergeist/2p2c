@@ -1,6 +1,8 @@
 /** Seam 2 – data integrity of the Example meals. */
 import { describe, expect, it } from "vitest";
-import { loadExampleMeals, loadFoods } from "./load";
+import { formulaFor } from "../domain/formulas";
+import { evaluate } from "../domain/meal";
+import { loadExampleMeals, loadFoods, loadFormulas } from "./load";
 import { exampleMealSchema } from "./schema";
 
 const examples = loadExampleMeals();
@@ -31,13 +33,14 @@ describe("Example meal schema rejects malformed entries", () => {
 });
 
 describe("Example meals", () => {
-  it("are the five examples from the cheat sheet, in sheet order", () => {
+  it("are the five examples from the cheat sheet, in sheet order, then later additions", () => {
     expect(examples.map((e) => [e.id, e.meal])).toEqual([
       ["sweet-breakfast", "breakfast"],
       ["savory-breakfast", "breakfast"],
       ["chicken-rice-wok", "lunch"],
       ["family-dinner", "dinner"],
       ["veggie-snack", "snack"],
+      ["protein-overnight-oats", "breakfast"],
     ]);
   });
 
@@ -63,5 +66,22 @@ describe("Example meals", () => {
       "wok-vegetables",
       "teriyaki",
     ]);
+  });
+
+  it("Protein-Overnight-Oats fits Cut × Breakfast with 2P + 2C", () => {
+    const oats = examples.find((e) => e.id === "protein-overnight-oats");
+    const foods = loadFoods();
+    const picked = (oats?.foods ?? []).flatMap((id) =>
+      foods.filter((f) => f.id === id),
+    );
+    const result = evaluate(
+      formulaFor(loadFormulas(), "cut", "breakfast"),
+      picked,
+    );
+
+    expect(oats).toMatchObject({ meal: "breakfast", phase: "cut" });
+    expect(result.status).toEqual({ fits: true, deviations: [] });
+    expect(result.sums).toEqual({ P: 2, C: 2, F: 0, V: 0, S: 0 });
+    expect(result.totals).toEqual({ kcal: 565, protein: 62 });
   });
 });
