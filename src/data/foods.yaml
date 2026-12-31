@@ -123,6 +123,16 @@
   flavor: sweet
   tags: [quick]
 
+- id: protein-pudding
+  name: Proteinpudding
+  aliases: [High Protein Pudding, Eiweißpudding, Pudding, Milsani, Ehrmann]
+  portion: 1 Becher (200 g)
+  kcal: 160
+  protein: 20
+  counts: { P: 1 }
+  flavor: sweet
+  tags: [quick]
+
 - id: turkey-cold-cuts
   name: Putenbrust-Aufschnitt
   aliases: [Pute, Aufschnitt, Putenaufschnitt]

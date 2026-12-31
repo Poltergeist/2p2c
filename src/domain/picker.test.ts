@@ -69,10 +69,11 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
   it("after a sweet pick: sweet, then neutral, then savory", () => {
     const options = pickerOptions(catalog, [byId("oats")], "P");
 
-    expect(ids(options).slice(0, 5)).toEqual([
+    expect(ids(options).slice(0, 6)).toEqual([
       "skyr",
       "low-fat-quark",
       "whey-shake",
+      "protein-pudding",
       "tofu",
       "chicken-breast",
     ]);
