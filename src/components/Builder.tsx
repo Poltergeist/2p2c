@@ -364,7 +364,9 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
         </p>
       </section>
 
-      {picked.length === 0 && <ExampleMeals examples={examples} />}
+      {picked.length === 0 && (
+        <ExampleMeals examples={examples.filter((e) => e.meal === meal)} />
+      )}
 
       {pickedFoods.length > 0 && (
         <section

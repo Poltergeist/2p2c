@@ -1,13 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { loadExampleMeals } from "../../src/data/load";
+import { MEAL_LABEL } from "../../src/domain/labels";
+import { MEALS } from "../../src/domain/url-state";
 
-test("the empty Builder offers the Example meals as Meal links", async ({
+test("the empty Builder offers the selected Meal's Example meals as Meal links", async ({
   page,
 }) => {
-  await page.goto("./");
+  await page.goto("./?phase=cut&meal=lunch");
 
   const examples = page.getByRole("navigation", { name: "Beispielmahlzeiten" });
-  await expect(examples.getByRole("link")).toHaveCount(18);
+  await expect(examples.getByRole("link")).toHaveCount(
+    loadExampleMeals().filter((example) => example.meal === "lunch").length,
+  );
   await expect(
     examples.getByRole("link", { name: /Hähnchen-Reis-Wok/ }),
   ).toHaveAttribute(
@@ -17,7 +21,7 @@ test("the empty Builder offers the Example meals as Meal links", async ({
 });
 
 test("opening an Example meal yields an editable Meal", async ({ page }) => {
-  await page.goto("./");
+  await page.goto("./?phase=cut&meal=snack");
   await page
     .getByRole("link", { name: /Gemüse-Snack mit Kräuterquark/ })
     .click();
@@ -41,19 +45,28 @@ test("opening an Example meal yields an editable Meal", async ({ page }) => {
   await expect(page).toHaveURL(/f=carrots,cucumber,peppers,whey-shake$/);
 });
 
-test("Example meals keep the sheet (YAML) order in the Builder and on Print", async ({
+test("switching the Meal switches the Example meals, in sheet (YAML) order", async ({
   page,
 }) => {
-  const sheetOrder = loadExampleMeals().map((example) => example.title);
-
   await page.goto("./");
-  const links = page
+  const titles = page
     .getByRole("navigation", { name: "Beispielmahlzeiten" })
     .getByRole("link");
-  await expect(links).toHaveCount(sheetOrder.length);
-  const builderTitles = await links.locator("span:first-child").allInnerTexts();
-  expect(builderTitles).toEqual(sheetOrder);
+  const mealSwitch = page.getByRole("group", { name: "Mahlzeit" });
 
+  for (const meal of MEALS) {
+    await mealSwitch.getByRole("button", { name: MEAL_LABEL[meal] }).click();
+    await expect(titles).toHaveText(
+      loadExampleMeals()
+        .filter((example) => example.meal === meal)
+        .map((example) => example.title),
+    );
+  }
+});
+
+test("Print lists all Example meals in sheet (YAML) order", async ({
+  page,
+}) => {
   await page.goto("print");
   const printTitles = await page
     .locator("section")
@@ -62,5 +75,7 @@ test("Example meals keep the sheet (YAML) order in the Builder and on Print", as
     })
     .locator("li > strong")
     .allInnerTexts();
-  expect(printTitles.map((t) => t.replace(/ \(.*$/, ""))).toEqual(sheetOrder);
+  expect(printTitles.map((t) => t.replace(/ \(.*$/, ""))).toEqual(
+    loadExampleMeals().map((example) => example.title),
+  );
 });
