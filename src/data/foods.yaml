@@ -658,6 +658,17 @@
   tags: [sauce]
   sauceTier: free
 
+- id: ajvar
+  name: Ajvar
+  aliases: [Paprikapaste, Paprikamus]
+  portion: 2 EL (30 g)
+  kcal: 25
+  protein: 0
+  counts: { S: 1 }
+  flavor: savory
+  tags: [sauce]
+  sauceTier: free
+
 - id: lemon
   name: Zitronensaft
   aliases: [Zitrone]
