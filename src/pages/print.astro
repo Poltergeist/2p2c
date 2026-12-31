@@ -8,6 +8,8 @@ import Layout from "../layouts/Layout.astro";
 import { getExampleMeals } from "../data/example-meals";
 import {
   SAUCE_TIERS,
+  STORAGES,
+  filterFoods,
   foodLabels,
   groupByBlockType,
   isSauceFat,
@@ -15,9 +17,11 @@ import {
 import { formatCounts, formatFormula, formatNumber } from "../domain/format";
 import { formulaFor, phaseInfo, type FormulaTable } from "../domain/formulas";
 import {
+  BLOCK_TYPE_LABEL,
   MEAL_LABEL,
   PHASE_LABEL,
   SAUCE_TIER_LABEL,
+  STORAGE_LABEL,
   blockTypeDescription,
 } from "../domain/labels";
 import { evaluate, type BlockType } from "../domain/meal";
@@ -49,6 +53,7 @@ const group = (block: BlockType) =>
   groups.find((g) => g.block === block)?.foods ?? [];
 /** F Foods tagged as sauce (pesto) also appear under S. */
 const sauceFats = foods.filter(isSauceFat);
+const pantryGroups = groupByBlockType(filterFoods(foods, { pantry: true }));
 
 /** Phases with their own Formulas (Diet break is an alias, see principle 4). */
 const columns = PHASES.filter((phase) => {
@@ -286,6 +291,40 @@ const exampleRows = examples.map((example) => {
       </section>
 
       <section class="flex flex-col gap-1 md:col-span-2 print:col-span-2">
+        <h2 class="section-heading">Vorrat</h2>
+        <table class="food-table border-line">
+          <thead>
+            <tr>
+              <th>Block-Typ</th>
+              {STORAGES.map((storage) => (
+                <th>{STORAGE_LABEL[storage]}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {pantryGroups.map(({ block, foods }) => (
+              <tr>
+                <th scope="row">
+                  {block} · {BLOCK_TYPE_LABEL[block]}
+                </th>
+                {STORAGES.map((storage) => (
+                  <td>
+                    <ul class="checklist">
+                      {foods
+                        .filter((food) => food.storage === storage)
+                        .map((food) => (
+                          <li>{food.name}</li>
+                        ))}
+                    </ul>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="flex flex-col gap-1 md:col-span-2 print:col-span-2">
         <h2 class="section-heading">Beispielmahlzeiten</h2>
         <ul class="note-list">
           {exampleRows.map(({ example, items, sums, totals }) => (
@@ -384,6 +423,20 @@ const exampleRows = examples.map((example) => {
   }
   .print-sheet .inline-list dd {
     display: inline;
+  }
+  .print-sheet .checklist {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.8rem;
+  }
+  /* An empty box to tick by hand when restocking. */
+  .print-sheet .checklist li::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.3em;
+    border: 1px solid currentColor;
   }
   .print-sheet .note-list {
     display: flex;

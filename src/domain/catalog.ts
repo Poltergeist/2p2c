@@ -13,6 +13,10 @@ export type SauceTier = (typeof SAUCE_TIERS)[number];
 export const COMPOSITE_KINDS = ["product", "recipe"] as const;
 export type CompositeKind = (typeof COMPOSITE_KINDS)[number];
 
+/** Where a Pantry Food is kept; both keep at least 3 months unopened. */
+export const STORAGES = ["shelf", "freezer"] as const;
+export type PantryStorage = (typeof STORAGES)[number];
+
 /** The parts of a Food the Catalog needs to group and label it. */
 export interface CatalogFood {
   name: string;
@@ -93,6 +97,8 @@ export interface CatalogFilter {
   blockTypes?: readonly BlockType[];
   flavors?: readonly Flavor[];
   tags?: readonly Tag[];
+  /** Only Pantry Foods, i.e. Foods with a `storage`. */
+  pantry?: boolean;
   /** Name/alias search, see `searchFoods`. */
   query?: string;
 }
@@ -102,6 +108,7 @@ export interface FilterableFood extends SearchableFood {
   counts: Counts;
   flavor: Flavor;
   tags: readonly string[];
+  storage?: PantryStorage | undefined;
 }
 
 const anyOf = <T>(
@@ -122,6 +129,7 @@ export function filterFoods<T extends FilterableFood>(
     (food) =>
       anyOf(filter.blockTypes, (block) => !!food.counts[block]) &&
       anyOf(filter.flavors, (flavor) => food.flavor === flavor) &&
-      anyOf(filter.tags, (tag) => food.tags.includes(tag)),
+      anyOf(filter.tags, (tag) => food.tags.includes(tag)) &&
+      (!filter.pantry || !!food.storage),
   );
 }

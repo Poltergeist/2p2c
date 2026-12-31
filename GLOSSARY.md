@@ -33,6 +33,10 @@ _Avoid_: Level, class
 A food that is a whole meal or most of one, either a product or a recipe, e.g. a Frosta High Protein bag = 2.5P + 2C + 1F.
 _Avoid_: Combo, bundle
 
+**Pantry**:
+The foods worth always having at home: each keeps at least 3 months unopened, on the shelf or in the freezer, and works in many meals. UI label: "Vorrat".
+_Avoid_: Stock, inventory, supplies
+
 ### Meals
 
 **Meal**:

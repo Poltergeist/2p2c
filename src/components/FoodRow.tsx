@@ -16,12 +16,15 @@ export interface DisplayFood extends CatalogFood {
 export default function FoodRow({
   food,
   nameAs: Name = "h3",
+  extraLabel,
 }: {
   food: DisplayFood;
   /** Element for the name: a heading in lists, a span inside a button. */
   nameAs?: "h3" | "span";
+  /** Shown before the Food's own labels, e.g. where a Pantry Food is kept. */
+  extraLabel?: string | undefined;
 }) {
-  const labels = foodLabels(food);
+  const labels = [...(extraLabel ? [extraLabel] : []), ...foodLabels(food)];
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-baseline justify-between gap-3">

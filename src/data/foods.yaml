@@ -12,6 +12,7 @@
   protein: 26
   counts: { P: 1 }
   flavor: savory
+  storage: freezer
   tags: [family, quick]
 
 - id: turkey-breast
@@ -42,6 +43,7 @@
   protein: 25
   counts: { P: 1 }
   flavor: savory
+  storage: shelf
   tags: [quick]
 
 - id: skyr
@@ -111,6 +113,7 @@
   protein: 24
   counts: { P: 1 }
   flavor: sweet
+  storage: shelf
   tags: [quick]
 
 - id: turkey-cold-cuts
@@ -141,6 +144,7 @@
   protein: 26
   counts: { P: 1, F: 1 }
   flavor: savory
+  storage: freezer
   tags: [family]
 
 - id: chicken-thighs-skin
@@ -216,6 +220,7 @@
   protein: 3
   counts: { C: 1 }
   flavor: neutral
+  storage: shelf
   tags: [family, meal-prep]
 
 - id: rice-meal-prep
@@ -236,6 +241,7 @@
   protein: 5
   counts: { C: 1 }
   flavor: neutral
+  storage: shelf
   tags: [family, quick]
 
 - id: potatoes
@@ -255,6 +261,7 @@
   protein: 5
   counts: { C: 1 }
   flavor: sweet
+  storage: shelf
   tags: [quick, high-fiber]
 
 - id: wholegrain-bread
@@ -275,6 +282,7 @@
   protein: 10
   counts: { C: 1 }
   flavor: savory
+  storage: shelf
   tags: [high-fiber]
 
 - id: lentils
@@ -285,6 +293,7 @@
   protein: 10
   counts: { C: 1 }
   flavor: savory
+  storage: shelf
   tags: [high-fiber]
 
 - id: wrap
@@ -315,6 +324,7 @@
   protein: 3
   counts: { C: 1 }
   flavor: sweet
+  storage: freezer
   tags: [quick, high-fiber]
 
 - id: milk
@@ -356,6 +366,7 @@
   protein: 0
   counts: { F: 1 }
   flavor: neutral
+  storage: shelf
   tags: []
 
 - id: nuts
@@ -366,6 +377,7 @@
   protein: 3
   counts: { F: 1 }
   flavor: neutral
+  storage: shelf
   tags: [quick]
 
 - id: cheese
@@ -425,6 +437,7 @@
   protein: 6
   counts: { V: 1 }
   flavor: savory
+  storage: freezer
   tags: [family, high-fiber]
 
 - id: cauliflower
@@ -482,6 +495,7 @@
   protein: 6
   counts: { V: 1 }
   flavor: savory
+  storage: freezer
   tags: [high-fiber]
 
 - id: salad
@@ -532,6 +546,7 @@
   protein: 3
   counts: { V: 1 }
   flavor: savory
+  storage: freezer
   tags: [quick]
 
 # --- S, almost free ---
@@ -543,6 +558,7 @@
   protein: 1
   counts: { S: 1 }
   flavor: savory
+  storage: shelf
   tags: [sauce, salty]
   sauceTier: free
 
@@ -554,6 +570,7 @@
   protein: 0
   counts: { S: 1 }
   flavor: savory
+  storage: shelf
   tags: [sauce, salty]
   sauceTier: free
 
@@ -564,6 +581,7 @@
   protein: 1
   counts: { S: 1 }
   flavor: savory
+  storage: shelf
   tags: [sauce]
   sauceTier: free
 
@@ -597,6 +615,7 @@
   protein: 0
   counts: { S: 1 }
   flavor: savory
+  storage: freezer
   tags: [sauce]
   sauceTier: free
 
@@ -608,6 +627,7 @@
   protein: 1
   counts: { S: 1 }
   flavor: savory
+  storage: shelf
   tags: [sauce]
   sauceTier: free
 

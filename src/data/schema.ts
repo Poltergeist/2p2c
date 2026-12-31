@@ -1,5 +1,11 @@
 import { z } from "astro/zod";
-import { COMPOSITE_KINDS, FLAVORS, SAUCE_TIERS, TAGS } from "../domain/catalog";
+import {
+  COMPOSITE_KINDS,
+  FLAVORS,
+  SAUCE_TIERS,
+  STORAGES,
+  TAGS,
+} from "../domain/catalog";
 import { BLOCK_TYPES } from "../domain/meal";
 import { MEALS, PHASES } from "../domain/url-state";
 
@@ -14,6 +20,9 @@ export const sauceTierSchema = z.enum(SAUCE_TIERS);
 
 /** Marks a Food as a Composite: a ready-made product or a recipe. */
 export const compositeKindSchema = z.enum(COMPOSITE_KINDS);
+
+/** Where a Pantry Food is kept. */
+export const storageSchema = z.enum(STORAGES);
 
 export const countsSchema = z
   .partialRecord(blockTypeSchema, z.number().positive())
@@ -39,6 +48,8 @@ export const foodSchema = z.strictObject({
   kind: compositeKindSchema.optional(),
   /** Only on S Foods (checked in the data-integrity suite). */
   sauceTier: sauceTierSchema.optional(),
+  /** Marks a Pantry Food: worth always having at home. */
+  storage: storageSchema.optional(),
   /** Previous IDs of a renamed Food; old Meal URLs resolve to this Food. */
   formerIds: z.array(foodIdSchema).optional(),
 });

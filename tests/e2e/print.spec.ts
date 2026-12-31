@@ -16,7 +16,8 @@ test("Print: the cheat sheet generated from the data", async ({ page }) => {
     page.locator("section").filter({
       has: page.getByRole("heading", { name, exact: true }),
     });
-  const row = (name: string) => page.getByRole("row").filter({ hasText: name });
+  const row = (name: string) =>
+    page.getByRole("row", { name: new RegExp(`^${name}`) });
 
   for (const block of ["P", "C", "F", "V", "S"])
     await expect(
@@ -75,4 +76,33 @@ test("Print: no navigation, Block-type colours kept, two A4 pages", async ({
   });
   const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) ?? [];
   expect(pages).toHaveLength(2);
+});
+
+test("Print: the Vorrat list, grouped by Block type and storage", async ({
+  page,
+}) => {
+  await page.goto("print");
+  const pantry = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Vorrat", exact: true }),
+  });
+
+  await expect(pantry.getByRole("columnheader")).toHaveText([
+    "Block-Typ",
+    "Regal",
+    "Tiefkühler",
+  ]);
+  await expect(pantry.getByRole("rowheader")).toHaveText([
+    "P · Protein",
+    "C · Kohlenhydrate",
+    "F · Fett",
+    "V · Gemüse",
+    "S · Soße",
+  ]);
+  await expect(pantry.getByRole("listitem")).toHaveCount(20);
+  await expect(
+    pantry.getByRole("row", { name: /^P ·/ }).getByRole("cell"),
+  ).toHaveText([
+    /Thunfisch im eigenen Saft.*Whey-Shake/,
+    /Hähnchenbrust.*Lachs/,
+  ]);
 });
