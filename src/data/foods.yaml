@@ -477,6 +477,16 @@
   flavor: savory
   tags: [sauce]
 
+- id: tahini
+  name: Tahin (Sesammus)
+  aliases: [Tahini, Sesampaste, Sesam]
+  portion: 1 EL (15 g)
+  kcal: 90
+  protein: 3
+  counts: { F: 1 }
+  flavor: neutral
+  tags: [sauce]
+
 # --- V (free) ---
 - id: broccoli
   name: Brokkoli
