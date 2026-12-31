@@ -1,5 +1,4 @@
 import { withBase } from "../lib/url";
-import { MEAL_LABEL } from "../domain/labels";
 import { encode, type Meal, type Phase } from "../domain/url-state";
 
 export interface ExampleMeal {
@@ -31,10 +30,9 @@ export default function ExampleMeals({
           <li key={id}>
             <a
               href={withBase(`?${encode({ phase, meal, foodIds: foods })}`)}
-              className="border-line bg-raised flex min-h-14 flex-col justify-center rounded-xl border px-4 py-2"
+              className="border-line bg-raised flex min-h-14 flex-col justify-center rounded-xl border px-4 py-2 font-medium"
             >
-              <span className="font-medium">{title}</span>
-              <span className="text-muted text-sm">{MEAL_LABEL[meal]}</span>
+              {title}
             </a>
           </li>
         ))}
