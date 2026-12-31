@@ -417,6 +417,16 @@
   flavor: sweet
   tags: [quick]
 
+- id: apple
+  name: Apfel
+  aliases: [Obst, Äpfel]
+  portion: 1 kleiner (~140 g ohne Kerngehäuse)
+  kcal: 75
+  protein: 0
+  counts: { C: 0.5 }
+  flavor: sweet
+  tags: [quick]
+
 - id: berries
   name: Beeren
   aliases: [Obst, Himbeeren, Heidelbeeren, Erdbeeren]

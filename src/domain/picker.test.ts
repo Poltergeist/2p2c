@@ -32,6 +32,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "lentils",
       "wrap",
       "banana",
+      "apple",
       "berries",
       "milk",
       "skimmed-milk",
@@ -64,6 +65,7 @@ describe("pickerOptions – Foods of a Block type ordered by Flavor", () => {
       "whole-milk",
       "oats",
       "banana",
+      "apple",
       "berries",
     ]);
   });

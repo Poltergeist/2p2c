@@ -38,7 +38,7 @@ describe("groupByBlockType", () => {
   });
 
   it("sorts within a group by German name", () => {
-    expect(idsOf("C").slice(0, 3)).toEqual(["banana", "berries", "beans"]);
+    expect(idsOf("C").slice(0, 3)).toEqual(["apple", "banana", "berries"]);
   });
 });
 
