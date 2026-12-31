@@ -95,6 +95,7 @@ describe("filterFoods", () => {
         "chicken-breast",
         "cooked-ham",
         "cottage-cheese",
+        "edamame",
         "eggs-with-whites",
         "frosta-high-protein",
         "harzer-cheese",

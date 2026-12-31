@@ -193,6 +193,16 @@
   flavor: savory
   tags: [family]
 
+- id: edamame
+  name: Edamame (TK, geschält)
+  aliases: [Sojabohnen]
+  portion: 220 g
+  kcal: 275
+  protein: 25
+  counts: { P: 1, F: 1 }
+  flavor: savory
+  tags: [quick, high-fiber]
+
 # --- Composites ---
 - id: frosta-high-protein
   name: Frosta High Protein (Beutel)
