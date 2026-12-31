@@ -117,8 +117,9 @@ test("after a sweet pick, sweet Foods come first; nothing is hidden", async ({
 
   await page.getByRole("button", { name: "P wählen" }).click();
   const after = await rowNames(page);
-  expect(after.slice(0, 4).sort()).toEqual(
+  expect(after.slice(0, 5).sort()).toEqual(
     [
+      "High-Protein-Grießpudding (Milsani) hinzufügen",
       "Magerquark hinzufügen",
       "Proteinpudding hinzufügen",
       "Skyr hinzufügen",

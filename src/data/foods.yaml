@@ -73,6 +73,16 @@
   flavor: sweet
   tags: [quick]
 
+- id: high-protein-semolina-pudding
+  name: High-Protein-Grießpudding (Milsani)
+  aliases: [Grießpudding, Grieß, Milsani]
+  portion: 330 g (⅔ Becher)
+  kcal: 260
+  protein: 25
+  counts: { P: 1, C: 1 }
+  flavor: sweet
+  tags: [quick]
+
 - id: herb-quark
   name: Kräuterquark (Magerstufe)
   aliases: [Quark, Dip]
