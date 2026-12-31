@@ -363,7 +363,13 @@ const exampleRows = examples.map((example) => {
     .page-2 {
       break-before: page;
       /* Fits all Example meals on page 2 without a smaller font. */
-      line-height: 1.25;
+      line-height: 1.2;
+    }
+    .print-sheet .page-2 .note-list {
+      gap: 0.1rem;
+    }
+    .print-sheet .page-2 .food-table :is(th, td) {
+      padding-block: 0.05rem;
     }
     .print-sheet section,
     .print-sheet tr {
