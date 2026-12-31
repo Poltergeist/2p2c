@@ -5,6 +5,7 @@ import {
   SAUCE_TIERS,
   STORAGES,
   TAGS,
+  withSaltyTag,
 } from "../domain/catalog";
 import { BLOCK_TYPES } from "../domain/meal";
 import { MEALS, PHASES } from "../domain/url-state";
@@ -14,6 +15,12 @@ export const blockTypeSchema = z.enum(BLOCK_TYPES);
 export const tagSchema = z.enum(TAGS);
 
 export const flavorSchema = z.enum(FLAVORS);
+
+/** Tags written by hand in the data; `salty` is derived from the salt. */
+const writtenTagSchema = tagSchema.exclude(["salty"]);
+
+/** Where a Food's salt comes from: the pack or product page, or an estimate. */
+export const saltSourceSchema = z.enum(["label", "estimate"]);
 
 /** How carefully a sauce must be measured: almost free, everyday (50–100 kcal), measure (100–250+ kcal). */
 export const sauceTierSchema = z.enum(SAUCE_TIERS);
@@ -34,7 +41,7 @@ const foodIdSchema = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be English kebab-case");
 
-export const foodSchema = z.strictObject({
+const foodEntrySchema = z.strictObject({
   id: foodIdSchema,
   name: z.string().min(1),
   /** Alternative names for search, e.g. "Pute". */
@@ -42,9 +49,12 @@ export const foodSchema = z.strictObject({
   portion: z.string().min(1),
   kcal: z.number().nonnegative(),
   protein: z.number().nonnegative(),
+  /** Grams per portion, without salt added while cooking. */
+  salt: z.number().nonnegative().multipleOf(0.1),
+  saltSource: saltSourceSchema,
   counts: countsSchema,
   flavor: flavorSchema,
-  tags: z.array(tagSchema).default([]),
+  tags: z.array(writtenTagSchema).default([]),
   kind: compositeKindSchema.optional(),
   /** Only on S Foods (checked in the data-integrity suite). */
   sauceTier: sauceTierSchema.optional(),
@@ -53,6 +63,9 @@ export const foodSchema = z.strictObject({
   /** Previous IDs of a renamed Food; old Meal URLs resolve to this Food. */
   formerIds: z.array(foodIdSchema).optional(),
 });
+
+/** A Food as the app uses it: the data entry with the derived `salty` tag. */
+export const foodSchema = foodEntrySchema.transform(withSaltyTag);
 
 /** Exact number of Blocks or an inclusive [min, max] range. */
 const amountSchema = z.union([

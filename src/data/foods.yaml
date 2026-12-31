@@ -2,6 +2,9 @@
 # kcal/protein are approximate, for the stated portion. Values not on the
 # cheat sheet are estimates from standard German nutrition data / labels
 # (rounded to 5 kcal / 1 g) and await owner review.
+# salt is in g for the stated portion, without salt added while cooking.
+# saltSource: "label" (pack or product page) or "estimate" (typical values).
+# The salty tag is derived from salt (see schema.ts), never written here.
 
 # --- P ---
 - id: chicken-breast
@@ -10,6 +13,8 @@
   portion: 120 g roh
   kcal: 130
   protein: 26
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   storage: freezer
@@ -21,6 +26,8 @@
   portion: 120 g roh
   kcal: 130
   protein: 28
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [family, quick]
@@ -31,6 +38,8 @@
   portion: 120 g roh
   kcal: 130
   protein: 26
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [family]
@@ -41,6 +50,8 @@
   portion: 120 g roh
   kcal: 150
   protein: 25
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [family]
@@ -51,6 +62,8 @@
   portion: 1 Dose, abgetropft
   kcal: 110
   protein: 25
+  salt: 0.8
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   storage: shelf
@@ -62,6 +75,8 @@
   portion: 150 g roh
   kcal: 115
   protein: 26
+  salt: 0.4
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   storage: freezer
@@ -72,6 +87,8 @@
   portion: 250 g
   kcal: 160
   protein: 28
+  salt: 0.3
+  saltSource: estimate
   counts: { P: 1 }
   flavor: sweet
   tags: [quick]
@@ -82,6 +99,8 @@
   portion: 250 g
   kcal: 160
   protein: 30
+  salt: 0.3
+  saltSource: estimate
   counts: { P: 1 }
   flavor: sweet
   tags: [quick]
@@ -92,6 +111,8 @@
   portion: 330 g (⅔ Becher)
   kcal: 260
   protein: 25
+  salt: 0.4
+  saltSource: label
   counts: { P: 1, C: 1 }
   flavor: sweet
   tags: [quick]
@@ -102,6 +123,8 @@
   portion: 250 g
   kcal: 190
   protein: 26
+  salt: 1.8
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [quick]
@@ -112,9 +135,11 @@
   portion: 200 g Becher
   kcal: 200
   protein: 25
+  salt: 1.5
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
-  tags: [quick, salty]
+  tags: [quick]
 
 - id: harzer-cheese
   name: Harzer Käse
@@ -122,9 +147,11 @@
   portion: 100 g
   kcal: 110
   protein: 27
+  salt: 4
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
-  tags: [quick, salty]
+  tags: [quick]
 
 - id: eggs-with-whites
   name: Eier mit Eiklar
@@ -132,6 +159,8 @@
   portion: 2 Eier + 100 g Eiklar
   kcal: 190
   protein: 24
+  salt: 0.8
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [quick]
@@ -142,6 +171,8 @@
   portion: 4 Eier
   kcal: 300
   protein: 26
+  salt: 0.8
+  saltSource: estimate
   counts: { P: 1, F: 1.5 }
   flavor: savory
   tags: [quick]
@@ -152,6 +183,8 @@
   portion: 30 g Pulver
   kcal: 120
   protein: 24
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1 }
   flavor: sweet
   storage: shelf
@@ -163,6 +196,8 @@
   portion: 1 Becher (200 g)
   kcal: 160
   protein: 20
+  salt: 0.2
+  saltSource: label
   counts: { P: 1 }
   flavor: sweet
   tags: [quick]
@@ -173,9 +208,11 @@
   portion: 120 g
   kcal: 120
   protein: 25
+  salt: 2.6
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
-  tags: [quick, salty]
+  tags: [quick]
 
 - id: cooked-ham
   name: Kochschinken (mager)
@@ -183,15 +220,19 @@
   portion: 120 g
   kcal: 130
   protein: 24
+  salt: 2.6
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
-  tags: [quick, salty]
+  tags: [quick]
 
 - id: tofu
   name: Tofu (natur, fest)
   portion: 200 g
   kcal: 240
   protein: 28
+  salt: 0.1
+  saltSource: estimate
   counts: { P: 1 }
   flavor: neutral
   tags: [quick]
@@ -202,6 +243,8 @@
   portion: 100 g
   kcal: 130
   protein: 25
+  salt: 0.8
+  saltSource: estimate
   counts: { P: 1 }
   flavor: savory
   tags: [quick]
@@ -213,6 +256,8 @@
   portion: 130 g roh
   kcal: 260
   protein: 26
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1, F: 1 }
   flavor: savory
   storage: freezer
@@ -224,6 +269,8 @@
   portion: 150 g roh, ohne Knochen
   kcal: 330
   protein: 25
+  salt: 0.3
+  saltSource: estimate
   counts: { P: 1, F: 1 }
   flavor: savory
   tags: [family]
@@ -234,6 +281,8 @@
   portion: 120 g roh
   kcal: 300
   protein: 22
+  salt: 0.2
+  saltSource: estimate
   counts: { P: 1, F: 1 }
   flavor: savory
   tags: [family]
@@ -244,6 +293,8 @@
   portion: 220 g
   kcal: 275
   protein: 25
+  salt: 0
+  saltSource: estimate
   counts: { P: 1, F: 1 }
   flavor: savory
   storage: freezer
@@ -256,9 +307,11 @@
   portion: 1 Beutel (500 g)
   kcal: 600
   protein: 60
+  salt: 4
+  saltSource: estimate
   counts: { P: 2.5, C: 2, F: 1 }
   flavor: savory
-  tags: [quick, salty]
+  tags: [quick]
   kind: product
 
 - id: frosta-schlemmerfilet
@@ -267,9 +320,11 @@
   portion: 1 Packung (380 g)
   kcal: 400
   protein: 40
+  salt: 2.9
+  saltSource: estimate
   counts: { P: 1.5, F: 1 }
   flavor: savory
-  tags: [family, salty]
+  tags: [family]
   kind: product
 
 - id: bean-pot
@@ -278,6 +333,8 @@
   portion: 600 g gekochte Bohnen (große Portion, ganze Mahlzeit)
   kcal: 660
   protein: 44
+  salt: 0
+  saltSource: estimate
   counts: { P: 2, C: 2 }
   flavor: savory
   tags: [meal-prep, high-fiber]
@@ -289,6 +346,8 @@
   portion: 600 g gekochte Kichererbsen (große Portion, ganze Mahlzeit)
   kcal: 840
   protein: 48
+  salt: 0
+  saltSource: estimate
   counts: { P: 2, C: 2, F: 1 }
   flavor: savory
   tags: [meal-prep, high-fiber]
@@ -300,6 +359,8 @@
   portion: 40 g roh
   kcal: 140
   protein: 3
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   storage: shelf
@@ -311,6 +372,8 @@
   portion: 60 g roh
   kcal: 210
   protein: 4
+  salt: 0
+  saltSource: estimate
   counts: { C: 1.5 }
   flavor: neutral
   tags: [family, meal-prep]
@@ -321,6 +384,8 @@
   portion: 100 g (aus dem Beutel)
   kcal: 160
   protein: 3
+  salt: 0.4
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   storage: shelf
@@ -332,6 +397,8 @@
   portion: 40 g roh
   kcal: 145
   protein: 5
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   storage: shelf
@@ -343,6 +410,8 @@
   portion: 40 g roh
   kcal: 135
   protein: 10
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   storage: shelf
@@ -353,6 +422,8 @@
   portion: 200 g
   kcal: 150
   protein: 4
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   tags: [family]
@@ -363,6 +434,8 @@
   portion: 40 g
   kcal: 150
   protein: 5
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: sweet
   storage: shelf
@@ -374,6 +447,8 @@
   portion: 1 Scheibe (~60 g), Brot einmal wiegen
   kcal: 130
   protein: 4
+  salt: 0.7
+  saltSource: estimate
   counts: { C: 1 }
   flavor: savory
   tags: [quick, high-fiber]
@@ -384,6 +459,8 @@
   portion: 2 Scheiben (~80 g), Brot einmal wiegen
   kcal: 150
   protein: 4
+  salt: 0.9
+  saltSource: estimate
   counts: { C: 1 }
   flavor: savory
   tags: [quick, high-fiber]
@@ -394,6 +471,8 @@
   portion: 4 Scheiben (~40 g), Scheibe einmal wiegen
   kcal: 140
   protein: 4
+  salt: 0.5
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   storage: shelf
@@ -405,6 +484,8 @@
   portion: 150 g gekocht
   kcal: 150
   protein: 10
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: savory
   storage: shelf
@@ -416,10 +497,12 @@
   portion: ½ Dose (~205 g)
   kcal: 135
   protein: 10
+  salt: 0.8
+  saltSource: label
   counts: { C: 1 }
   flavor: savory
   storage: shelf
-  tags: [quick, high-fiber, salty]
+  tags: [quick, high-fiber]
 
 - id: lentils
   name: Linsen (gekocht)
@@ -427,6 +510,8 @@
   portion: 150 g gekocht
   kcal: 170
   protein: 10
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: savory
   storage: shelf
@@ -438,6 +523,8 @@
   portion: 1 Stück (~60 g)
   kcal: 180
   protein: 5
+  salt: 0.6
+  saltSource: estimate
   counts: { C: 1 }
   flavor: neutral
   tags: [quick]
@@ -448,6 +535,8 @@
   portion: 1 Stück (~120 g geschält)
   kcal: 110
   protein: 1
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: sweet
   tags: [quick]
@@ -458,6 +547,8 @@
   portion: 1 kleiner (~140 g ohne Kerngehäuse)
   kcal: 75
   protein: 0
+  salt: 0
+  saltSource: estimate
   counts: { C: 0.5 }
   flavor: sweet
   tags: [quick]
@@ -468,6 +559,8 @@
   portion: 300 g
   kcal: 135
   protein: 3
+  salt: 0
+  saltSource: estimate
   counts: { C: 1 }
   flavor: sweet
   storage: freezer
@@ -479,6 +572,8 @@
   portion: 200 ml
   kcal: 95
   protein: 7
+  salt: 0.3
+  saltSource: estimate
   counts: { C: 0.5 }
   flavor: neutral
   tags: [quick]
@@ -489,6 +584,8 @@
   portion: 200 ml
   kcal: 70
   protein: 7
+  salt: 0.3
+  saltSource: estimate
   counts: { C: 0.5 }
   flavor: neutral
   tags: [quick]
@@ -499,6 +596,8 @@
   portion: 200 ml
   kcal: 130
   protein: 7
+  salt: 0.3
+  saltSource: estimate
   counts: { C: 0.5, F: 0.5 }
   flavor: neutral
   tags: [quick]
@@ -510,6 +609,8 @@
   portion: 1 EL (zählt auch in der Pfanne)
   kcal: 90
   protein: 0
+  salt: 0
+  saltSource: estimate
   counts: { F: 1 }
   flavor: neutral
   storage: shelf
@@ -521,6 +622,8 @@
   portion: 15 g
   kcal: 95
   protein: 3
+  salt: 0
+  saltSource: estimate
   counts: { F: 1 }
   flavor: neutral
   storage: shelf
@@ -532,6 +635,8 @@
   portion: 25 g
   kcal: 90
   protein: 6
+  salt: 0.5
+  saltSource: estimate
   counts: { F: 1 }
   flavor: savory
   tags: [family]
@@ -542,9 +647,11 @@
   portion: 25 g
   kcal: 65
   protein: 4
+  salt: 0.7
+  saltSource: estimate
   counts: { F: 1 }
   flavor: savory
-  tags: [salty]
+  tags: []
 
 - id: creamy-shepherds-cheese
   name: Cremiger Hirtenkäse (Lyttos)
@@ -552,15 +659,19 @@
   portion: 40 g (abgetropft)
   kcal: 90
   protein: 4
+  salt: 1
+  saltSource: label
   counts: { F: 1 }
   flavor: savory
-  tags: [salty]
+  tags: []
 
 - id: avocado
   name: Avocado
   portion: ⅓ Avocado (~50 g)
   kcal: 80
   protein: 1
+  salt: 0
+  saltSource: estimate
   counts: { F: 1 }
   flavor: neutral
   tags: []
@@ -571,6 +682,8 @@
   portion: 100 ml
   kcal: 75
   protein: 1
+  salt: 0
+  saltSource: estimate
   counts: { F: 1 }
   flavor: neutral
   storage: shelf
@@ -582,6 +695,8 @@
   portion: 1 EL (15 g)
   kcal: 75
   protein: 1
+  salt: 0.5
+  saltSource: estimate
   counts: { F: 1 }
   flavor: savory
   tags: [sauce]
@@ -592,6 +707,8 @@
   portion: 1 EL (15 g)
   kcal: 90
   protein: 3
+  salt: 0
+  saltSource: estimate
   counts: { F: 1 }
   flavor: neutral
   storage: shelf
@@ -603,6 +720,8 @@
   portion: 200 g
   kcal: 70
   protein: 6
+  salt: 0.1
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   storage: freezer
@@ -613,6 +732,8 @@
   portion: 200 g
   kcal: 50
   protein: 4
+  salt: 0.1
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [family, high-fiber]
@@ -622,6 +743,8 @@
   portion: 200 g
   kcal: 60
   protein: 2
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [quick]
@@ -632,6 +755,8 @@
   portion: 200 g
   kcal: 35
   protein: 2
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [quick]
@@ -642,6 +767,8 @@
   portion: 200 g
   kcal: 25
   protein: 1
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: neutral
   tags: [quick]
@@ -651,6 +778,8 @@
   portion: 200 g
   kcal: 40
   protein: 3
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [family]
@@ -661,6 +790,8 @@
   portion: 200 g
   kcal: 45
   protein: 6
+  salt: 0.3
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   storage: freezer
@@ -672,6 +803,8 @@
   portion: 100 g
   kcal: 15
   protein: 1
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: neutral
   tags: [quick]
@@ -682,6 +815,8 @@
   portion: 200 g
   kcal: 45
   protein: 6
+  salt: 0
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [quick]
@@ -692,6 +827,8 @@
   portion: 200 g
   kcal: 50
   protein: 3
+  salt: 0.1
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   tags: [meal-prep, high-fiber]
@@ -702,6 +839,8 @@
   portion: 200 g
   kcal: 80
   protein: 2
+  salt: 0.3
+  saltSource: estimate
   counts: { V: 1 }
   flavor: neutral
   tags: [family, high-fiber]
@@ -712,6 +851,8 @@
   portion: 200 g
   kcal: 60
   protein: 3
+  salt: 0.1
+  saltSource: estimate
   counts: { V: 1 }
   flavor: savory
   storage: freezer
@@ -724,10 +865,12 @@
   portion: 1 EL
   kcal: 10
   protein: 1
+  salt: 2.5
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   storage: shelf
-  tags: [sauce, salty]
+  tags: [sauce]
   sauceTier: free
 
 - id: sriracha
@@ -736,10 +879,12 @@
   portion: 1 EL
   kcal: 20
   protein: 0
+  salt: 1.1
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   storage: shelf
-  tags: [sauce, salty]
+  tags: [sauce]
   sauceTier: free
 
 - id: mustard
@@ -747,6 +892,8 @@
   portion: 1 EL
   kcal: 15
   protein: 1
+  salt: 0.8
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   storage: shelf
@@ -759,6 +906,8 @@
   portion: 2 EL
   kcal: 10
   protein: 0
+  salt: 0.4
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -770,6 +919,8 @@
   portion: 2 EL (30 g)
   kcal: 25
   protein: 0
+  salt: 0.5
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -781,6 +932,8 @@
   portion: 1 EL
   kcal: 5
   protein: 0
+  salt: 0
+  saltSource: estimate
   counts: { S: 1 }
   flavor: neutral
   tags: [sauce]
@@ -792,6 +945,8 @@
   portion: 1 Handvoll
   kcal: 5
   protein: 0
+  salt: 0
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   storage: freezer
@@ -804,6 +959,8 @@
   portion: 100 g
   kcal: 35
   protein: 1
+  salt: 0.2
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   storage: shelf
@@ -817,6 +974,8 @@
   portion: 100 g
   kcal: 65
   protein: 10
+  salt: 0.6
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -828,6 +987,8 @@
   portion: 100 g
   kcal: 65
   protein: 4
+  salt: 0.6
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -839,6 +1000,8 @@
   portion: 125 g
   kcal: 70
   protein: 2
+  salt: 1.3
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce, family]
@@ -850,9 +1013,11 @@
   portion: 2 EL
   kcal: 50
   protein: 1
+  salt: 2.1
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
-  tags: [sauce, salty]
+  tags: [sauce]
   sauceTier: everyday
 
 - id: sweet-chili
@@ -861,6 +1026,8 @@
   portion: 2 EL
   kcal: 65
   protein: 0
+  salt: 0.8
+  saltSource: estimate
   counts: { S: 1 }
   flavor: sweet
   tags: [sauce]
@@ -872,6 +1039,8 @@
   portion: 100 ml
   kcal: 50
   protein: 1
+  salt: 1
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce, family]
@@ -884,6 +1053,8 @@
   portion: 1 EL
   kcal: 40
   protein: 0
+  salt: 0.2
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -895,9 +1066,11 @@
   portion: 1 EL
   kcal: 40
   protein: 0
+  salt: 0.3
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
-  tags: [sauce, salty]
+  tags: [sauce]
   sauceTier: measure
 
 - id: cream-sauce
@@ -906,6 +1079,8 @@
   portion: 100 g
   kcal: 150
   protein: 2
+  salt: 1
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce, family]
@@ -917,6 +1092,8 @@
   portion: 100 g
   kcal: 150
   protein: 1
+  salt: 1
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]
@@ -928,6 +1105,8 @@
   portion: 50 g
   kcal: 150
   protein: 5
+  salt: 0.8
+  saltSource: estimate
   counts: { S: 1 }
   flavor: savory
   tags: [sauce]

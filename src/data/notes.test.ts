@@ -47,6 +47,13 @@ describe("Notes", () => {
     ]);
   });
 
+  it("give the salt limits per Meal", () => {
+    const salt = ofKind("practical").find((n) => n.data.title === "Salz");
+    expect(salt?.body).toContain(
+      "Höchstens eine sehr salzige Mahlzeit am Tag, die anderen unter 1,5 g.",
+    );
+  });
+
   it("keep the Daylicious note, which has no fixed Counts", () => {
     const [daylicious] = ofKind("daylicious");
     expect(daylicious?.body).toContain("1 g Protein / 10 kcal");

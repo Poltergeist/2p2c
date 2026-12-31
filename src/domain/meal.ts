@@ -19,6 +19,8 @@ export interface MealFood {
   id: string;
   kcal: number;
   protein: number;
+  /** Grams per portion. */
+  salt: number;
   counts: Counts;
 }
 
@@ -42,6 +44,13 @@ export interface Formula {
 
 /** Sauce allowance per Meal: S is capped at 100 kcal of sauce. */
 export const SAUCE_CAP_KCAL = 100;
+
+/** How salty a Meal is; informative only, never part of the Status. */
+export type SaltLevel = "salty" | "very-salty";
+
+/** The Salt level of a Meal's salt total: 1.5–2.5 g salty, above that very salty, below null. */
+export const saltLevel = (grams: number): SaltLevel | null =>
+  grams > 2.5 ? "very-salty" : grams >= 1.5 ? "salty" : null;
 
 /**
  * One way a Meal differs from its Formula. Listed in P, C, F, V, S order.
@@ -73,7 +82,7 @@ export interface SlotRendering {
 }
 
 export interface Evaluation {
-  totals: { kcal: number; protein: number };
+  totals: { kcal: number; protein: number; salt: number };
   sums: Record<BlockType, number>;
   status: { fits: boolean; deviations: Deviation[] };
   slots: SlotRendering;
@@ -86,15 +95,18 @@ export function evaluate(
   formula: Formula,
   foods: readonly MealFood[],
 ): Evaluation {
-  const totals = { kcal: 0, protein: 0 };
+  const totals = { kcal: 0, protein: 0, salt: 0 };
   const sums: Record<BlockType, number> = { P: 0, C: 0, F: 0, V: 0, S: 0 };
   let sauceKcal = 0;
   for (const food of foods) {
     totals.kcal += food.kcal;
     totals.protein += food.protein;
+    totals.salt += food.salt;
     for (const block of BLOCK_TYPES) sums[block] += food.counts[block] ?? 0;
     if (food.counts.S) sauceKcal += food.kcal;
   }
+  // Float sums drift (2.5000000000000004), which would shift the Salt level.
+  totals.salt = Math.round(totals.salt * 10) / 10;
 
   const deviations: Deviation[] = [];
   const counted: SlotRendering["counted"] = [];

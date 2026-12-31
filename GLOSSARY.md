@@ -67,6 +67,10 @@ _Avoid_: Score, result, validation
 A food's taste category (sweet, savory or neutral), used only to order and filter lists.
 _Avoid_: Taste, category
 
+**Salt level**:
+How salty a built meal is, from the summed salt of its foods without salt added while cooking: no label under 1.5 g, salty (1.5–2.5 g) or very salty (over 2.5 g). A limit, not a target: it never affects status.
+_Avoid_: Salt status, salt score
+
 ### Reserved (not in the MVP)
 
 **Rule**:

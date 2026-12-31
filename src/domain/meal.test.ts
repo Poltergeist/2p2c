@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadFoods, loadFormulas } from "../data/load";
 import { formulaFor } from "./formulas";
-import { evaluate, type MealFood } from "./meal";
+import { evaluate, saltLevel, type MealFood } from "./meal";
 import type { Meal, Phase } from "./url-state";
 
 const catalog = loadFoods();
@@ -21,7 +21,7 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
   it("an empty Meal has zero totals and is missing 2P, 2C and V", () => {
     const result = evaluate(cutLunch, []);
 
-    expect(result.totals).toEqual({ kcal: 0, protein: 0 });
+    expect(result.totals).toEqual({ kcal: 0, protein: 0, salt: 0 });
     expect(result.status.fits).toBe(false);
     expect(result.status.deviations).toEqual([
       { kind: "missing", block: "P", amount: 2 },
@@ -37,7 +37,7 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
     );
 
     // 2 × (130 kcal, 26 g) + 2 × (140 kcal, 3 g) + broccoli (70 kcal, 6 g)
-    expect(result.totals).toEqual({ kcal: 610, protein: 64 });
+    expect(result.totals).toMatchObject({ kcal: 610, protein: 64 });
     expect(result.status).toEqual({ fits: true, deviations: [] });
   });
 
@@ -51,8 +51,8 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
       pick("lean-beef-mince", "lean-beef-mince", "potatoes", "potatoes"),
     );
 
-    expect(tunaMeal.totals).toEqual({ kcal: 520, protein: 58 });
-    expect(minceMeal.totals).toEqual({ kcal: 600, protein: 58 });
+    expect(tunaMeal.totals).toMatchObject({ kcal: 520, protein: 58 });
+    expect(minceMeal.totals).toMatchObject({ kcal: 600, protein: 58 });
   });
 
   it("lists every deviation at once: P over, C missing, V missing", () => {
@@ -122,6 +122,44 @@ describe("evaluate – Cut × Lunch (2P + 2C + V + S)", () => {
       block: "C",
       slots: ["filled", "partial"],
     });
+  });
+});
+
+describe("evaluate – salt", () => {
+  /** A 2P + 2C + V Meal whose Foods have the given salt. */
+  const mealWithSalt = (...salts: number[]) =>
+    pick("chicken-breast", "chicken-breast", "rice", "rice", "broccoli").map(
+      (food, i) => ({ ...food, salt: salts[i] ?? 0 }),
+    );
+  const levelOf = (...salts: number[]) =>
+    saltLevel(evaluate(cutLunch, mealWithSalt(...salts)).totals.salt);
+
+  it("sums the salt of every Food to one decimal, without float drift", () => {
+    // 0.1 + 0.5 + 0.7 + 0.2 is 1.4999999999999998 in floats.
+    expect(
+      evaluate(cutLunch, mealWithSalt(0.1, 0.5, 0.7, 0.2)).totals.salt,
+    ).toBe(1.5);
+  });
+
+  it("levels: under 1.5 g none, 1.5–2.5 g salty, over 2.5 g very salty", () => {
+    expect(levelOf()).toBeNull();
+    expect(levelOf(0.1, 0.1, 1.2)).toBeNull();
+    expect(levelOf(0.1, 0.5, 0.7, 0.2)).toBe("salty");
+    // Drifts to 2.5000000000000004 in floats.
+    expect(levelOf(0.1, 1.1, 1.1, 0.2)).toBe("salty");
+    expect(levelOf(0.1, 1.1, 1.1, 0.3)).toBe("very-salty");
+  });
+
+  it("never changes sums, Status or Slots", () => {
+    const { totals: low, ...unsalted } = evaluate(cutLunch, mealWithSalt());
+    const { totals: high, ...salted } = evaluate(
+      cutLunch,
+      mealWithSalt(4, 4, 4),
+    );
+
+    expect([low.salt, high.salt]).toEqual([0, 12]);
+    expect(salted.status).toEqual({ fits: true, deviations: [] });
+    expect(salted).toEqual(unsalted);
   });
 });
 

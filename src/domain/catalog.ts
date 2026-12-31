@@ -76,6 +76,20 @@ export const TAGS = [
 ] as const;
 export type Tag = (typeof TAGS)[number];
 
+/** From this much salt per portion (g) a Food is tagged `salty`. */
+const SALTY_FOOD_MIN_G = 1;
+
+/** Adds the `salty` tag to a Food with enough salt; the only place it is set. */
+export const withSaltyTag = <T extends { salt: number; tags: Tag[] }>(
+  food: T,
+) => ({
+  ...food,
+  tags:
+    food.salt >= SALTY_FOOD_MIN_G
+      ? [...food.tags, "salty" as const]
+      : food.tags,
+});
+
 /** German chip labels for Flavors and tags. */
 export const FLAVOR_LABEL: Record<Flavor, string> = {
   savory: "herzhaft",

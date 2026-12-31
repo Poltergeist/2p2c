@@ -55,6 +55,9 @@ test("Print: the cheat sheet generated from the data", async ({ page }) => {
     "Als Overnight Oats ansetzen",
   );
   await expect(section("Praxis")).toContainText("Reis vorkochen");
+  await expect(section("Praxis")).toContainText(
+    "Höchstens eine sehr salzige Mahlzeit am Tag, die anderen unter 1,5 g.",
+  );
 });
 
 test("Print: no navigation, Block-type colours kept, two A4 pages", async ({

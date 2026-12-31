@@ -18,6 +18,7 @@ import {
 import {
   SAUCE_CAP_KCAL,
   evaluate,
+  saltLevel,
   type BlockType,
   type CountedBlockType,
   type MealFood,
@@ -25,7 +26,12 @@ import {
 } from "../domain/meal";
 import { formulaFor, type FormulaTable } from "../domain/formulas";
 import { formatNumber, formatStatus } from "../domain/format";
-import { BLOCK_TYPE_LABEL, MEAL_LABEL, PHASE_LABEL } from "../domain/labels";
+import {
+  BLOCK_TYPE_LABEL,
+  MEAL_LABEL,
+  PHASE_LABEL,
+  SALT_LEVEL_LABEL,
+} from "../domain/labels";
 import { BLOCK_BG, BLOCK_BORDER } from "../lib/block-classes";
 
 export interface BuilderFood extends MealFood, SheetFood {
@@ -163,6 +169,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   const byId = new Map(foods.map((f) => [f.id, f]));
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
+  const salt = saltLevel(totals.salt);
 
   /** An explicit Phase switch: the only place the Phase is remembered. */
   const switchPhase = (next: Phase) => {
@@ -334,6 +341,17 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
           <span data-testid="protein">
             ≈ {formatNumber(totals.protein)} g Protein
           </span>
+        </p>
+        <p data-testid="salt" className="text-muted text-sm">
+          ≈ {formatNumber(totals.salt)} g Salz (ohne Zusalzen)
+          {salt && (
+            <>
+              {" · "}
+              <strong className="text-ink font-semibold">
+                {SALT_LEVEL_LABEL[salt]}
+              </strong>
+            </>
+          )}
         </p>
         <p
           data-testid="status"

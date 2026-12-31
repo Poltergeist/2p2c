@@ -48,6 +48,8 @@ describe("published Food IDs", () => {
       portion: "120 g roh",
       kcal: 130,
       protein: 26,
+      salt: 0.2,
+      saltSource: "estimate",
       counts: { P: 1 },
       flavor: "savory",
     };

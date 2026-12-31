@@ -48,3 +48,26 @@ test("assets load under the /2p2c base path", async ({ page }) => {
   await expect(page.getByTestId("slots")).toBeVisible();
   expect(failed).toEqual([]);
 });
+
+test("Builder: the salt total and level update with the picked Foods, not the Status", async ({
+  page,
+}) => {
+  const salt = page.getByTestId("salt");
+  const status = page.getByTestId("status");
+  const open = (foods: string) =>
+    page.goto(`./?phase=cut&meal=lunch&f=${foods}`);
+
+  await open("chicken-breast,chicken-breast,rice,rice,broccoli");
+  await expect(salt).toHaveText("≈ 0,5 g Salz (ohne Zusalzen)");
+  await expect(status).toHaveText("Passt");
+
+  await open("chicken-breast,chicken-breast,rice,rice,broccoli,teriyaki");
+  await expect(salt).toHaveText("≈ 2,6 g Salz (ohne Zusalzen) · sehr salzig");
+  await expect(status).toHaveText("Passt");
+
+  await page
+    .getByRole("button", { name: "Hähnchenbrust entfernen" })
+    .first()
+    .click();
+  await expect(salt).toHaveText("≈ 2,4 g Salz (ohne Zusalzen) · salzig");
+});
