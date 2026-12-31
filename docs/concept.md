@@ -85,12 +85,13 @@ How the rules behave:
 
 ## Screens
 
-Three screens, all mobile-first for use in the kitchen and the supermarket.
+Four screens, all mobile-first for use in the kitchen and the supermarket.
 
 | Screen | Purpose |
 | --- | --- |
 | Builder (start page) | Pick phase and slot, fill slots, see totals and status, share the meal link |
 | Catalog | Browse all blocks by type (P, C, F, V, S), flavor and tags |
+| Recipes | How to cook the example meals: ingredients for 1 or 4 portions, steps, totals per portion, link to the builder |
 | Print | The cheat sheet, generated from the same data; print or save as PDF from the browser |
 
 ## Architecture

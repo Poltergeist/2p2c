@@ -52,6 +52,10 @@ describe("Recipe schema rejects malformed entries", () => {
       "both Food and name",
       withIngredient({ food: "rice", name: "Reis", amount: 80, unit: "g" }),
     ],
+    [
+      "an amount without a unit",
+      withIngredient({ name: "Limette", amount: 1 }),
+    ],
     ["a unit without an amount", withIngredient({ name: "Chili", unit: "TL" })],
   ])("rejects %s", (_, recipe) => {
     expect(recipeSchema.safeParse(recipe).success).toBe(false);

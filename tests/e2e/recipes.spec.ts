@@ -83,6 +83,14 @@ test("the Builder links an Example meal to its Recipe, before and after opening 
   // An edited Meal is no longer the Example meal, so its Recipe goes.
   await page.getByRole("button", { name: "Karotten entfernen" }).click();
   await expect(recipe).toHaveCount(0);
+  // Adding it back completes the Meal again; the pick order doesn't matter.
+  await page.getByTestId("add-food").click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Karotten hinzufügen" })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(recipe).toBeVisible();
   await page.goBack();
 
   await example.getByRole("link", { name: "Rezept: Asiatische" }).click();

@@ -1,17 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { getExampleMeals } from "../../data/example-meals";
 import { getRecipes } from "../../data/recipes";
 import { MEAL_LABEL } from "../../domain/labels";
 import { withBase } from "../../lib/url";
 
 const recipes = await getRecipes();
-const examples = new Map((await getExampleMeals()).map((e) => [e.id, e]));
-const mealOf = (id: string) => {
-  const example = examples.get(id);
-  if (!example) throw new Error(`Recipe for unknown Example meal "${id}"`);
-  return MEAL_LABEL[example.meal];
-};
 ---
 
 <Layout title="Rezepte">
@@ -24,13 +17,15 @@ const mealOf = (id: string) => {
             <h2 class="font-semibold">{title}</h2>
             <p class="text-muted text-sm">
               {minutes} Min. ·{" "}
-              {[...new Set(variants.map((v) => mealOf(v.example)))].join(" / ")}
+              {[
+                ...new Set(variants.map((v) => MEAL_LABEL[v.example.meal])),
+              ].join(" / ")}
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
             {variants.map(({ example, label }) => (
               <a
-                href={withBase(`recipes/${example}`)}
+                href={withBase(`recipes/${example.id}`)}
                 aria-label={label ? undefined : `Rezept: ${title}`}
                 class="border-line flex min-h-11 items-center rounded-full border px-4 text-sm font-medium"
               >

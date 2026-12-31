@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import RecipeIngredients from "../../components/RecipeIngredients";
-import { getExampleMeals } from "../../data/example-meals";
 import { getRecipes } from "../../data/recipes";
 import { formatCounts, formatNumber } from "../../domain/format";
 import { formulaFor, type FormulaTable } from "../../domain/formulas";
@@ -13,21 +12,16 @@ import { withBase } from "../../lib/url";
 
 /** One page per variant, named after its Example meal. */
 export async function getStaticPaths() {
-  const examples = await getExampleMeals();
   return (await getRecipes()).flatMap((recipe) =>
-    recipe.variants.map((variant) => {
-      const example = examples.find((e) => e.id === variant.example);
-      if (!example)
-        throw new Error(`Recipe for unknown Example meal "${variant.example}"`);
-      return {
-        params: { example: example.id },
-        props: { recipe, variant, example },
-      };
-    }),
+    recipe.variants.map((variant) => ({
+      params: { example: variant.example.id },
+      props: { recipe, variant },
+    })),
   );
 }
 
-const { recipe, variant, example } = Astro.props;
+const { recipe, variant } = Astro.props;
+const { example } = variant;
 
 const foods = new Map(
   (await getCollection("foods")).map(({ data }) => [data.id, data]),
@@ -66,7 +60,7 @@ const builderUrl = withBase(
       </p>
       {recipe.variants.length > 1 && (
         <nav aria-label="Variante" class="flex flex-wrap gap-2">
-          {recipe.variants.map(({ example: id, label }) => (
+          {recipe.variants.map(({ example: { id }, label }) => (
             <a
               href={withBase(`recipes/${id}`)}
               aria-current={id === example.id ? "page" : undefined}

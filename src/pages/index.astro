@@ -16,7 +16,7 @@ const formulas: FormulaTable = Object.fromEntries(
 );
 const withRecipe = new Set(
   (await getRecipes()).flatMap((recipe) =>
-    recipe.variants.map((variant) => variant.example),
+    recipe.variants.map((variant) => variant.example.id),
   ),
 );
 const examples = (await getExampleMeals()).map((example) => ({

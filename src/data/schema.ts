@@ -143,9 +143,12 @@ const ingredientSchema = z
   .refine(({ food, amount }) => !food || amount !== undefined, {
     message: "a counted Food needs an amount",
   })
-  .refine(({ amount, unit }) => !unit || amount !== undefined, {
-    message: "a unit needs an amount",
-  });
+  .refine(
+    ({ amount, unit }) => (amount === undefined) === (unit === undefined),
+    {
+      message: "amount and unit go together",
+    },
+  );
 
 /** How to cook an Example meal, or several variants of it that share the steps. */
 export const recipeSchema = z.strictObject({

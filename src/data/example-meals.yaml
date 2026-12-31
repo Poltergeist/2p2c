@@ -234,7 +234,7 @@
   phase: cut
   foods:
     [chicken-breast, chicken-breast, beans, rice, mandarins, carrots, soy-sauce]
-  note: Sehr salzig (Sojasauce). Mit nur 20 g Reis passt es genau.
+  note: Sehr salzig (Sojasauce). Mit 20 g statt 40 g Reis passt es genau.
 
 # Proposed: black beans, soy sauce, pineapple, red cabbage, spinach, pork
 # tenderloin. Beans cover black, cabbage covers red; spinach omitted. Shows
@@ -253,4 +253,4 @@
       cabbage,
       soy-sauce,
     ]
-  note: Sehr salzig (Sojasauce). Mit nur 20 g Reis passt es genau.
+  note: Sehr salzig (Sojasauce). Mit 20 g statt 40 g Reis passt es genau.

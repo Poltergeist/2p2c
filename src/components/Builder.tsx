@@ -136,9 +136,11 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
   const level = saltLevel(totals.salt);
-  /** The picked Foods are exactly an Example meal that has a Recipe. */
-  const cooked = examples.find(
-    (e) => e.hasRecipe && e.foods.join() === picked.join(),
+  /** The Example meal with a Recipe that has exactly the picked Foods, in any order. */
+  const sameFoods = (ids: readonly string[]) =>
+    ids.toSorted().join() === picked.toSorted().join();
+  const exampleWithRecipe = examples.find(
+    (e) => e.hasRecipe && sameFoods(e.foods),
   );
 
   /** An explicit Phase switch: the only place the Phase is remembered. */
@@ -366,12 +368,12 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
               </li>
             ))}
           </ul>
-          {cooked && (
+          {exampleWithRecipe && (
             <a
-              href={withBase(`recipes/${cooked.id}`)}
+              href={withBase(`recipes/${exampleWithRecipe.id}`)}
               className="flex min-h-11 items-center font-medium underline"
             >
-              Rezept: {cooked.title}
+              Rezept: {exampleWithRecipe.title}
             </a>
           )}
         </section>

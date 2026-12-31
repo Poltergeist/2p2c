@@ -28,9 +28,8 @@ export function formatAmount(
   }: { amount?: number | undefined; unit?: IngredientUnit | undefined },
   portions: number,
 ): string {
-  if (amount === undefined) return "";
+  if (amount === undefined || !unit) return "";
   const scaled = amount * portions;
-  if (!unit) return formatBlocks(scaled);
   if (unit === "g" || unit === "ml") return `${formatNumber(scaled)} ${unit}`;
   return `${formatBlocks(scaled)} ${(scaled > 1 && PLURAL[unit]) || unit}`;
 }

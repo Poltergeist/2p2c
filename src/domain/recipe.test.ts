@@ -18,7 +18,6 @@ describe("formatAmount", () => {
     [{ amount: 1, unit: "Dose" }, 1, "1 Dose"],
     [{ amount: 1, unit: "Dose" }, 4, "4 Dosen"],
     [{ amount: 1, unit: "Zehe" }, 4, "4 Zehen"],
-    [{ amount: 0.5 }, 1, "½"],
   ])("%o for %i portions is %s", (ingredient, portions, text) => {
     expect(formatAmount(ingredient, portions)).toBe(text);
   });
