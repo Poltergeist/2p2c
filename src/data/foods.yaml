@@ -250,7 +250,7 @@
 
 - id: pasta
   name: Nudeln
-  aliases: [Pasta, Spaghetti]
+  aliases: [Pasta, Spaghetti, Reisnudeln]
   portion: 40 g roh
   kcal: 145
   protein: 5
