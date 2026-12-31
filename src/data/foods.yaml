@@ -142,6 +142,16 @@
   flavor: neutral
   tags: [quick]
 
+- id: seitan
+  name: Seitan
+  aliases: [Weizeneiweiß]
+  portion: 100 g
+  kcal: 130
+  protein: 25
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick]
+
 # --- P, Fatty proteins (principle 2: 1P + 1F) ---
 - id: salmon
   name: Lachs

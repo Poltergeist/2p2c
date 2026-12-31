@@ -98,6 +98,7 @@ describe("filterFoods", () => {
         "eggs-with-whites",
         "frosta-high-protein",
         "herb-quark",
+        "seitan",
         "tuna",
         "turkey-breast",
         "turkey-cold-cuts",
