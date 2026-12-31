@@ -54,6 +54,10 @@ describe("Example meals", () => {
       ["harzer-crispbread", "snack"],
       ["edamame-snack", "snack"],
       ["protein-pudding-snack", "snack"],
+      ["bean-rice-indian", "dinner"],
+      ["bean-rice-mexican", "lunch"],
+      ["bean-rice-asian", "lunch"],
+      ["bean-rice-hawaiian", "dinner"],
     ]);
   });
 
@@ -110,6 +114,8 @@ describe("Example meals", () => {
     ["pork-tenderloin-potatoes", { P: 2, C: 2, F: 0, V: 1, S: 2 }],
     ["bean-chili", { P: 2, C: 2, F: 0, V: 1, S: 1 }],
     ["protein-pudding-snack", { P: 1, C: 0, F: 0, V: 0, S: 0 }],
+    ["bean-rice-indian", { P: 2, C: 2, F: 0, V: 1, S: 1 }],
+    ["bean-rice-mexican", { P: 2, C: 2, F: 0, V: 1, S: 1 }],
   ])("%s fits its Formula at Cut", (id, sums) => {
     const result = evaluateExample(id);
     expect(result.status).toEqual({ fits: true, deviations: [] });
@@ -135,6 +141,8 @@ describe("Example meals", () => {
     ["thai-curry", [{ kind: "extra", block: "F", amount: 1 }]],
     ["harzer-crispbread", [{ kind: "extra", block: "C", amount: 1 }]],
     ["edamame-snack", [{ kind: "extra", block: "F", amount: 1 }]],
+    ["bean-rice-asian", [{ kind: "over", block: "C", amount: 0.5 }]],
+    ["bean-rice-hawaiian", [{ kind: "over", block: "C", amount: 0.5 }]],
   ])("%s shows its known deviations at Cut", (id, deviations) => {
     expect(evaluateExample(id).status.deviations).toEqual(deviations);
   });
@@ -155,6 +163,8 @@ describe("Example meals", () => {
     ["abendbrot-breakfast", /^Sehr salzig/, "very-salty"],
     ["bean-chili", /^Salzig/, "salty"],
     ["harzer-crispbread", /^Sehr salzig/, "very-salty"],
+    ["bean-rice-asian", /^Sehr salzig/, "very-salty"],
+    ["bean-rice-hawaiian", /^Sehr salzig/, "very-salty"],
   ])("the note of %s names its Salt level", (id, note, level) => {
     expect(examples.find((e) => e.id === id)?.note).toMatch(note);
     expect(saltLevel(evaluateExample(id).totals.salt)).toBe(level);
@@ -163,4 +173,20 @@ describe("Example meals", () => {
   it("the Seitan stir-fry note says to count the oil", () => {
     expect(examples.find((e) => e.id === "seitan-wok")?.note).toMatch(/Öl/);
   });
+
+  it.each([
+    ["bean-rice-indian", /Curry, Zimt, Ingwer/, /Koriander/],
+    ["bean-rice-mexican", /Kreuzkümmel, Chili/, /Limette/],
+    ["bean-rice-asian", /Ingwer, Fünf-Gewürze/, /Mandarinen/],
+    ["bean-rice-hawaiian", /Rauchpaprika/, /Ananas/],
+  ])(
+    "the recipe of %s has spices, method, finish and source",
+    (id, spices, finish) => {
+      const recipe = examples.find((e) => e.id === id)?.recipe;
+      expect(recipe).toMatch(spices);
+      expect(recipe).toMatch(/anbraten.*köcheln/);
+      expect(recipe).toMatch(finish);
+      expect(recipe).toMatch(/No Meat Athlete/);
+    },
+  );
 });

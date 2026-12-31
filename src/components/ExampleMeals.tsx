@@ -8,6 +8,8 @@ export interface ExampleMeal {
   phase: Phase;
   /** Food IDs, one entry per portion, in pick order. */
   foods: readonly string[];
+  note?: string | undefined;
+  recipe?: string | undefined;
 }
 
 /** Empty-state starting points: each Example meal is a plain Meal URL. */
@@ -26,13 +28,15 @@ export default function ExampleMeals({
         Beispielmahlzeiten
       </h2>
       <ul className="flex flex-col gap-2">
-        {examples.map(({ id, title, meal, phase, foods }) => (
+        {examples.map(({ id, title, meal, phase, foods, note, recipe }) => (
           <li key={id}>
             <a
               href={withBase(`?${encode({ phase, meal, foodIds: foods })}`)}
-              className="border-line bg-raised flex min-h-14 flex-col justify-center rounded-xl border px-4 py-2 font-medium"
+              className="border-line bg-raised flex min-h-14 flex-col justify-center rounded-xl border px-4 py-2"
             >
-              {title}
+              <span className="font-medium">{title}</span>
+              {note && <span className="text-muted text-sm">{note}</span>}
+              {recipe && <span className="text-muted text-sm">{recipe}</span>}
             </a>
           </li>
         ))}

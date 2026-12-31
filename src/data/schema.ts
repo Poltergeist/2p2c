@@ -121,6 +121,8 @@ export const exampleMealSchema = z.strictObject({
   foods: z.array(foodIdSchema).min(1),
   /** Optional short tip, e.g. "mix as overnight oats". */
   note: z.string().min(1).optional(),
+  /** Optional spices, method and finish; Builder only, Print has no room. */
+  recipe: z.string().min(1).optional(),
 });
 
 /**

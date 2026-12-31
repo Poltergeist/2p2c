@@ -45,7 +45,7 @@ test("opening an Example meal yields an editable Meal", async ({ page }) => {
   await expect(page).toHaveURL(/f=carrots,cucumber,peppers,whey-shake$/);
 });
 
-test("switching the Meal switches the Example meals, in sheet (YAML) order", async ({
+test("switching the Meal switches the Example meals with note and recipe, in sheet (YAML) order", async ({
   page,
 }) => {
   await page.goto("./");
@@ -59,7 +59,9 @@ test("switching the Meal switches the Example meals, in sheet (YAML) order", asy
     await expect(titles).toHaveText(
       loadExampleMeals()
         .filter((example) => example.meal === meal)
-        .map((example) => example.title),
+        .map((example) =>
+          [example.title, example.note, example.recipe].join(""),
+        ),
     );
   }
 });
