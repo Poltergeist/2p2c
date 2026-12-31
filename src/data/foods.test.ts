@@ -72,6 +72,14 @@ describe("Food catalog", () => {
       expect(Object.keys(food.counts).length, food.id).toBeGreaterThan(0);
   });
 
+  it("has at least 15 g protein per P", () => {
+    // 1P is ~25 g; far less means portion and Counts describe different amounts.
+    const tooLow = foods
+      .filter((f) => f.counts.P && f.protein / f.counts.P < 15)
+      .map((f) => f.id);
+    expect(tooLow).toEqual([]);
+  });
+
   it("puts a Sauce tier on every S Food and on no other Food", () => {
     for (const food of foods)
       expect(food.sauceTier !== undefined, food.id).toBe(
@@ -116,6 +124,18 @@ describe("Food catalog", () => {
       counts: { P: 2, C: 2, F: 1 },
     });
     expect(foods.some((f) => /daylicious/i.test(f.name))).toBe(false);
+  });
+
+  it("describes both bean pots as one full 600 g portion", () => {
+    expect(byId("bean-pot")).toMatchObject({ kcal: 660, protein: 44 });
+    expect(byId("bean-pot").portion).toContain("600 g gekochte Bohnen");
+    expect(byId("bean-pot-chickpeas")).toMatchObject({
+      kcal: 840,
+      protein: 48,
+    });
+    expect(byId("bean-pot-chickpeas").portion).toContain(
+      "600 g gekochte Kichererbsen",
+    );
   });
 
   it("has a Food for every Block type", () => {
