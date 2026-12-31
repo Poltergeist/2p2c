@@ -307,6 +307,16 @@
   flavor: savory
   tags: [high-fiber]
 
+- id: baked-beans-no-added-sugar
+  name: Heinz Beanz ohne Zuckerzusatz
+  aliases: [Baked Beans, Weiße Bohnen in Tomatensauce, Bohnen, Hülsenfrüchte]
+  portion: ½ Dose (~205 g)
+  kcal: 135
+  protein: 10
+  counts: { C: 1 }
+  flavor: savory
+  tags: [quick, high-fiber, salty]
+
 - id: lentils
   name: Linsen (gekocht)
   aliases: [Hülsenfrüchte]
