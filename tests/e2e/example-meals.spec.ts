@@ -7,7 +7,7 @@ test("the empty Builder offers the Example meals as Meal links", async ({
   await page.goto("./");
 
   const examples = page.getByRole("navigation", { name: "Beispielmahlzeiten" });
-  await expect(examples.getByRole("link")).toHaveCount(6);
+  await expect(examples.getByRole("link")).toHaveCount(18);
   await expect(
     examples.getByRole("link", { name: /Hähnchen-Reis-Wok/ }),
   ).toHaveAttribute(

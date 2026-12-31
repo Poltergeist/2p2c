@@ -1,5 +1,6 @@
-# Example meals from the cheat sheet, in sheet order. `foods` lists Food IDs,
-# one entry per portion, in pick order. Amounts are rounded to existing Foods.
+# Example meals: the five from the cheat sheet in sheet order, then later
+# additions. `foods` lists Food IDs, one entry per portion, in pick order.
+# Amounts are rounded to existing Foods.
 # All examples target Cut (the cheat sheet states no Phase).
 
 # Sheet: 250 g Magerquark + 40 g oats + 150 ml milk 1.5 % (~½C)
@@ -59,3 +60,147 @@
   phase: cut
   foods: [low-fat-quark, whey-shake, oats, berries]
   note: Abends mit 150 ml Wasser verrühren, über Nacht kühlen.
+
+# The meals below are not from the cheat sheet either: proposed in issue #26.
+
+# Proposed: 3 eggs + ½ can beans + 1 slice bread + 60 g ham + tomatoes,
+# mushrooms. Eggs round to the 4-egg Food, ham to 120 g. Shows F ½ over and
+# V extra at Cut × Breakfast.
+- id: english-breakfast
+  title: Englisches Frühstück
+  meal: breakfast
+  phase: cut
+  foods:
+    [
+      whole-eggs,
+      cooked-ham,
+      baked-beans-no-added-sugar,
+      wholegrain-bread,
+      tomato,
+      mushrooms,
+    ]
+  note: Salzig (Schinken, Bohnen).
+
+# Proposed: pumpernickel + 120 g ham + 100 g Harzer + radishes, gherkins,
+# mustard + 1 apple. Cucumber stands in for radishes and gherkins. Shows V and
+# S extra at Cut × Breakfast.
+- id: abendbrot-breakfast
+  title: Abendbrot-Frühstück
+  meal: breakfast
+  phase: cut
+  foods: [cooked-ham, harzer-cheese, pumpernickel, apple, cucumber, mustard]
+  note: Sehr salzig (Schinken, Harzer).
+
+# Proposed: 40 g oats + 200 ml milk + 30 g whey + 150 g skyr + ½ banana.
+# Skyr rounds to the 250 g Food; banana omitted. Fits with 2P + 1½C.
+- id: protein-porridge
+  title: Protein-Porridge
+  meal: breakfast
+  phase: cut
+  foods: [oats, milk, whey-shake, skyr]
+
+# Proposed: 200 g seitan + 80 g rice noodles + wok veg + 1 tsp–1 EL oil + soy
+# sauce + Sriracha. Pasta covers rice noodles; oil rounds up to 1 EL; Sriracha
+# omitted. Shows F extra at Cut × Lunch.
+- id: seitan-wok
+  title: Seitan-Wok mit Reisnudeln
+  meal: lunch
+  phase: cut
+  foods: [seitan, seitan, pasta, pasta, wok-vegetables, oil, soy-sauce]
+  note: Öl mitzählen; Sojasauce ist salzig.
+
+# Proposed: 80 g red lentil pasta + 1 can tuna + passata + veg. The pasta
+# counts C only, so 2 cans of tuna cover 2P. Generic "veg" = peppers.
+- id: lentil-pasta-tuna
+  title: Linsennudeln mit Thunfisch
+  meal: lunch
+  phase: cut
+  foods: [tuna, tuna, red-lentil-pasta, red-lentil-pasta, passata, peppers]
+
+# Proposed: ½ pouch rice (~1⅓C) + 1 can tuna + Sriracha skyr dip from 250 g
+# skyr + cucumber, peppers. Rice rounds up to 2 × 100 g; the dip is skyr (P)
+# plus Sriracha (S).
+- id: office-bowl
+  title: Büro-Bowl
+  meal: lunch
+  phase: cut
+  foods:
+    [tuna, skyr, microwave-rice, microwave-rice, cucumber, peppers, sriracha]
+  note: Skyr und Sriracha (salzig) als Dip verrühren.
+
+# Proposed: 240 g chicken + 100 ml light coconut milk + curry paste + veg
+# + 80 g rice. Generic "veg" = wok vegetables; curry paste omitted. Shows F
+# extra at Cut × Dinner.
+- id: thai-curry
+  title: Thai-Curry mit Hähnchen
+  meal: dinner
+  phase: cut
+  foods:
+    [
+      chicken-breast,
+      chicken-breast,
+      rice,
+      rice,
+      light-coconut-milk,
+      wok-vegetables,
+    ]
+
+# Proposed: 240 g pork tenderloin + 400 g potatoes + green beans + mustard
+# skyr sauce. Broccoli stands in for green beans; the sauce is skyr dip plus
+# mustard.
+- id: pork-tenderloin-potatoes
+  title: Schweinefilet mit Kartoffeln
+  meal: dinner
+  phase: cut
+  foods:
+    [
+      pork-tenderloin,
+      pork-tenderloin,
+      potatoes,
+      potatoes,
+      broccoli,
+      skyr-dip,
+      mustard,
+    ]
+
+# Proposed: 120 g lean mince + 1 can beans + passata, peppers, onion, chili.
+# Beans count C only, so 2 × mince covers 2P; onion and chili omitted.
+- id: bean-chili
+  title: Bohnen-Chili
+  meal: dinner
+  phase: cut
+  foods:
+    [
+      lean-beef-mince,
+      lean-beef-mince,
+      baked-beans-no-added-sugar,
+      baked-beans-no-added-sugar,
+      passata,
+      peppers,
+    ]
+  note: Salzig (ganze Dose Bohnen).
+
+# Proposed: 100 g Harzer + 2 slices crispbread (½C) + radishes. Crispbread
+# rounds to the 4-slice Food (1C); radishes omitted. Shows C extra at
+# Cut × Snack.
+- id: harzer-crispbread
+  title: Harzer auf Knäckebrot
+  meal: snack
+  phase: cut
+  foods: [harzer-cheese, crispbread]
+  note: Salzig (Harzer).
+
+# Proposed: 150 g edamame. Rounds to the 220 g Food (1P + 1F). Shows F extra
+# at Cut × Snack.
+- id: edamame-snack
+  title: Edamame
+  meal: snack
+  phase: cut
+  foods: [edamame]
+
+# Proposed: 1 pot of protein pudding or yogurt; the pudding Food covers it.
+- id: protein-pudding-snack
+  title: Proteinpudding
+  meal: snack
+  phase: cut
+  foods: [protein-pudding]
