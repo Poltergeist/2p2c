@@ -1,0 +1,268 @@
+# Recipes: how to cook an Example meal (`example`), with amounts for one
+# portion. A Recipe with several `variants` shares its steps.
+# Ingredients with `food` are the Foods of the Example meal, in the same total
+# amount; kcal and Counts come from there. Ingredients with `name` are not
+# counted. Frying is without oil unless oil is a Food of the meal (rule 3).
+# Times and spice amounts are estimates, not tested in a kitchen.
+
+- id: beans-and-rice
+  title: Bohnen und Reis
+  minutes: 30
+  source: Grundidee aus einem Kochbuch von No Meat Athlete; Mengen, Protein und Text sind eigene.
+  steps:
+    - Reis nach Packung kochen.
+    - Zwiebel fein würfeln, Knoblauch hacken, festes Gemüse in dünne Scheiben oder Streifen schneiden.
+    - Fleisch und Zwiebel in einer beschichteten Pfanne ohne Öl bei starker Hitze 5–7 Minuten braten, bis das Fleisch durch ist. Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Knoblauch und Gewürze 1 Minute mitrösten.
+    - Hülsenfrüchte, Gemüse, Soße und Wasser zugeben und 5–8 Minuten köcheln lassen.
+  tip: Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: bean-rice-indian
+      label: Indisch
+      ingredients:
+        - {
+            food: chicken-breast,
+            amount: 240,
+            unit: g,
+            detail: "roh, in Würfeln",
+          }
+        - {
+            food: chickpeas,
+            amount: 100,
+            unit: g,
+            detail: "Dose: abgetropft und abgespült",
+          }
+        - { food: rice, amount: 40, unit: g, detail: roh }
+        - { food: spinach, amount: 200, unit: g }
+        - { food: passata, amount: 100, unit: g }
+        - { name: Wasser, amount: 50, unit: ml }
+        - { name: Zwiebel, amount: 50, unit: g }
+        - { name: Knoblauch, amount: 1, unit: Zehe }
+        - { name: Currypulver, amount: 2, unit: TL }
+        - { name: Ingwer, amount: 1, unit: TL, detail: gerieben }
+        - { name: Zimt, amount: 0.25, unit: TL }
+        - { name: Koriander, detail: frisch }
+      finish: Mit dem Reis anrichten und Koriander darüberstreuen.
+    - example: bean-rice-mexican
+      label: Mexikanisch
+      ingredients:
+        - { food: lean-beef-mince, amount: 240, unit: g, detail: roh }
+        - {
+            food: beans,
+            amount: 150,
+            unit: g,
+            detail: "Dose: abgetropft und abgespült",
+          }
+        - { food: rice, amount: 40, unit: g, detail: roh }
+        - { food: peppers, amount: 200, unit: g }
+        - { food: passata, amount: 100, unit: g }
+        - { name: Wasser, amount: 50, unit: ml }
+        - { name: Zwiebel, amount: 50, unit: g }
+        - { name: Knoblauch, amount: 1, unit: Zehe }
+        - { name: Kreuzkümmel, amount: 1, unit: TL }
+        - { name: Chiliflocken, amount: 0.25, unit: TL }
+        - { name: Limettensaft, amount: 1, unit: EL }
+        - { name: Koriander, detail: frisch }
+      finish: Mit dem Reis anrichten, Limettensaft darüberträufeln und Koriander darüberstreuen.
+    - example: bean-rice-asian
+      label: Asiatisch
+      ingredients:
+        - {
+            food: chicken-breast,
+            amount: 240,
+            unit: g,
+            detail: "roh, in Würfeln",
+          }
+        - {
+            food: beans,
+            amount: 150,
+            unit: g,
+            detail: "Dose: abgetropft und abgespült",
+          }
+        - { food: rice, amount: 40, unit: g, detail: roh }
+        - { food: carrots, amount: 200, unit: g }
+        - { food: mandarins, amount: 2, unit: Stück }
+        - { food: soy-sauce, amount: 1, unit: EL }
+        - { name: Wasser, amount: 50, unit: ml }
+        - { name: Zwiebel, amount: 50, unit: g }
+        - { name: Knoblauch, amount: 1, unit: Zehe }
+        - { name: Ingwer, amount: 1, unit: TL, detail: gerieben }
+        - { name: Fünf-Gewürze-Pulver, amount: 0.5, unit: TL }
+      finish: Mit dem Reis anrichten und die Mandarinenspalten darübergeben.
+    - example: bean-rice-hawaiian
+      label: Hawaiianisch
+      ingredients:
+        - {
+            food: pork-tenderloin,
+            amount: 240,
+            unit: g,
+            detail: "roh, in Würfeln",
+          }
+        - {
+            food: beans,
+            amount: 150,
+            unit: g,
+            detail: "Dose: abgetropft und abgespült",
+          }
+        - { food: rice, amount: 40, unit: g, detail: roh }
+        - { food: cabbage, amount: 200, unit: g }
+        - {
+            food: pineapple,
+            amount: 140,
+            unit: g,
+            detail: "in Stücken, aus der Dose in Saft und abgetropft",
+          }
+        - { food: soy-sauce, amount: 1, unit: EL }
+        - { name: Wasser, amount: 50, unit: ml }
+        - { name: Zwiebel, amount: 50, unit: g }
+        - { name: Knoblauch, amount: 1, unit: Zehe }
+        - { name: Paprikapulver, amount: 1, unit: TL, detail: geräuchert }
+      finish: Mit dem Reis anrichten und die Ananas darübergeben.
+
+- id: bean-chili
+  title: Bohnen-Chili
+  minutes: 25
+  steps:
+    - Zwiebel und Paprika würfeln, Knoblauch hacken.
+    - Hack und Zwiebel in einem beschichteten Topf ohne Öl krümelig braten, bis das Hack durch ist. Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Knoblauch und Gewürze 1 Minute mitrösten.
+    - Bohnen mit ihrer Soße, Passata und Paprika zugeben und 10–12 Minuten köcheln lassen.
+  tip: Nicht nachsalzen, die Bohnen bringen genug Salz mit. Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: bean-chili
+      ingredients:
+        - { food: lean-beef-mince, amount: 240, unit: g, detail: roh }
+        - { food: baked-beans-no-added-sugar, amount: 1, unit: Dose }
+        - { food: peppers, amount: 200, unit: g }
+        - { food: passata, amount: 100, unit: g }
+        - { name: Zwiebel, amount: 50, unit: g }
+        - { name: Knoblauch, amount: 1, unit: Zehe }
+        - { name: Kreuzkümmel, amount: 1, unit: TL }
+        - { name: Chiliflocken, amount: 0.5, unit: TL }
+
+- id: chicken-rice-wok
+  title: Hähnchen-Reis-Wok
+  minutes: 20
+  steps:
+    - Reis nach Packung kochen.
+    - Hähnchen in Streifen in einer beschichteten Pfanne ohne Öl bei starker Hitze 5–7 Minuten braten, bis es durch ist. Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Gemüse gefroren zugeben und 5–6 Minuten mitbraten, bis das Wasser verdampft ist.
+    - Knoblauch 1 Minute mitrösten, dann die Teriyaki-Sauce unterrühren.
+    - Mit dem Reis anrichten.
+  tip: Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: chicken-rice-wok
+      ingredients:
+        - {
+            food: chicken-breast,
+            amount: 240,
+            unit: g,
+            detail: "roh, in Streifen",
+          }
+        - { food: rice, amount: 80, unit: g, detail: roh }
+        - { food: wok-vegetables, amount: 200, unit: g }
+        - { food: teriyaki, amount: 2, unit: EL }
+        - { name: Knoblauch, amount: 1, unit: Zehe, detail: gehackt }
+
+- id: seitan-wok
+  title: Seitan-Wok mit Reisnudeln
+  minutes: 20
+  steps:
+    - Reisnudeln nach Packung garen, abgießen und kalt abspülen.
+    - Seitan in Streifen im Öl 3–4 Minuten knusprig braten. Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Gemüse gefroren zugeben und 5–6 Minuten mitbraten, bis das Wasser verdampft ist.
+    - Ingwer und Knoblauch 1 Minute mitrösten.
+    - Nudeln und Sojasauce unterheben und kurz erhitzen.
+  tip: Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: seitan-wok
+      ingredients:
+        - { food: seitan, amount: 200, unit: g }
+        - { food: pasta, amount: 80, unit: g, detail: "Reisnudeln, roh" }
+        - { food: wok-vegetables, amount: 200, unit: g }
+        - { food: oil, amount: 1, unit: EL }
+        - { food: soy-sauce, amount: 1, unit: EL }
+        - { name: Ingwer, amount: 1, unit: TL, detail: gerieben }
+        - { name: Knoblauch, amount: 1, unit: Zehe, detail: gehackt }
+
+- id: thai-curry
+  title: Thai-Curry mit Hähnchen
+  minutes: 25
+  steps:
+    - Reis nach Packung kochen.
+    - Hähnchen in einer beschichteten Pfanne ohne Öl bei starker Hitze 5–7 Minuten braten, bis es durch ist. Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Currypulver, Ingwer und Knoblauch 1 Minute mitrösten.
+    - Kokosmilch und Gemüse zugeben und 6–8 Minuten köcheln lassen.
+    - Mit Limettensaft abschmecken und mit dem Reis anrichten.
+  tip: Currypaste statt Currypulver geht auch, bringt aber zusätzliches Salz mit. Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: thai-curry
+      ingredients:
+        - {
+            food: chicken-breast,
+            amount: 240,
+            unit: g,
+            detail: "roh, in Würfeln",
+          }
+        - { food: rice, amount: 80, unit: g, detail: roh }
+        - { food: light-coconut-milk, amount: 100, unit: ml }
+        - { food: wok-vegetables, amount: 200, unit: g }
+        - { name: Currypulver, amount: 2, unit: TL }
+        - { name: Ingwer, amount: 1, unit: TL, detail: gerieben }
+        - { name: Knoblauch, amount: 1, unit: Zehe, detail: gehackt }
+        - { name: Limettensaft, amount: 1, unit: EL }
+
+- id: lentil-pasta-tuna
+  title: Linsennudeln mit Thunfisch
+  minutes: 15
+  steps:
+    - Paprika würfeln. Nudeln nach Packung kochen und abgießen.
+    - Paprika mit Passata, Knoblauch, Oregano und Wasser 6–8 Minuten köcheln lassen.
+    - Thunfisch abtropfen lassen, zugeben und kurz erhitzen.
+    - Nudeln unterheben.
+  tip: Reste schnell abkühlen, höchstens 3 Tage in den Kühlschrank stellen und vor dem Essen vollständig durcherhitzen.
+  variants:
+    - example: lentil-pasta-tuna
+      ingredients:
+        - { food: tuna, amount: 2, unit: Dose, detail: abgetropft }
+        - { food: red-lentil-pasta, amount: 80, unit: g, detail: roh }
+        - { food: passata, amount: 100, unit: g }
+        - { food: peppers, amount: 200, unit: g }
+        - { name: Wasser, amount: 50, unit: ml }
+        - { name: Knoblauch, amount: 1, unit: Zehe, detail: gehackt }
+        - { name: Oregano, amount: 1, unit: TL, detail: getrocknet }
+
+- id: pork-tenderloin-potatoes
+  title: Schweinefilet mit Kartoffeln
+  minutes: 35
+  steps:
+    - Kartoffeln in Stücke schneiden und 15–20 Minuten kochen. Brokkoli die letzten 5 Minuten mitkochen.
+    - Schweinefilet in 2 cm dicke Scheiben schneiden, pfeffern und in einer beschichteten Pfanne ohne Öl 3–4 Minuten pro Seite braten, bis es durch ist (innen 70 °C). Bei 4 Portionen in 2–3 Durchgängen braten.
+    - Skyr-Dip und Senf verrühren. Nicht erhitzen, sonst flockt der Skyr aus.
+    - Alles zusammen anrichten.
+  variants:
+    - example: pork-tenderloin-potatoes
+      ingredients:
+        - { food: pork-tenderloin, amount: 240, unit: g, detail: roh }
+        - { food: potatoes, amount: 400, unit: g }
+        - { food: broccoli, amount: 200, unit: g }
+        - { food: skyr-dip, amount: 100, unit: g }
+        - { food: mustard, amount: 1, unit: EL }
+        - { name: Pfeffer }
+
+- id: protein-overnight-oats
+  title: Protein-Overnight-Oats
+  minutes: 5
+  steps:
+    - Am Abend Quark, Whey, Haferflocken und Wasser glatt rühren.
+    - Beeren unterheben oder darübergeben. Gefrorene Beeren tauen über Nacht auf.
+    - Abgedeckt über Nacht in den Kühlschrank stellen.
+  tip: Gefrorene Beeren können Keime enthalten. Für Kinder, Schwangere, Ältere und Kranke vorher kurz aufkochen.
+  variants:
+    - example: protein-overnight-oats
+      ingredients:
+        - { food: low-fat-quark, amount: 250, unit: g }
+        - { food: whey-shake, amount: 30, unit: g, detail: Pulver }
+        - { food: oats, amount: 40, unit: g }
+        - { food: berries, amount: 300, unit: g }
+        - { name: Wasser, amount: 150, unit: ml }

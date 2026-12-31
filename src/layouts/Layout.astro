@@ -41,7 +41,11 @@ const { title, wide = false } = Astro.props;
           wide ? "max-w-5xl" : "max-w-xl",
         ]}
       >
-        <a href={withBase()} class="flex min-h-12 items-center font-semibold">
+        {/* Same target as Builder; five entries don't fit a phone. */}
+        <a
+          href={withBase()}
+          class="hidden min-h-12 items-center font-semibold sm:flex"
+        >
           Meal Blocks
         </a>
         <a href={withBase()} class="text-muted flex min-h-12 items-center">
@@ -52,6 +56,12 @@ const { title, wide = false } = Astro.props;
           class="text-muted flex min-h-12 items-center"
         >
           Katalog
+        </a>
+        <a
+          href={withBase("recipes")}
+          class="text-muted flex min-h-12 items-center"
+        >
+          Rezepte
         </a>
         <a
           href={withBase("print")}

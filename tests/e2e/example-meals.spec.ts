@@ -9,11 +9,11 @@ test("the empty Builder offers the selected Meal's Example meals as Meal links",
   await page.goto("./?phase=cut&meal=lunch");
 
   const examples = page.getByRole("navigation", { name: "Beispielmahlzeiten" });
-  await expect(examples.getByRole("link")).toHaveCount(
+  await expect(examples.getByRole("listitem")).toHaveCount(
     loadExampleMeals().filter((example) => example.meal === "lunch").length,
   );
   await expect(
-    examples.getByRole("link", { name: /Hähnchen-Reis-Wok/ }),
+    examples.getByRole("link", { name: /^Hähnchen-Reis-Wok/ }),
   ).toHaveAttribute(
     "href",
     "/2p2c/?phase=cut&meal=lunch&f=chicken-breast,chicken-breast,rice,rice,wok-vegetables,teriyaki",
@@ -45,13 +45,14 @@ test("opening an Example meal yields an editable Meal", async ({ page }) => {
   await expect(page).toHaveURL(/f=carrots,cucumber,peppers,whey-shake$/);
 });
 
-test("switching the Meal switches the Example meals with note and recipe, in sheet (YAML) order", async ({
+test("switching the Meal switches the Example meals with their notes, in sheet (YAML) order", async ({
   page,
 }) => {
   await page.goto("./");
+  // The Recipe link beside an Example meal is not part of its text here.
   const titles = page
     .getByRole("navigation", { name: "Beispielmahlzeiten" })
-    .getByRole("link");
+    .locator("li > a:first-child");
   const mealSwitch = page.getByRole("group", { name: "Mahlzeit" });
 
   for (const meal of MEALS) {
@@ -59,9 +60,7 @@ test("switching the Meal switches the Example meals with note and recipe, in she
     await expect(titles).toHaveText(
       loadExampleMeals()
         .filter((example) => example.meal === meal)
-        .map((example) =>
-          [example.title, example.note, example.recipe].join(""),
-        ),
+        .map((example) => [example.title, example.note].join("")),
     );
   }
 });

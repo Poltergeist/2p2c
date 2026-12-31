@@ -59,6 +59,10 @@ _Avoid_: Template, recipe
 A predefined, filled-in meal, from the cheat sheet or added later, that opens in the builder as a starting point.
 _Avoid_: Preset, template, suggestion
 
+**Recipe**:
+How to cook an example meal: ingredients with amounts, steps and time. Several example meals can be variants of one recipe. It adds no blocks of its own; a composite of kind recipe is a single food instead. UI label: "Rezept".
+_Avoid_: Instructions, dish
+
 **Status**:
 How a built meal compares with its formula: fits, missing blocks or over blocks.
 _Avoid_: Score, result, validation

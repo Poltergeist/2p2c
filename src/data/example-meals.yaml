@@ -207,7 +207,8 @@
 
 # One base with four variants, proposed in issue #41 and inspired by a "No Meat
 # Athlete" cookbook (amounts, protein and wording are ours): 150 g beans (1C)
-# + 40 g rice (1C) + 2P + V + S. The ¼ EL oil, onion and garlic are not counted.
+# + 40 g rice (1C) + 2P + V + S. The ¼ EL oil is left out; onion and garlic are not
+# counted. Method and spices: recipes.yaml.
 
 # Proposed: chickpeas, chopped tomatoes, spinach, chicken. Chickpeas are 1C at
 # 100 g; passata stands in for chopped tomatoes.
@@ -216,7 +217,6 @@
   meal: dinner
   phase: cut
   foods: [chicken-breast, chicken-breast, chickpeas, rice, passata, spinach]
-  recipe: Reis kochen. Hähnchen und Zwiebel anbraten, Rest mit Curry, Zimt, Ingwer 5 Min. mitköcheln. Koriander darüber (nach No Meat Athlete).
 
 # Proposed: pinto beans, chopped tomatoes, peppers, lean mince. Beans cover
 # pinto, passata chopped tomatoes.
@@ -225,7 +225,6 @@
   meal: lunch
   phase: cut
   foods: [lean-beef-mince, lean-beef-mince, beans, rice, passata, peppers]
-  recipe: Reis kochen. Hack und Zwiebel anbraten, Rest mit Kreuzkümmel, Chili 5 Min. mitköcheln. Limette und Koriander darüber (nach No Meat Athlete).
 
 # Proposed: adzuki or black beans, soy sauce, mandarins, carrots, chicken.
 # Beans cover both. Shows C ½ over at Cut × Lunch: 20 g rice is not a Food.
@@ -235,8 +234,7 @@
   phase: cut
   foods:
     [chicken-breast, chicken-breast, beans, rice, mandarins, carrots, soy-sauce]
-  note: Sehr salzig (Sojasauce). Nur 20 g Reis nehmen.
-  recipe: Reis kochen. Hähnchen und Zwiebel anbraten, Bohnen, Karotten und Sojasauce mit Ingwer, Fünf-Gewürze 5 Min. mitköcheln. Mandarinen darüber (nach No Meat Athlete).
+  note: Sehr salzig (Sojasauce). Mit 20 g statt 40 g Reis passt es genau.
 
 # Proposed: black beans, soy sauce, pineapple, red cabbage, spinach, pork
 # tenderloin. Beans cover black, cabbage covers red; spinach omitted. Shows
@@ -255,5 +253,4 @@
       cabbage,
       soy-sauce,
     ]
-  note: Sehr salzig (Sojasauce). Nur 20 g Reis nehmen.
-  recipe: Reis kochen. Schweinefilet und Zwiebel anbraten, Bohnen, Kohl und Sojasauce mit Rauchpaprika 5 Min. mitköcheln. Ananas darüber (nach No Meat Athlete).
+  note: Sehr salzig (Sojasauce). Mit 20 g statt 40 g Reis passt es genau.

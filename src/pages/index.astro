@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import { getExampleMeals } from "../data/example-meals";
+import { getRecipes } from "../data/recipes";
 import Builder from "../components/Builder";
 import type { FormulaTable } from "../domain/formulas";
 import { groupByBlockType } from "../domain/catalog";
@@ -13,7 +14,15 @@ const foods = groupByBlockType(
 const formulas: FormulaTable = Object.fromEntries(
   (await getCollection("formulas")).map((entry) => [entry.id, entry.data]),
 );
-const examples = await getExampleMeals();
+const withRecipe = new Set(
+  (await getRecipes()).flatMap((recipe) =>
+    recipe.variants.map((variant) => variant.example.id),
+  ),
+);
+const examples = (await getExampleMeals()).map((example) => ({
+  ...example,
+  hasRecipe: withRecipe.has(example.id),
+}));
 ---
 
 <Layout title="Builder">

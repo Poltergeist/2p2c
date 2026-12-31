@@ -8,6 +8,7 @@ import {
   withSaltyTag,
 } from "../domain/catalog";
 import { BLOCK_TYPES } from "../domain/meal";
+import { INGREDIENT_UNITS } from "../domain/recipe";
 import { MEALS, PHASES } from "../domain/url-state";
 
 export const blockTypeSchema = z.enum(BLOCK_TYPES);
@@ -121,8 +122,60 @@ export const exampleMealSchema = z.strictObject({
   foods: z.array(foodIdSchema).min(1),
   /** Optional short tip, e.g. "mix as overnight oats". */
   note: z.string().min(1).optional(),
-  /** Optional spices, method and finish; Builder only, Print has no room. */
-  recipe: z.string().min(1).optional(),
+});
+
+/**
+ * One ingredient, for one portion. With `food` it is a Food of the Example
+ * meal and needs an amount; with `name` it is not counted (spices, onion).
+ */
+const ingredientSchema = z
+  .strictObject({
+    food: foodIdSchema.optional(),
+    name: z.string().min(1).optional(),
+    amount: z.number().positive().optional(),
+    unit: z.enum(INGREDIENT_UNITS).optional(),
+    /** Optional addition, e.g. "roh, in Würfeln". */
+    detail: z.string().min(1).optional(),
+  })
+  .refine(({ food, name }) => (food === undefined) !== (name === undefined), {
+    message: "an ingredient needs either food or name",
+  })
+  .refine(({ food, amount }) => !food || amount !== undefined, {
+    message: "a counted Food needs an amount",
+  })
+  .refine(
+    ({ amount, unit }) => (amount === undefined) === (unit === undefined),
+    {
+      message: "amount and unit go together",
+    },
+  );
+
+/** How to cook an Example meal, or several variants of it that share the steps. */
+export const recipeSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be kebab-case"),
+  title: z.string().min(1),
+  minutes: z.number().int().positive(),
+  steps: z.array(z.string().min(1)).min(1),
+  tip: z.string().min(1).optional(),
+  source: z.string().min(1).optional(),
+  variants: z
+    .array(
+      z.strictObject({
+        /** ID of the Example meal; also the page of this variant. */
+        example: z.string().min(1),
+        label: z.string().min(1).optional(),
+        ingredients: z.array(ingredientSchema).min(1),
+        /** Last step, where the variants differ. */
+        finish: z.string().min(1).optional(),
+      }),
+    )
+    .min(1)
+    .refine(
+      (variants) => variants.length === 1 || variants.every((v) => v.label),
+      {
+        message: "several variants need labels",
+      },
+    ),
 });
 
 /**

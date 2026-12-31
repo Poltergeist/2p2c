@@ -5,6 +5,7 @@ import {
   foodSchema,
   noteSchema,
   phaseEntrySchema,
+  recipeSchema,
 } from "./data/schema";
 
 const foods = defineCollection({
@@ -23,10 +24,15 @@ const exampleMeals = defineCollection({
   schema: exampleMealSchema,
 });
 
+const recipes = defineCollection({
+  loader: file("src/data/recipes.yaml"),
+  schema: recipeSchema,
+});
+
 /** Principles, practical notes and the Daylicious note for the Print page. */
 const notes = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/data/notes" }),
   schema: noteSchema,
 });
 
-export const collections = { foods, formulas, exampleMeals, notes };
+export const collections = { foods, formulas, exampleMeals, recipes, notes };
