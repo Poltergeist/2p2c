@@ -15,7 +15,7 @@ One unit of a block type, e.g. "1P" or "½C".
 _Avoid_: Portion, serving, point
 
 **Food**:
-A catalog entry with a fixed portion, its real kcal and protein, and the blocks it is worth.
+A catalog entry with a fixed portion, its real kcal, protein and salt, and the blocks it is worth.
 _Avoid_: Block, item, ingredient
 
 **Counts**:

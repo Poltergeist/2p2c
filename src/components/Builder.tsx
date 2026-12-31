@@ -169,7 +169,7 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
   const byId = new Map(foods.map((f) => [f.id, f]));
   const pickedFoods = picked.flatMap((id) => byId.get(id) ?? []);
   const { totals, status, slots } = evaluate(formula, pickedFoods);
-  const salt = saltLevel(totals.salt);
+  const level = saltLevel(totals.salt);
 
   /** An explicit Phase switch: the only place the Phase is remembered. */
   const switchPhase = (next: Phase) => {
@@ -344,11 +344,11 @@ export default function Builder({ foods, formulas, examples = [] }: Props) {
         </p>
         <p data-testid="salt" className="text-muted text-sm">
           ≈ {formatNumber(totals.salt)} g Salz (ohne Zusalzen)
-          {salt && (
+          {level && (
             <>
               {" · "}
               <strong className="text-ink font-semibold">
-                {SALT_LEVEL_LABEL[salt]}
+                {SALT_LEVEL_LABEL[level]}
               </strong>
             </>
           )}

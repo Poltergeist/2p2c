@@ -59,7 +59,7 @@ Apply every check; each one either passes or becomes a finding:
 - **Carb lever**: principle 1 trims C when progress stalls, and protein stays fixed. A Food that hides C or F inside a "P" breaks that lever.
 - **Duplicate**: an existing Food with the same alias or nearly the same numbers per gram. Prefer extending its `aliases`; add a new Food only when the portion or numbers differ enough to matter (state by how much).
 - **Fit**: which Meals × Phases have a slot for it, and where it shows "over" (e.g. 1F on a Cut lunch). Say where it fits best.
-- **Salt**: salt per portion, to one decimal. From 1 g the Food gets the `salty` tag automatically; over 2.5 g it makes any Meal very salty on its own (`practical-4-salt.md`), which is a finding.
+- **Salt**: salt per portion, to one decimal. From 1 g the Food gets the `salty` tag automatically; over 2.5 g it makes any Meal very salty on its own (Salt level in `GLOSSARY.md`), which is a finding.
 - **Composite claim**: `kind` only when it really replaces a Meal; a single ingredient that spans types is a Fatty protein or its dominant type.
 
 Done when every check has a verdict, and the overall verdict is one of: **add as proposed**, **re-model** (different type or portion), or **already covered** (point to the Food).

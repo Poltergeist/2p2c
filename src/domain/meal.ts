@@ -48,9 +48,17 @@ export const SAUCE_CAP_KCAL = 100;
 /** How salty a Meal is; informative only, never part of the Status. */
 export type SaltLevel = "salty" | "very-salty";
 
-/** The Salt level of a Meal's salt total: 1.5–2.5 g salty, above that very salty, below null. */
+/** Salt total (g) from which a Meal is salty, and above which it is very salty. */
+const SALTY_MEAL_MIN_G = 1.5;
+const SALTY_MEAL_MAX_G = 2.5;
+
+/** The Salt level of a Meal's salt total in g; null below the salty range. */
 export const saltLevel = (grams: number): SaltLevel | null =>
-  grams > 2.5 ? "very-salty" : grams >= 1.5 ? "salty" : null;
+  grams > SALTY_MEAL_MAX_G
+    ? "very-salty"
+    : grams >= SALTY_MEAL_MIN_G
+      ? "salty"
+      : null;
 
 /**
  * One way a Meal differs from its Formula. Listed in P, C, F, V, S order.
