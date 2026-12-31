@@ -56,7 +56,7 @@ The required slots for one meal in one phase, e.g. Lunch × Cut = 2P + 2C + V + 
 _Avoid_: Template, recipe
 
 **Example meal**:
-A predefined, filled-in meal from the cheat sheet that opens in the builder as a starting point.
+A predefined, filled-in meal, from the cheat sheet or added later, that opens in the builder as a starting point.
 _Avoid_: Preset, template, suggestion
 
 **Status**:

@@ -98,7 +98,7 @@ export const phaseEntrySchema = z.union([
   z.strictObject({ aliasOf: phaseSchema }),
 ]);
 
-/** A predefined, filled-in Meal from the cheat sheet; opens in the Builder. */
+/** A predefined, filled-in Meal, from the cheat sheet or added later; opens in the Builder. */
 export const exampleMealSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be kebab-case"),
   title: z.string().min(1),
@@ -106,7 +106,7 @@ export const exampleMealSchema = z.strictObject({
   phase: phaseSchema,
   /** Food IDs, one entry per portion, in pick order. */
   foods: z.array(foodIdSchema).min(1),
-  /** Optional tip from the cheat sheet, e.g. "mix as overnight oats". */
+  /** Optional short tip, e.g. "mix as overnight oats". */
   note: z.string().min(1).optional(),
 });
 

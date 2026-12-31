@@ -6,7 +6,8 @@ import { loadExampleMeals, loadFoods, loadFormulas } from "./load";
 import { exampleMealSchema } from "./schema";
 
 const examples = loadExampleMeals();
-const foodIds = new Set(loadFoods().map((f) => f.id));
+const foods = loadFoods();
+const foodIds = new Set(foods.map((f) => f.id));
 
 const valid = {
   id: "test-meal",
@@ -41,6 +42,18 @@ describe("Example meals", () => {
       ["family-dinner", "dinner"],
       ["veggie-snack", "snack"],
       ["protein-overnight-oats", "breakfast"],
+      ["english-breakfast", "breakfast"],
+      ["abendbrot-breakfast", "breakfast"],
+      ["protein-porridge", "breakfast"],
+      ["seitan-wok", "lunch"],
+      ["lentil-pasta-tuna", "lunch"],
+      ["office-bowl", "lunch"],
+      ["thai-curry", "dinner"],
+      ["pork-tenderloin-potatoes", "dinner"],
+      ["bean-chili", "dinner"],
+      ["harzer-crispbread", "snack"],
+      ["edamame-snack", "snack"],
+      ["protein-pudding-snack", "snack"],
     ]);
   });
 
@@ -68,20 +81,76 @@ describe("Example meals", () => {
     ]);
   });
 
-  it("Protein-Overnight-Oats fits Cut × Breakfast with 2P + 2C", () => {
-    const oats = examples.find((e) => e.id === "protein-overnight-oats");
-    const foods = loadFoods();
-    const picked = (oats?.foods ?? []).flatMap((id) =>
-      foods.filter((f) => f.id === id),
+  const evaluateExample = (id: string) => {
+    const example = examples.find((e) => e.id === id);
+    if (!example) throw new Error(`No Example meal "${id}"`);
+    const picked = example.foods.flatMap((foodId) =>
+      foods.filter((f) => f.id === foodId),
     );
-    const result = evaluate(
-      formulaFor(loadFormulas(), "cut", "breakfast"),
+    return evaluate(
+      formulaFor(loadFormulas(), example.phase, example.meal),
       picked,
     );
+  };
+
+  it("Protein-Overnight-Oats fits Cut × Breakfast with 2P + 2C", () => {
+    const oats = examples.find((e) => e.id === "protein-overnight-oats");
+    const result = evaluateExample("protein-overnight-oats");
 
     expect(oats).toMatchObject({ meal: "breakfast", phase: "cut" });
     expect(result.status).toEqual({ fits: true, deviations: [] });
     expect(result.sums).toEqual({ P: 2, C: 2, F: 0, V: 0, S: 0 });
     expect(result.totals).toEqual({ kcal: 565, protein: 62 });
+  });
+
+  it.each([
+    ["protein-porridge", { P: 2, C: 1.5, F: 0, V: 0, S: 0 }],
+    ["lentil-pasta-tuna", { P: 2, C: 2, F: 0, V: 1, S: 1 }],
+    ["office-bowl", { P: 2, C: 2, F: 0, V: 2, S: 1 }],
+    ["pork-tenderloin-potatoes", { P: 2, C: 2, F: 0, V: 1, S: 2 }],
+    ["bean-chili", { P: 2, C: 2, F: 0, V: 1, S: 1 }],
+    ["protein-pudding-snack", { P: 1, C: 0, F: 0, V: 0, S: 0 }],
+  ])("%s fits its Formula at Cut", (id, sums) => {
+    const result = evaluateExample(id);
+    expect(result.status).toEqual({ fits: true, deviations: [] });
+    expect(result.sums).toEqual(sums);
+  });
+
+  it.each([
+    [
+      "english-breakfast",
+      [
+        { kind: "over", block: "F", amount: 0.5 },
+        { kind: "extra", block: "V", amount: 2 },
+      ],
+    ],
+    [
+      "abendbrot-breakfast",
+      [
+        { kind: "extra", block: "V", amount: 1 },
+        { kind: "extra", block: "S", amount: 1 },
+      ],
+    ],
+    ["seitan-wok", [{ kind: "extra", block: "F", amount: 1 }]],
+    ["thai-curry", [{ kind: "extra", block: "F", amount: 1 }]],
+    ["harzer-crispbread", [{ kind: "extra", block: "C", amount: 1 }]],
+    ["edamame-snack", [{ kind: "extra", block: "F", amount: 1 }]],
+  ])("%s shows its known deviations at Cut", (id, deviations) => {
+    expect(evaluateExample(id).status.deviations).toEqual(deviations);
+  });
+
+  it.each([
+    "english-breakfast",
+    "abendbrot-breakfast",
+    "seitan-wok",
+    "office-bowl",
+    "bean-chili",
+    "harzer-crispbread",
+  ])("%s has a note about salt", (id) => {
+    expect(examples.find((e) => e.id === id)?.note).toMatch(/salz/i);
+  });
+
+  it("the Seitan stir-fry note says to count the oil", () => {
+    expect(examples.find((e) => e.id === "seitan-wok")?.note).toMatch(/Öl/);
   });
 });
