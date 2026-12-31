@@ -467,6 +467,16 @@
   flavor: neutral
   tags: []
 
+- id: light-coconut-milk
+  name: Kokosmilch light
+  aliases: [Kokosnussmilch, fettreduzierte Kokosmilch]
+  portion: 100 ml
+  kcal: 75
+  protein: 1
+  counts: { F: 1 }
+  flavor: neutral
+  tags: []
+
 - id: pesto
   name: Pesto
   aliases: [Basilikumpesto, Soße, Sauce]
