@@ -189,9 +189,9 @@
 - id: bean-pot
   name: Bohnentopf
   aliases: [Bohnen, Eintopf]
-  portion: ¼ Rezept (600 g gekochte Bohnen für 4 Portionen)
-  kcal: 165
-  protein: 11
+  portion: 600 g gekochte Bohnen (große Portion, ganze Mahlzeit)
+  kcal: 660
+  protein: 44
   counts: { P: 2, C: 2 }
   flavor: savory
   tags: [meal-prep, high-fiber]
@@ -200,9 +200,9 @@
 - id: bean-pot-chickpeas
   name: Bohnentopf mit Kichererbsen
   aliases: [Kichererbsen, Eintopf]
-  portion: ¼ Rezept (600 g gekochte Kichererbsen für 4 Portionen)
-  kcal: 210
-  protein: 12
+  portion: 600 g gekochte Kichererbsen (große Portion, ganze Mahlzeit)
+  kcal: 840
+  protein: 48
   counts: { P: 2, C: 2, F: 1 }
   flavor: savory
   tags: [meal-prep, high-fiber]
