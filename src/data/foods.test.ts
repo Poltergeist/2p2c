@@ -95,6 +95,7 @@ describe("Food storage", () => {
       "chicken-breast": "freezer",
       beans: "shelf",
       lentils: "shelf",
+      chickpeas: "shelf",
       rice: "shelf",
       pasta: "shelf",
       oats: "shelf",
