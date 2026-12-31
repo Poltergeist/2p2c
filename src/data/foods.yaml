@@ -24,6 +24,16 @@
   flavor: savory
   tags: [family, quick]
 
+- id: pork-tenderloin
+  name: Schweinefilet
+  aliases: [Schwein, Schweinelende, Filet]
+  portion: 120 g roh
+  kcal: 130
+  protein: 26
+  counts: { P: 1 }
+  flavor: savory
+  tags: [family]
+
 - id: lean-beef-mince
   name: Rinderhack mager (5 %)
   aliases: [Hackfleisch, Hack, Rinderhackfleisch]
