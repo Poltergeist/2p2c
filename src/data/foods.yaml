@@ -123,6 +123,16 @@
   flavor: savory
   tags: [quick, salty]
 
+- id: cooked-ham
+  name: Kochschinken (mager)
+  aliases: [Schinken, gekochter Schinken, Aufschnitt]
+  portion: 120 g
+  kcal: 130
+  protein: 24
+  counts: { P: 1 }
+  flavor: savory
+  tags: [quick, salty]
+
 - id: tofu
   name: Tofu (natur, fest)
   portion: 200 g

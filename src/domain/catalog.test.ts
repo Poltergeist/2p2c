@@ -93,6 +93,7 @@ describe("filterFoods", () => {
     ).toEqual(
       [
         "chicken-breast",
+        "cooked-ham",
         "cottage-cheese",
         "eggs-with-whites",
         "frosta-high-protein",
