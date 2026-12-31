@@ -159,7 +159,8 @@ describe("filterFoods: Pantry", () => {
       "spinach",
       "wok-vegetables",
     ]);
-    expect(ids({ pantry: true, query: "reis" })).toEqual(["rice"]);
+    // Pasta has the alias "Reisnudeln".
+    expect(ids({ pantry: true, query: "reis" })).toEqual(["pasta", "rice"]);
   });
 
   it("shows every Food when off", () => {
