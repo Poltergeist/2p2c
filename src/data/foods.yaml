@@ -307,6 +307,16 @@
   flavor: savory
   tags: [quick, high-fiber]
 
+- id: pumpernickel
+  name: Pumpernickel
+  aliases: [Brot, Schwarzbrot]
+  portion: 2 Scheiben (~80 g), Brot einmal wiegen
+  kcal: 150
+  protein: 4
+  counts: { C: 1 }
+  flavor: savory
+  tags: [quick, high-fiber]
+
 - id: beans
   name: Bohnen (gekocht)
   aliases: [Kidneybohnen, Hülsenfrüchte]
